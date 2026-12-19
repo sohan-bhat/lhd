@@ -97,3 +97,5 @@ last section of `results/REPORT.md`.
 To watch LHD stop a broken run live:
 
     python -m experiments.demo --arch cnn --fault frozen --layer conv2
+
+Built by [Sohan Bhat](https://sohanbhat.me/).
