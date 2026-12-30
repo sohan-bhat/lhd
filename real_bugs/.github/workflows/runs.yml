@@ -1,0 +1,57 @@
+name: runs
+on:
+  push:
+    branches: [main]
+    paths: [".github/run.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      count: ${{ steps.plan.outputs.count }}
+      options: ${{ steps.plan.outputs.options }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          count=$(jq -r .shards .github/run.json)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "shards=$(jq -nc --argjson n "$count" '[range($n)]')" >> "$GITHUB_OUTPUT"
+          echo "options=$(jq -r '.options // ""' .github/run.json)" >> "$GITHUB_OUTPUT"
+  train:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 30
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      PYTHONPATH: src
+      KERAS_BACKEND: torch
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -q -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/cache@v4
+        with:
+          path: ~/.keras/datasets
+          key: datasets-1
+      - run: python -m realbugs.datasets
+      - run: python -m realbugs.run --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.count }} --workers 4 --out runs ${{ needs.plan.outputs.options }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runs-${{ matrix.shard }}
+          path: runs
+          retention-days: 30

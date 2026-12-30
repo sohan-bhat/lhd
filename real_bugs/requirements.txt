@@ -1,0 +1,7 @@
+torch==2.2.2+cpu
+keras==3.9.2
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+pytest==8.3.4
+lhd @ git+https://github.com/sohan-bhat/lhd@ccabb2d
