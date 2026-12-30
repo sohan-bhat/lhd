@@ -24,6 +24,7 @@ from keras import Input, Model, Sequential, layers
 
 from lhd.recorder import Recorder
 from realbugs.adapter import AutoAdapter, call
+from realbugs.store import arrays
 
 PROBE = 256
 
@@ -164,17 +165,21 @@ def minibatches(x, y, size: int, shuffle: bool = True):
 
 def images(name: str, train: int = 3000, test: int = 1000):
     """mnist, fashion_mnist, cifar10 or cifar100 with raw pixels from 0 to 255, as (x, y), (xv, yv)."""
-    (x, y), (xv, yv) = getattr(keras.datasets, name).load_data()
-    pick, pickv = _rows(len(x), train), _rows(len(xv), test)
-    return (x[pick], y[pick]), (xv[pickv], yv[pickv])
+    data = arrays(name)
+    pick, pickv = _rows(len(data["y"]), train), _rows(len(data["yv"]), test)
+    return tuple((np.array(data[a][rows]), np.array(data[b][rows])) for a, b, rows in (("x", "y", pick), ("xv", "yv", pickv)))
 
 
-def reviews(words: int = 5000, length: int = 100, train: int = 2000, test: int = 1000):
-    """IMDB movie reviews as padded word numbers with a 0 or 1 label, as (x, y), (xv, yv)."""
-    (x, y), (xv, yv) = keras.datasets.imdb.load_data(num_words=words)
-    pick, pickv = _rows(len(x), train), _rows(len(xv), test)
-    pad = keras.utils.pad_sequences
-    return (pad(x[pick], length), y[pick]), (pad(xv[pickv], length), yv[pickv])
+def reviews(words: int = 5000, length: int = 100, train: int = 2000, test: int = 1000, name: str = "imdb"):
+    """IMDB reviews with a 0 or 1 label, or reuters news with 46 topics, as padded word numbers, as (x, y), (xv, yv)."""
+    data = arrays(name)
+    found = []
+    for a, b, count in (("x", "y", train), ("xv", "yv", test)):
+        pick, start = _rows(len(data[b]), count), data[f"{a}_start"]
+        rows = [np.array(data[a][start[i]:start[i + 1]]) for i in pick]
+        rows = [np.where(r < words, r, 2) for r in rows]
+        found.append((keras.utils.pad_sequences(rows, length), np.array(data[b][pick])))
+    return tuple(found)
 
 
 def table(name: str, test: float = 0.25):

@@ -45,9 +45,11 @@ jobs:
       - run: pip install -q -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
       - uses: actions/cache@v4
         with:
-          path: ~/.keras/datasets
-          key: datasets-1
-      - run: python -m realbugs.datasets
+          path: ~/.cache/realbugs
+          key: datasets-2
+      - run: python -m realbugs.store
+      - if: matrix.shard == 0
+        run: python -m pytest -q
       - run: python -m realbugs.run --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.count }} --workers 4 --out runs ${{ needs.plan.outputs.options }}
       - uses: actions/upload-artifact@v4
         if: always()
