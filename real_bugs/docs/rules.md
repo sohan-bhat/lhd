@@ -15,6 +15,10 @@ A post counts as one real bug when all six points are true.
 
 The first failed point is recorded for every other post.
 
+## Where the posts come from
+
+The first search takes Stack Overflow questions with an accepted answer. The second search takes Stack Overflow questions with no accepted answer, where the answer with the most votes and at least one vote has the place of the accepted answer, and questions with an accepted answer from Data Science, Cross Validated, and Artificial Intelligence. A fixed filter in `src/realbugs/choose.py` removes posts with no network, no training, a crash, or no sign of bad training. The posts of each search are then read in one random order, and the first search is read first.
+
 ## How a bug is rebuilt
 
 - One file holds the program with the bug and with the fix, and only the defect of the post differs.
