@@ -39,6 +39,46 @@ so_57976140,kept,no sigmoid before binary_crossentropy
 so_51989867,2,asks how to add the class as an input
 so_64387251,kept,linear output with binary_crossentropy
 so_61821775,3,the answer collects new images and names no program defect
+so_53356849,2,asks how to train word vectors without labels
+so_65208448,4,the answer corrects only the weight checker and not the training
+so_59103555,1,one rotation angle is trained and no neural network
+so_60944927,2,asks whether two models share weights
+so_68869494,kept,all start weights are positive and one update per epoch
+so_51028324,4,the train step never runs so the named loss weight changes nothing
+so_52455928,kept,relu on the last layer before categorical_crossentropy
+so_45869776,2,asks about two custom metrics with equal values
+so_49411679,6,the recurrent layers of the network are not given
+so_78093891,2,asks for equal outputs in every run
+so_56564555,3,the answer names overfitting and gives no fix
+so_73997960,1,computes gradients once for a heatmap and trains no network
+so_46080606,kept,constant learning rate of 0.5 for gradient descent
+so_67894213,2,asks what the train method does
+so_50319066,kept,raw inputs and targets with large numbers
+so_56827028,5,the answer removes a dense layer
+so_51369284,kept,truncated normal start weights with a small LeakyReLU slope
+so_47165303,kept,the train step runs only once
+so_48027263,kept,all weights start at zero
+so_42353056,kept,no normalization of the input
+so_56708518,kept,raw pixels with an unstable log of softmax
+so_55088857,kept,raw pixels from 0 to 255 as input
+so_47429267,3,the answer only guesses that all labels are equal
+so_52438193,3,the answer lists suggestions and names no exact defect
+so_51822003,3,the answer blames random start weights and gives no fix
+so_51366521,3,the answer lists general tips and names no defect
+so_45177800,1,a quadratic curve with three numbers and no neural network
+so_49306075,kept,start weights with a standard deviation of 1.0
+so_57147999,5,global average pooling changes the shape of the dense layer
+so_51898570,kept,the input columns are not normalized
+so_52738146,kept,no activation between the two linear layers
+so_72717915,kept,categorical_crossentropy with class numbers as labels
+so_62129665,3,the answer lists general tips against overfitting
+so_42800203,3,the answer blames too few rows and not the softmax
+so_61408755,2,asks how to predict on more than one batch
+so_55276780,4,only the named metric mistake is in the posted program
+so_52412767,2,validation accuracy is 0.88 and only the prediction labels are wrong
+so_53571925,kept,gradient descent with a learning rate of 0.0001
+so_54707735,6,needs the pretrained weights of InceptionV3
+so_53032377,6,needs the pretrained weights of ResNet50
 so_48609168,kept,raw pixels and the fix divides by 255
 so_55691954,3,answer names no defect and suggests a pretrained network
 so_60107950,3,answer lists general tips for imbalanced classes
