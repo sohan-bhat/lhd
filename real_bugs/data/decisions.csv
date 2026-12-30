@@ -1,0 +1,81 @@
+question,decision,reason
+65926784,5,the answer adds LSTM layers so the weight layers differ
+44086217,2,asks how to reshape the input and reports no bad training
+65195226,2,asks why the loss differs between runs of the same program
+40709870,5,the answer cuts both hidden layers from 500 to 10 units
+48187607,kept,both weight matrices start at zero
+61968370,kept,softmax on one output with categorical_crossentropy
+51465526,2,accuracy is 98 percent and only argmax at prediction is wrong
+46619123,5,the answer removes layers and filters
+64152211,4,only the evaluate call lacks the labels
+47817424,2,asks about flat parts of a normal accuracy curve
+44734327,2,the error drops and the question is how to print weights
+48787421,2,training works and only the loaded model predicts badly
+55155847,1,no network is trained and the gradient is None
+58103200,kept,the dense layer is not time distributed
+57858219,1,the program stops with an error
+55731025,kept,softmax on one output for a regression
+47241622,kept,softmax on one output
+65752599,2,asks how a loop changes the weights
+42172489,5,the answer raises the hidden units from 2 to 10
+57935576,6,needs the pretrained weights of VGG16
+52369544,kept,raw bytes from 0 to 255 as input
+45818044,5,the answer changes the output from 1 to 3 units
+77198038,3,the answer shows a dictionary of weights and names no defect
+74834149,kept,shuffle is False with sorted class folders
+74471958,4,the named defect is only the printed loss
+75343972,2,asks for equal results in every run
+40745954,1,the program stops with an error
+60904724,2,asks for class probabilities and reports no bad loss or accuracy
+59563085,2,asks how to stop at a chosen accuracy
+64206560,kept,missing optimizer step with softmax before the loss and high dropout
+63835292,4,accuracy is the wrong metric for this regression
+51193305,1,the process is killed when the memory is full
+79784032,1,no network is trained
+43221274,1,the program changes an image and trains no network
+53982799,kept,the input is not normalized
+56433089,6,the wrong label values cannot be rebuilt from the post
+57976140,kept,no sigmoid before binary_crossentropy
+51989867,2,asks how to add the class as an input
+64387251,kept,linear output with binary_crossentropy
+61821775,3,the answer collects new images and names no program defect
+48609168,kept,raw pixels and the fix divides by 255
+55691954,3,answer names no defect and suggests a pretrained network
+60107950,3,answer lists general tips for imbalanced classes
+70148149,kept,softmax on one output replaced by a sigmoid
+54843448,1,dataset code stops with an error
+54712453,4,accuracy metric on a regression
+64319663,kept,learning rate of 1 with weight decay and schedule
+42179213,2,training is fine and only the manual prediction is wrong
+61098107,3,answer is a generic example with no defect
+52566823,kept,sigmoid output for a regression of large charges
+57279549,6,filter sizes and units and start weights are not shown
+61122276,2,no bad training and a question on the batch count
+72201150,3,answer calls the program reasonable and lists ideas
+55923207,kept,raw label numbers in a loss for one-hot labels
+53667213,3,answer lists general suggestions with no named defect
+71083471,5,answer replaces the network with a pretrained EfficientNet
+77785503,2,training is fine and only new predictions fail
+60596666,4,accuracy metric on a regression
+68521906,4,defect is in the accuracy metric
+63087017,1,posted layer sizes do not match so the code stops
+53759415,kept,binary loss for 35 classes
+64634468,kept,categorical loss with one sigmoid output
+62972000,4,accuracy metric on a regression
+60316768,2,training is fine and only the webcam input is unscaled
+46752903,kept,inputs up to 100 make the loss nan
+69734256,kept,nll_loss on raw outputs
+37213388,kept,Adam replaced by SGD
+56964657,6,needs the CartPole game
+64186235,3,answer asks questions and lists general tips
+51354140,5,one-hot input changes the shape of the recurrent layer
+65263363,6,needs pretrained ResNet152 weights
+61497523,5,answer also changes the number of layers and nodes
+60608289,kept,digit images not normalized
+47216529,3,answer lists general tips
+70119237,kept,layers created again at every call
+40369951,kept,learning rate of 0.1 for Adam
+44916703,3,answer gives debugging advice and guesses
+73678326,4,nn.ReLU and F.relu compute the same values
+64777959,2,question on how to predict after training
+45378493,kept,softmax on one output
