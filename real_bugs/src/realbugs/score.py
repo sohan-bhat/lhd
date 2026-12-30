@@ -77,7 +77,7 @@ def score(runs: list[dict]) -> dict:
     good, bad = last["calibration"] + last["healthy"], [v if math.isfinite(v) else -1e30 for v in last["bug"]]
     p = 1.0 if len(set(good + bad)) == 1 else float(mannwhitneyu(bad, good, alternative="less").pvalue)
     result = {"fixed_score": float(np.median(good)), "bug_score": float(np.median(bad)), "p": p,
-              "epochs": len(fixed[0]["history"]), "layers": len(fixed[0]["layers"])}
+              "epochs": len(fixed[0]["history"]), "layers": len(fixed[0]["layers"]), "last_layer": list(fixed[0]["layers"])[-1]}
     if not p < 0.05:
         return {"status": "not reproduced", **result}
     histories = [r["history"] for r in by["calibration"]]
@@ -123,6 +123,11 @@ def main() -> None:
             "detected_runs": sum(r[f"{method}_runs"] for r in good),
             "false_positives": sum(r[f"{method}_false"] for r in good),
             "median_epoch": float(np.median([r[f"{method}_epoch"] for r in good if r[f"{method}_epoch"]])) if good else None}
+    found = [r for r in good if r["lhd_runs"] >= 3]
+    summary["diagnoses"] = {c: sum(r["cause"] == c for r in found) for c in sorted({r["cause"] for r in found})}
+    last = [r for r in good if r.get("kind") == "last activation"]
+    summary["last_activation"] = {"bugs": len(last), "detected_bugs": sum(r["lhd_runs"] >= 3 for r in last),
+                                  "last_layer_named": sum(r["lhd_runs"] >= 3 and r["layer"] == r["last_layer"] for r in last)}
     (args.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 

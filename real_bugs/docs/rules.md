@@ -50,4 +50,5 @@ A bug is reproduced when the final score of the 5 runs with the bug is lower tha
 - LHD has the settings of the study, with a margin of 0.5, a floor of 0.05, a patience of three consecutive epochs, and five signals. The four-signal variant is scored too.
 - For the accuracy baseline, a detection is recorded when the score is below the lowest healthy value for three consecutive epochs.
 - A bug counts as detected when at least 3 of the 5 runs are detected.
+- The diagnosis and the layer of a bug are the most common ones in the detected runs. For a bug of the kind last activation, the defect is in the last layer, so the number of such bugs where LHD names the last layer is given.
 - Every number is given for all reproduced bugs and never only for a chosen group.
