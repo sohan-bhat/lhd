@@ -1,9 +1,9 @@
 """Gets questions about bad training with their answers, by a fixed search.
 
 The first search takes Stack Overflow questions with an accepted answer. The second search takes
-Stack Overflow questions with no accepted answer, together with the highest answer that has at
-least one vote, and questions with an accepted answer from Data Science, Cross Validated and
-Artificial Intelligence.
+the pages that the first search left out, Stack Overflow questions with no accepted answer together
+with the highest answer that has at least one vote, and questions with an accepted answer from Data
+Science, Cross Validated and Artificial Intelligence.
 """
 
 import gzip
@@ -103,37 +103,43 @@ def answers(folder: Path, found: dict, name: str) -> None:
     print(len(rows), "accepted answers, quota left", data.get("quota_remaining"))
 
 
-def more(folder: Path, site: str, accepted: bool) -> None:
-    """The second search, for one site."""
-    found, rows, left = {}, {}, 300
-    pages = MAX_PAGES if site == "stackoverflow" else 2
-    for word in TITLE_WORDS:
-        for tag in ("keras", "pytorch", "tensorflow", "neural-network", *(() if site == "stackoverflow" else ("deep-learning",))):
-            page, again = 1, True
-            while again and page <= pages and left > 5:
-                data = get("search/advanced", site, tagged=tag, sort="votes", order="desc", page=page, title=word,
-                           accepted=str(accepted), answers=1)
-                add(found, data.get("items", []), f"{site}/{tag}/title {word}")
-                again, page, left = data.get("has_more", False), page + 1, data.get("quota_remaining", 0)
+def more(folder: Path, name: str) -> None:
+    """One part of the second search, where the name is a site, stackoverflow_deep or stackoverflow_voted."""
+    site, _, part = name.partition("_")
+    accepted, found, rows, left = part != "voted", {}, {}, 300
+    if part == "deep":
+        log = json.loads((folder / "searches_title.json").read_text())
+        searches = [(x["tag"], x["text"], MAX_PAGES + 1, 15) for x in log if x["more"]]
+    else:
+        tags = TAGS if site == "stackoverflow" else (*TAGS, "deep-learning")
+        searches = [(tag, word, 1, MAX_PAGES if site == "stackoverflow" else 2) for word in TITLE_WORDS for tag in tags]
+    for tag, word, page, last in searches:
+        again = True
+        while again and page <= last and left > RESERVE:
+            data = get("search/advanced", site, tagged=tag, sort="votes", order="desc", page=page, title=word,
+                       accepted=str(accepted), answers=1)
+            add(found, data.get("items", []), f"{site}/{tag}/title {word}")
+            again, page, left = data.get("has_more", False), page + 1, data.get("quota_remaining", 0)
     ids = sorted(i for i, q in found.items() if not verdict({**q, "answer_body": "x" * 40}, SETUP))
-    print(len(found), "questions,", len(ids), "pass the filter, quota left", left, flush=True)
+    print(name, len(found), "questions,", len(ids), "pass the filter, quota left", left, flush=True)
     for start in range(0, len(ids), 50):
         if left <= 2:
             print("The daily API quota is used up. Run the command again tomorrow.")
             break
-        data = get("questions/" + ";".join(map(str, ids[start:start + 50])) + "/answers", site, sort="votes", order="desc")
-        left = data.get("quota_remaining", 0)
-        for a in data.get("items", []):
-            old = rows.get(a["question_id"])
-            better = a.get("is_accepted") if accepted else a["score"] >= 1 and (old is None or a["score"] > old["score"])
-            if better:
-                rows[a["question_id"]] = {"id": a["answer_id"], "question": a["question_id"], "score": a["score"],
-                                          "author": a.get("owner", {}).get("display_name"),
-                                          "license": a.get("content_license"), "body": a["body"]}
-    name = site.replace(".stackexchange", "") + ("" if accepted else "_voted")
+        page, again = 1, True
+        while again and left > 2:
+            data = get("questions/" + ";".join(map(str, ids[start:start + 50])) + "/answers", site, sort="votes", order="desc", page=page)
+            again, page, left = data.get("has_more", False), page + 1, data.get("quota_remaining", 0)
+            for a in data.get("items", []):
+                old = rows.get(a["question_id"])
+                better = a.get("is_accepted") if accepted else a["score"] >= 1 and (old is None or a["score"] > old["score"])
+                if better:
+                    rows[a["question_id"]] = {"id": a["answer_id"], "question": a["question_id"], "score": a["score"],
+                                              "author": a.get("owner", {}).get("display_name"),
+                                              "license": a.get("content_license"), "body": a["body"]}
     save(folder / f"more_questions_{name}.jsonl.gz", found)
     save(folder / f"more_answers_{name}.jsonl.gz", rows)
-    print(name, len(found), "questions,", len(rows), "with a usable answer, quota left", left)
+    print(name, len(rows), "questions with a usable answer, quota left", left, flush=True)
 
 
 if __name__ == "__main__":
@@ -142,4 +148,4 @@ if __name__ == "__main__":
     if kind in ("phrase", "title"):
         answers(out, questions(out, kind == "title"), kind)
     else:
-        more(out, kind, kind != "stackoverflow")
+        more(out, kind)

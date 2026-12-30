@@ -24,7 +24,7 @@ SYMPTOM = re.compile(
     r"guess(?:es|ing)?", re.I)
 
 
-SITES = {"stackoverflow_voted": ("so", "stackoverflow.com"), "datascience": ("ds", "datascience.stackexchange.com"),
+SITES = {"stackoverflow_deep": ("so", "stackoverflow.com"), "stackoverflow_voted": ("so", "stackoverflow.com"), "datascience": ("ds", "datascience.stackexchange.com"),
          "stats": ("cv", "stats.stackexchange.com"), "ai": ("ai", "ai.stackexchange.com")}
 
 
@@ -39,6 +39,7 @@ def load_more(folder: Path, seen: set) -> list[dict]:
         for q in map(json.loads, gzip.open(path, "rt")):
             if (short == "so" and q["id"] in seen) or q["id"] not in answers:
                 continue
+            seen.add(q["id"] if short == "so" else f"{short}{q['id']}")
             a = answers[q["id"]]
             posts.append({**q, "answer_body": a["body"], "answer_author": a["author"], "answer": a["id"], "site": short,
                           "url": f"https://{host}/questions/{q['id']}"})
