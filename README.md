@@ -1,33 +1,42 @@
-# LHD
+# LHD: Early Detection of Silent Training Failures in Neural Networks
 
-Layer Health Diagnostics, early detection of silent training failures in neural networks
+As models advance, the compute needed for training increases exponentially. Many runs are also experimental, which makes one kind of bug expensive to deal with, namely the silent failure. For instance, a layer in a convolutional neural network may stop learning while the outputs look normal. Layer Health Diagnostics, or LHD, checks each layer during training and stops a run when a layer breaks.
 
-A layer can stop learning during training with no error, while the accuracy still looks normal. With LHD, the weight change, weight norm, gradient norm and dead units of every layer are recorded after each epoch and compared with the range from 20 healthy runs of the same network. When one signal is outside that range for three epochs in a row, the run is stopped and the layer is reported with a probable cause.
+The study was finished in November 2026, and the paper is at [sohanbhat.me/research/lhd](https://sohanbhat.me/research/lhd).
 
 ## Results
 
-The study was finished in November 2026, with 885 training runs of a fully connected network, a CNN and a character transformer. One fault was planted in each of 470 runs, either a frozen layer or a layer with 10%, 25% or 50% of the units dead. Every detail is in [the paper](https://sohanbhat.me/research/lhd) and [the full report](results/REPORT.md).
+I trained 885 runs in total and calibrated the healthy ranges of each network on 20 healthy runs. A fault was then injected into 470 runs, 50 held-out healthy runs per network were reserved to measure false positives, and the remaining runs were used to test other kinds of faults.
 
 | | LHD | Four-signal variant | Accuracy baseline |
 |---|---|---|---|
 | Detected faulty runs, out of 470 | 459 | 411 | 166 |
 | Detected, out of the 105 runs with an accuracy loss of 2 points or more | 105 | 94 | 60 |
-| Median detection epoch | 3 | 3 | 6 |
 | False positives, out of 150 healthy runs | 6 | 3 | 7 |
 
-The detection rate with LHD was 97.7% on the fully connected network, 95.3% on the CNN and 100% on the transformer, and the correct layer was reported in 452 of the 459 detections. With the accuracy baseline, a run is detected when the validation accuracy is below all 20 healthy runs for three epochs in a row.
+The detection rate was similar across all three networks, with 97.7% on the fully connected network, 95.3% on the CNN, and 100% on the character transformer. In 452 of the 459 detections, or 98%, the reported layer was the layer with the injected fault. The median detection epoch was 3 on every network, which is one fifth of a 15 epoch run and less than one sixth of a 20 epoch run.
 
-I planned and ran the study with four signals, and after examining the missed runs I added a fifth, the share of units dead since before training. The rule for the fifth signal was set on runs that were never scored, but only the four-signal variant is a planned test.
+Exactly one fault was injected into each faulty run, either a frozen-layer fault or a dead-unit fault. In a frozen-layer fault, the weights of one layer are never updated. In a dead-unit fault, 10%, 25%, or 50% of the units in one layer are forced to an output of zero. For the accuracy baseline, a detection is recorded when validation accuracy is below the lowest healthy value for three consecutive epochs.
 
-In the CNN run below, the second convolutional layer is frozen, so the weight change is 0 from the first epoch. The run is stopped at epoch 3, while the accuracy is inside the healthy range for all 15 epochs.
+I first conducted the entire evaluation with a four-signal variant without the always-dead fraction. After examining the false negatives of that variant, I added the always-dead fraction as the fifth signal. I set the rule for that signal on runs that were never scored, and I then scored every run once more.
 
-![Weight change and validation accuracy of one CNN run with a frozen layer](blog/img/how_lhd_works.png)
+## Layer Health Diagnostics
 
-## Limits
+The four stages of LHD are recording, calibration, detection, and diagnosis. During a run, five signals are recorded for each layer after every epoch, namely weight change, gradient norm, weight norm, dead-unit fraction, and always-dead fraction. The output of a dead unit is zero for every input of a fixed probe batch of 256 examples, and an always-dead unit is a unit that was dead before training and at every epoch since.
 
-- LHD is not needed for frozen layers, because with a check for a weight change of exactly zero, all 200 were detected at epoch 1 with no false positives, two epochs before LHD.
-- All 11 missed runs had 10% of the units in one layer dead, with an accuracy loss under 2 points in every run.
-- Every fault was planted in a small network, with 41,659 to 242,762 parameters, so natural bugs and large networks are still untested.
+During calibration, a healthy range is measured for every signal, layer, and epoch on 20 healthy runs of the same network. A detection is raised when a signal is outside the healthy range for three consecutive epochs. The run is then terminated, and the layer is reported together with a probable cause.
+
+One run with a frozen-layer fault in the second convolutional layer of the CNN is shown below. The weight change of that layer is exactly 0 from the first epoch, while validation accuracy is inside the healthy range for the entire run. A detection was raised at epoch 3, and a frozen layer was reported as the cause.
+
+![Weight change and validation accuracy for one CNN run with a frozen layer](blog/img/how_lhd_works.png)
+
+## Limitations
+
+- The full method is not needed for frozen-layer faults. With a zero-change test, in which each layer is checked only for a weight change of exactly zero, all 200 frozen layers were identified at epoch 1 with no false positives, two epochs ahead of LHD.
+- The smallest dead-unit fault is below the sensitivity of LHD. All 11 false negatives were runs with a dead-unit fault on 10% of the units in a layer, and the accuracy loss was under 2 points in every one of those runs.
+- Every fault in this study was injected and made visible in the recorded signals, so an evaluation on naturally occurring bugs is the next step.
+- Every unit in a dead-unit fault was disabled before training, which is the case that the always-dead fraction was designed for. The gain from the fifth signal may therefore be smaller on other bugs.
+- No fault was injected into the training data, so label errors and similar data faults are still untested.
 
 ## Install
 
