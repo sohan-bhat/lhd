@@ -2,6 +2,7 @@
 
 library  PyTorch
 symptom  the loss moves between 0.65 and 0.73 for 50,000 steps
+kind     training loop
 defect   optimizer.step() is missing, a softmax comes before CrossEntropyLoss, and dropout is 0.5
 fix      the step is added, and the softmax and the dropout are removed
 data     same, the four rows of the post

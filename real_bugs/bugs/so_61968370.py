@@ -2,6 +2,7 @@
 
 library  Keras
 symptom  accuracy stays at 0.5 and the loss at 0
+kind     last activation
 defect   a softmax on a single output with categorical_crossentropy for two classes
 fix      a sigmoid output with binary_crossentropy
 data     stand-in, two classes of CIFAR-10 at the 32x32x3 size of the post

@@ -2,6 +2,7 @@
 
 library  TensorFlow 1, rebuilt in PyTorch
 symptom  accuracy stays at 0.113 and the loss at 2.3
+kind     start weights
 defect   both weight matrices start at zero
 fix      start weights from a truncated normal with a standard deviation of 0.1
 data     same, MNIST
