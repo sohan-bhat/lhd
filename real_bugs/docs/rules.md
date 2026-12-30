@@ -29,7 +29,15 @@ The first search takes Stack Overflow questions with an accepted answer. The sec
 
 ## Pilot
 
-Every program first gets three fixed runs and three runs with the bug, on seeds that are never scored. A program changes at most once after the pilot, and only when a run ends with an error, a run is too slow, the program differs from the post, or the fixed program does not learn because of the size of the data, the number of epochs, or the stand-in data. The defect of the post never changes. LHD's reports are never computed for a pilot run, and [data/changes.csv](../data/changes.csv) lists every changed program. No program changes after the scored runs start.
+Every program first gets three fixed runs and three runs with the bug, on seeds that are never scored. A program changes at most once after the pilot, and only for one of five reasons.
+
+1. A run ends with an error.
+2. A run takes longer than 60 seconds.
+3. The program differs from the post.
+4. The fixed program does not learn.
+5. The bad training of the post does not appear.
+
+For reasons 4 and 5, only parts that the post leaves open change, such as the size of the data, the number of epochs, and the stand-in data. The defect and the fix never change. LHD's reports are never computed for a pilot run, and [data/changes.csv](../data/changes.csv) lists every changed program. No program changes after the scored runs start.
 
 This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed.
 
