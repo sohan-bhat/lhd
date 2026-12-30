@@ -53,7 +53,7 @@ The library needs only numpy, and PyTorch is needed only for PyTorch models and 
 
 ## Use
 
-The saved run from the figure can be replayed in a few seconds.
+The saved run in the figure can be replayed through LHD in a few seconds.
 
 ```python
 import gzip
@@ -70,9 +70,9 @@ report = replay(faulty["history"], healthy_band(healthy), margin=0.5, floor=0.05
 print(report["epoch"], report["layer"], report["cause"])
 ```
 
-The output is `3 conv2 frozen_layer`, and the next step is in `report["check"]`, which is to check that the parameters of this layer are passed to the optimizer.
+The output is `3 conv2 frozen_layer`, a detection at epoch 3 in conv2 with a frozen layer reported as the cause.
 
-A PyTorch model on the CPU is watched with three calls in the training loop.
+A PyTorch model on the CPU is watched with three calls in the training loop, and the run is terminated when a detection is raised.
 
 ```python
 from lhd.baseline import SIGNALS_V2, healthy_band, load_history
@@ -100,33 +100,35 @@ for epoch in range(1, epochs + 1):
         break
 ```
 
-The probe batch is a fixed numpy array of inputs, 256 in the study. Each healthy run is recorded with the same three calls on `Recorder(adapter, probe_batch)` from `lhd.recorder` and saved with `recorder.save(path, metadata)`.
+Each healthy run for calibration is recorded with the same three calls on `Recorder(adapter, probe_batch)` from `lhd.recorder` and saved with `recorder.save(path, metadata)`.
 
-## Reproduce
+## Commands
 
 | Command | Result |
 |---|---|
 | `make setup` | The exact package versions of the study, on Python 3.10 |
 | `make test` | Every test |
-| `make results` | Every table, figure and report, rebuilt from the saved runs |
+| `make results` | Every table, figure, and report, rebuilt from the saved runs |
 | `make runs` | All 885 runs trained again, 107 CPU hours, safe to stop and restart |
 
-The LHD and four-signal numbers above are printed by the first command below in under a minute. With the second, a CNN is trained with a frozen layer and stopped at epoch 3 of 15, and datasets are downloaded to `data/` on first use.
+The detections of LHD and the four-signal variant are printed by the first command below in under a minute. With the second, a CNN is trained with a frozen layer and the run is terminated at epoch 3 of 15. Datasets are downloaded to `data/` on first use.
 
 ```sh
 PYTHONPATH=src .venv-exp/bin/python -m experiments.v2
 PYTHONPATH=src .venv-exp/bin/python -m experiments.demo --arch cnn --fault frozen --layer conv2
 ```
 
-## Files
+## Code and data
+
+The code, every saved run, and every table of this study are available in this repo.
 
 | Path | Content |
 |---|---|
-| [src/lhd](src/lhd) | The library, from `recorder.py` to `baseline.py`, `detector.py` and `diagnosis.py` |
-| [src/experiments](src/experiments) | The study, with every run and seed in `grid.py` |
+| [src/lhd](src/lhd) | Recording in `recorder.py`, calibration in `baseline.py`, detection in `detector.py`, and diagnosis in `diagnosis.py` |
+| [src/experiments](src/experiments) | The experiments, with every run and seed in `grid.py` |
 | [src/tests](src/tests) | The tests |
-| [results/REPORT.md](results/REPORT.md) | Every result, with 22 figures |
-| [results/METHODS.md](results/METHODS.md) | How every number was produced |
+| [results/REPORT.md](results/REPORT.md) | The full report, with 22 figures |
+| [results/METHODS.md](results/METHODS.md) | The methods record |
 | [results/LHD_data.xlsx](results/LHD_data.xlsx) | Every table in one workbook |
 | [results/runs](results/runs) | Every saved run |
 | [blog/lhd.md](blog/lhd.md) | The blog post |
