@@ -28,11 +28,12 @@ def program(fixed, run):
     net = Net()
     optimizer = torch.optim.Adam(net.parameters(), lr=0.001) if fixed else torch.optim.SGD(net.parameters(), lr=0.5)
     run.watch(net, xv, lambda: accuracy(output(net, xv), yv))
-    for epoch in run.epochs(12):
-        for xb, yb in minibatches(x, one_hot(y, 10), 10):
-            optimizer.zero_grad()
-            h = net(xb)
-            loss = -(yb * torch.log(h) + (1 - yb) * torch.log(1 - h)).sum(1).mean()
-            loss.backward()
-            run.batch()
-            optimizer.step()
+    for epoch in run.epochs(14):
+        for _ in range(3):  # the network of the post breaks after about 42,000 steps
+            for xb, yb in minibatches(x, one_hot(y, 10), 10):
+                optimizer.zero_grad()
+                h = net(xb)
+                loss = -(yb * torch.log(h) + (1 - yb) * torch.log(1 - h)).sum(1).mean()
+                loss.backward()
+                run.batch()
+                optimizer.step()
