@@ -27,6 +27,12 @@ The first search takes Stack Overflow questions with an accepted answer. The sec
 - The data is a subset when the full data is slow, and every program records 10 to 20 epochs.
 - The score is measured the same way with the bug and with the fix.
 
+## Pilot
+
+Every program first gets three fixed runs and three runs with the bug, on seeds that are never scored. A program changes at most once after the pilot, and only when a run ends with an error, a run is too slow, the program differs from the post, or the fixed program does not learn because of the size of the data, the number of epochs, or the stand-in data. The defect of the post never changes. LHD's reports are never computed for a pilot run, and [data/changes.csv](../data/changes.csv) lists every changed program. No program changes after the scored runs start.
+
+This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed.
+
 ## Runs
 
 | Runs of each bug | Program | Seeds | Use |

@@ -18,6 +18,8 @@ export PYTHONPATH=src
 ```sh
 python -m pytest
 python -m realbugs.run --only so_48187607
+python -m realbugs.run --pilot --out pilot
+python -m realbugs.pilot pilot
 python -m realbugs.run --workers 4
 python -m realbugs.score
 ```
