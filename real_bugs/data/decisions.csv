@@ -79,3 +79,43 @@ question,decision,reason
 73678326,4,nn.ReLU and F.relu compute the same values
 64777959,2,question on how to predict after training
 45378493,kept,softmax on one output
+44842537,kept,One sample per step with a learning rate of 0.000001
+47750930,kept,Hashing gives the same class number to several classes
+54883847,5,Answer changes the last layer from one unit to all classes
+54096140,4,Defect is the accuracy metric and targets lie in 0 to 1
+60766775,kept,Softmax output and sigmoid layers in a regression
+52209851,3,Answer gives general advice against overfitting and names no defect
+46639430,3,Answer guesses at start weights from 0 to n without numbers
+55552366,6,Needs the CartPole game simulator
+70950212,5,Answer adds a Dense layer to a network without weights
+54914998,2,Author reports good training and validation accuracy above 0.8
+55445996,2,Author reports a training accuracy of 0.96
+70786197,3,Answer explains a metric difference and names no defect
+61577747,6,Needs the pretrained ResNet50 weights
+58324880,4,Answer only changes how the loss is logged
+58055105,kept,Softmax on a single output for two classes
+56164693,kept,Sigmoid output cannot reach the target of 100
+41756328,kept,Softmax output goes into a sigmoid loss for logits
+41600519,5,Answer replaces the network with a much smaller network
+41823068,6,Needs the pretrained VGG16 features
+65340258,3,Answer blames the zero hidden state and gives no fix
+63369206,4,Only the validation loss is measured at the wrong time
+52086910,2,Author asks for the loss before training
+54978041,kept,Softmax on a single output in a regression
+76825089,3,Defect is in TensorFlow for Apple chips
+49189397,3,Answer does not know why Adam fails and tries all optimizers
+55912952,5,Answer adds a second input to the only layer
+40029904,kept,Sequences are cut across the batch axis
+56313380,2,Author reports a training accuracy of 0.98
+47235290,kept,Learning rate of 0.1 is too high for large start weights
+53713289,kept,Zeros are added at the end of short comments
+59131007,3,Answer says random labels cannot be learned and names no defect
+58134005,3,Answer restructures the loss and names no defect
+45009776,1,Program fits three scalar numbers and has no layer
+62566558,6,Needs the pretrained MobileNet weights
+64998875,6,Needs the pretrained InceptionV3 weights
+48486598,kept,Linear activations in all layers
+36127436,kept,Summed loss over all images and zero start weights
+54275436,6,NaN comes from a data file that the post lacks
+59363397,3,Answer sees no obvious way to improve the program
+61723364,3,Answer gives a general statement about data variety
