@@ -4,6 +4,13 @@ on:
     branches: [main]
     paths: [".github/run.json"]
   workflow_dispatch:
+    inputs:
+      shards:
+        description: Number of machines
+        default: "8"
+      options:
+        description: Options of realbugs.run, such as --pilot --only so_48187607
+        default: "--pilot"
 permissions:
   contents: read
 jobs:
@@ -16,11 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: plan
+        env:
+          SHARDS: ${{ inputs.shards }}
+          OPTIONS: ${{ inputs.options }}
         run: |
-          count=$(jq -r .shards .github/run.json)
+          count=${SHARDS:-$(jq -r .shards .github/run.json)}
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "shards=$(jq -nc --argjson n "$count" '[range($n)]')" >> "$GITHUB_OUTPUT"
-          echo "options=$(jq -r '.options // ""' .github/run.json)" >> "$GITHUB_OUTPUT"
+          echo "options=${OPTIONS:-$(jq -r '.options // ""' .github/run.json)}" >> "$GITHUB_OUTPUT"
   train:
     needs: plan
     runs-on: ubuntu-latest
@@ -35,6 +45,7 @@ jobs:
       KERAS_BACKEND: torch
       OMP_NUM_THREADS: 1
       MKL_NUM_THREADS: 1
+      OPTIONS: ${{ needs.plan.outputs.options }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,7 +61,7 @@ jobs:
       - run: python -m realbugs.store
       - if: matrix.shard == 0
         run: python -m pytest -q
-      - run: python -m realbugs.run --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.count }} --workers 4 --out runs ${{ needs.plan.outputs.options }}
+      - run: python -m realbugs.run --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.count }} --workers 4 --out runs $OPTIONS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
