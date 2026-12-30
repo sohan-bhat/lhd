@@ -13,6 +13,7 @@ SEED = 20261230
 MODEL = re.compile(r"Dense\(|Linear\(|Conv[123]D?d?\(|LSTM|GRU|SimpleRNN|nn\.Module|Sequential|tf\.Variable|tf\.layers|"
                    r"tf\.matmul|fully_connected|Embedding\(")
 TRAINS = re.compile(r"\.fit\(|fit_generator|\.backward\(|\.minimize\(|train_on_batch|apply_gradients|GradientTape|\.step\(")
+SETUP = re.compile(r"\.compile\(|optimizer|optim\.|loss", re.I)
 CRASH = re.compile(r"Traceback \(most recent|\b\w*(?:Error|Exception): ")
 CRASH_TITLE = re.compile(r"error\b(?! rate)|exception|traceback|cuda|gpu|install|version|import", re.I)
 SYMPTOM = re.compile(
@@ -65,14 +66,14 @@ def plain(body: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", html.unescape(re.sub(r"<[^>]+>", "", body))).strip()
 
 
-def verdict(post: dict) -> str:
+def verdict(post: dict, trains: re.Pattern = TRAINS) -> str:
     """The first rule that removes the post, or an empty string for a post that stays."""
     text = plain(post["body"])
     parts = text.split("```")
     code, words = "\n".join(parts[1::2]), post["title"] + "\n" + "\n".join(parts[0::2])
     if not MODEL.search(code):
         return "no network code"
-    if not TRAINS.search(code):
+    if not trains.search(code):
         return "no training code"
     if CRASH.search(text) or CRASH_TITLE.search(html.unescape(post["title"])):
         return "crash or setup problem"
@@ -87,8 +88,12 @@ def verdict(post: dict) -> str:
 
 def main(folder: Path, out: Path, second: bool) -> None:
     first = load(folder)
-    posts = load_more(folder, {p["id"] for p in first}) if second else first
-    reasons = {(p.get("site"), p["id"]): verdict(p) for p in posts}
+    if second:
+        # Posts of the first search with a loss or an optimizer but no training call join the second search
+        posts = load_more(folder, {p["id"] for p in first}) + [p for p in first if verdict(p) == "no training code"]
+    else:
+        posts = first
+    reasons = {(p.get("site"), p["id"]): verdict(p, SETUP if second else TRAINS) for p in posts}
     kept = [p for p in posts if not reasons[p.get("site"), p["id"]]]
     random.Random(SEED).shuffle(kept)
     out.mkdir(parents=True, exist_ok=True)

@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from realbugs.choose import verdict
+from realbugs.choose import SETUP, verdict
 
 API = "https://api.stackexchange.com/2.3"
 TAGS = ("keras", "pytorch", "tensorflow", "neural-network")
@@ -115,7 +115,7 @@ def more(folder: Path, site: str, accepted: bool) -> None:
                            accepted=str(accepted), answers=1)
                 add(found, data.get("items", []), f"{site}/{tag}/title {word}")
                 again, page, left = data.get("has_more", False), page + 1, data.get("quota_remaining", 0)
-    ids = sorted(i for i, q in found.items() if not verdict({**q, "answer_body": "x" * 40}))
+    ids = sorted(i for i, q in found.items() if not verdict({**q, "answer_body": "x" * 40}, SETUP))
     print(len(found), "questions,", len(ids), "pass the filter, quota left", left, flush=True)
     for start in range(0, len(ids), 50):
         if left <= 2:
