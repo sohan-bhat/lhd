@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 ROLES = {"calibration": (True, range(0, 20)), "healthy": (True, range(1000, 1005)), "bug": (False, range(2000, 2005))}
-SMOKE = {"calibration": (True, range(0, 1)), "healthy": (True, range(1000, 1001)), "bug": (False, range(2000, 2001))}
+PILOT = {"pilot_fixed": (True, range(5000, 5003)), "pilot_bug": (False, range(6000, 6003))}
 LIMIT = 300
 
 
@@ -76,12 +76,12 @@ def main() -> None:
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--only", nargs="*", help="names of bug programs, such as so_48187607")
-    parser.add_argument("--smoke", action="store_true", help="one run per role, to test new programs")
+    parser.add_argument("--pilot", action="store_true", help="three runs with and without the bug, on seeds that are never scored")
     args = parser.parse_args()
     files = sorted(args.bugs.glob("*.py"))
-    files = [f for f in files if f.stem in args.only] if args.only else files[args.shard::args.shards]
+    files = [f for f in files if not args.only or f.stem in args.only][args.shard::args.shards]
     args.out.mkdir(parents=True, exist_ok=True)
-    roles = SMOKE if args.smoke else ROLES
+    roles = PILOT if args.pilot else ROLES
     tasks = [(str(f), role, fixed, seed) for f in files if not (args.out / f"{f.stem}.json.gz").exists()
              for role, (fixed, seeds) in roles.items() for seed in seeds]
     need = sum(len(seeds) for _, seeds in roles.values())
@@ -95,17 +95,17 @@ def main() -> None:
                     json.dump(rows, f)
                 errors = [r["error"] for r in rows if "error" in r]
                 bad += bool(errors)
-                scores = {role: round(_last(rows, role), 3) for role in ("calibration", "bug")}
-                print(result["bug"], f"{sum(r['seconds'] for r in rows) / need:.1f} s per run, final score fixed",
-                      scores["calibration"], "bug", scores["bug"], f"ERROR {errors[0]}" if errors else "", flush=True)
+                print(result["bug"], f"| {sum(r['seconds'] for r in rows) / need:.1f} s per run | fixed", _last(rows, True),
+                      "| bug", _last(rows, False), f"| ERROR {errors[0]}" if errors else "", flush=True)
                 del done[result["bug"]]
     print(len(files), "programs,", bad, "with an error")
     sys.exit(0)
 
 
-def _last(rows: list[dict], role: str) -> float:
-    values = [r["history"][-1]["val_accuracy"] for r in rows if r["role"] == role and "history" in r]
-    return sorted(values)[len(values) // 2] if values else float("nan")
+def _last(rows: list[dict], fixed: bool) -> str:
+    """The lowest, median and highest final score of the runs."""
+    values = sorted(r["history"][-1]["val_accuracy"] for r in rows if r["fixed"] == fixed and "history" in r)
+    return " ".join(f"{values[i]:.4g}" for i in (0, len(values) // 2, -1)) if values else "none"
 
 
 if __name__ == "__main__":
