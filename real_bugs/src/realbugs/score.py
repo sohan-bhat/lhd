@@ -96,6 +96,19 @@ def score(runs: list[dict]) -> dict:
     return {"status": "reproduced", **result}
 
 
+def markdown(summary: dict) -> str:
+    """The results table of the README."""
+    n, runs = summary["bugs"], summary["faulty_runs"]
+    lines = [f"| {n} reproduced bugs | LHD | Four-signal variant | Accuracy baseline |", "|---|---|---|---|"]
+    for title, key, total in (("Bugs detected", "detected_bugs", n), ("Runs with the bug detected", "detected_runs", runs),
+                              ("False positives in healthy runs", "false_positives", summary["healthy_runs"]),
+                              ("Median detection epoch", "median_epoch", None)):
+        cells = [summary[m][key] for m in METHODS]
+        shown = [f"{c:,} of {total:,} ({c / total:.0%})" if total else f"{c:g}" for c in cells]
+        lines.append(f"| {title} | " + " | ".join(shown) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=Path("runs"))
@@ -129,6 +142,7 @@ def main() -> None:
     summary["last_activation"] = {"bugs": len(last), "detected_bugs": sum(r["lhd_runs"] >= 3 for r in last),
                                   "last_layer_named": sum(r["lhd_runs"] >= 3 and r["layer"] == r["last_layer"] for r in last)}
     (args.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (args.out / "table.md").write_text(markdown(summary) if good else "")
     print(json.dumps(summary, indent=1))
 
 
