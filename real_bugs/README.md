@@ -22,4 +22,4 @@ python -m realbugs.run --workers 4
 python -m realbugs.score
 ```
 
-The rules are in [docs/rules.md](docs/rules.md), and the authors of the posts are in [data/credits.csv](data/credits.csv).
+The rules are in [docs/rules.md](docs/rules.md). The programs in `bugs` are rebuilt from Stack Overflow posts and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with the authors of every post in [data/credits.csv](data/credits.csv).
