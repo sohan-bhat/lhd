@@ -1,0 +1,58 @@
+"""Scoring on made histories where the right answer is known."""
+
+import numpy as np
+
+from realbugs.score import accuracy_epoch, score
+
+
+def history(rng, change=0.2, top=0.9, epochs=10):
+    rows = []
+    for e in range(1, epochs + 1):
+        noise = 1 + 0.05 * rng.uniform(-1, 1)
+        rows.append({"epoch": e, "val_accuracy": top * e / epochs * noise, "layers": {"fc": {
+            "weight_change": change * noise, "weight_norm": 5 * noise, "grad_norm": 1 * noise,
+            "dead_unit_fraction": 0.1 * noise, "never_fired_fraction": 0.05 * noise, "bias_change": 0.1}}})
+    return rows
+
+
+def runs(bug):
+    rng = np.random.default_rng(0)
+    made = [{"role": "calibration", "seed": s, "history": history(rng)} for s in range(20)]
+    made += [{"role": "healthy", "seed": 1000 + s, "history": history(rng)} for s in range(5)]
+    made += [{"role": "bug", "seed": 2000 + s, "history": history(rng, **bug)} for s in range(5)]
+    return [{**r, "layers": {"fc": [[3, 3]]}} for r in made]
+
+
+def test_frozen_layer_is_detected_at_epoch_three():
+    result = score(runs({"change": 0.0, "top": 0.5}))
+    assert result["status"] == "reproduced" and result["lhd_runs"] == 5 and result["lhd_epoch"] == 3
+    assert result["cause"] == "frozen_layer" and result["layer"] == "fc"
+    assert result["lhd_false"] == result["accuracy_false"] == 0 and result["accuracy_runs"] == 5
+
+
+def test_equal_scores_are_not_reproduced():
+    assert score(runs({}))["status"] == "not reproduced"
+
+
+def test_problems_have_a_status():
+    base = runs({"top": 0.5})
+    assert score([*base[:-1], {**base[-1], "error": "ValueError: x"}])["status"] == "error"
+    assert score([*base[:-1], {**base[-1], "layers": {"fc": [[3, 4]]}}])["status"] == "layers differ"
+    base[0]["history"][2]["layers"]["fc"]["grad_norm"] = float("nan")
+    assert score(base)["status"] == "fixed program diverged"
+
+
+def test_nan_run_with_the_bug_counts_for_every_method():
+    bad = runs({"top": 0.5})
+    for r in bad[-5:]:
+        for e in r["history"][1:]:
+            e["val_accuracy"] = 0.0
+            e["layers"]["fc"] = {k: float("nan") for k in e["layers"]["fc"]}
+    result = score(bad)
+    assert result["status"] == "reproduced" and result["lhd_runs"] == 5 and result["cause"] == "diverged"
+
+
+def test_accuracy_baseline_needs_three_epochs_in_a_row():
+    low = np.array([0.5] * 6)
+    rows = [{"epoch": i + 1, "val_accuracy": v} for i, v in enumerate([0.4, 0.4, 0.6, 0.4, 0.4, 0.4])]
+    assert accuracy_epoch(rows, low) == 6 and accuracy_epoch(rows[:5], low) is None

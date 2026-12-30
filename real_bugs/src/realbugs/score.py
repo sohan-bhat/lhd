@@ -1,0 +1,131 @@
+"""Scores LHD on the saved runs of every bug, by the rules in docs/rules.md."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from scipy.stats import mannwhitneyu
+
+from lhd.baseline import SIGNALS, SIGNALS_V2, healthy_band
+from lhd.replay import replay
+
+MARGIN, FLOOR, PATIENCE = 0.5, 0.05, 3
+METHODS = ("lhd", "four_signal", "accuracy")
+FIELDS = ("library", "symptom", "kind", "defect", "fix", "data", "scale")
+
+
+def about(path: Path) -> dict:
+    """The title and the fields at the top of a bug program."""
+    lines = path.read_text().split('"""')[1].strip().splitlines()
+    found = {"title": lines[0].strip()}
+    for line in lines[1:]:
+        name, _, value = line.strip().partition(" ")
+        if name in FIELDS:
+            found[name] = value.strip()
+    return found
+
+
+def finite(run: dict) -> bool:
+    """Whether every signal and score of a run is a finite number."""
+    return all(math.isfinite(e["val_accuracy"]) and e["val_accuracy"] > -1e30
+               and all(math.isfinite(v) for s in e["layers"].values() for k, v in s.items() if v is not None)
+               for e in run["history"])
+
+
+def accuracy_epoch(history: list[dict], lowest: np.ndarray) -> int | None:
+    """The first epoch where the score was below the lowest healthy value for three epochs in a row."""
+    streak = 0
+    for i, entry in enumerate(history):
+        value = entry["val_accuracy"]
+        streak = streak + 1 if not value >= lowest[i] else 0
+        if streak >= PATIENCE:
+            return entry["epoch"]
+    return None
+
+
+def reports(run: dict, bands: dict, lowest: np.ndarray) -> dict:
+    """What each method reports for one run."""
+    found = {}
+    for method in ("lhd", "four_signal"):
+        report = replay(run["history"], bands[method], MARGIN, FLOOR, PATIENCE)
+        found[method] = {k: report[k] for k in ("epoch", "layer", "cause", "signals")} if report else None
+    epoch = accuracy_epoch(run["history"], lowest)
+    found["accuracy"] = {"epoch": epoch} if epoch else None
+    return found
+
+
+def score(runs: list[dict]) -> dict:
+    """Everything the tables need for one bug."""
+    errors = [r["error"] for r in runs if "error" in r]
+    if errors:
+        return {"status": "error", "note": errors[0]}
+    by = {role: [r for r in runs if r["role"] == role] for role in ("calibration", "healthy", "bug")}
+    fixed = by["calibration"] + by["healthy"]
+    if any(r["layers"] != fixed[0]["layers"] for r in runs):
+        return {"status": "layers differ"}
+    if any(len(r["history"]) != len(fixed[0]["history"]) for r in runs):
+        return {"status": "epochs differ"}
+    if not all(finite(r) for r in fixed):
+        return {"status": "fixed program diverged"}
+    last = {role: [r["history"][-1]["val_accuracy"] for r in rows] for role, rows in by.items()}
+    good, bad = last["calibration"] + last["healthy"], [v if math.isfinite(v) else -1e30 for v in last["bug"]]
+    p = 1.0 if len(set(good + bad)) == 1 else float(mannwhitneyu(bad, good, alternative="less").pvalue)
+    result = {"fixed_score": float(np.median(good)), "bug_score": float(np.median(bad)), "p": p,
+              "epochs": len(fixed[0]["history"]), "layers": len(fixed[0]["layers"])}
+    if not p < 0.05:
+        return {"status": "not reproduced", **result}
+    histories = [r["history"] for r in by["calibration"]]
+    bands = {"lhd": healthy_band(histories, SIGNALS_V2), "four_signal": healthy_band(histories, SIGNALS)}
+    lowest = np.min([[e["val_accuracy"] for e in h] for h in histories], axis=0)
+    found = {role: [reports(r, bands, lowest) for r in by[role]] for role in ("healthy", "bug")}
+    for method in METHODS:
+        hits = [r[method] for r in found["bug"] if r[method]]
+        result[f"{method}_runs"] = len(hits)
+        result[f"{method}_epoch"] = float(np.median([h["epoch"] for h in hits])) if hits else None
+        result[f"{method}_false"] = sum(bool(r[method]) for r in found["healthy"])
+    causes = [r["lhd"]["cause"] for r in found["bug"] if r["lhd"]]
+    result["cause"] = max(sorted(set(causes)), key=causes.count) if causes else ""
+    places = [r["lhd"]["layer"] for r in found["bug"] if r["lhd"]]
+    result["layer"] = max(sorted(set(places)), key=places.count) if places else ""
+    return {"status": "reproduced", **result}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=Path("runs"))
+    parser.add_argument("--bugs", type=Path, default=Path("bugs"))
+    parser.add_argument("--out", type=Path, default=Path("results"))
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for path in sorted(args.bugs.glob("*.py")):
+        saved = args.runs / f"{path.stem}.json.gz"
+        runs = json.load(gzip.open(saved, "rt")) if saved.exists() else []
+        outcome = score(runs) if len(runs) == 30 else {"status": "no runs"}
+        rows.append({"bug": path.stem, **about(path), **outcome})
+    names = list(dict.fromkeys(k for row in rows for k in row))
+    with open(args.out / "bugs.csv", "w", newline="") as f:
+        table = csv.DictWriter(f, names)
+        table.writeheader()
+        table.writerows(rows)
+    good = [r for r in rows if r["status"] == "reproduced"]
+    summary = {"programs": len(rows), "status": {s: sum(r["status"] == s for r in rows) for s in sorted({r["status"] for r in rows})},
+               "bugs": len(good), "faulty_runs": 5 * len(good), "healthy_runs": 5 * len(good)}
+    for method in METHODS:
+        summary[method] = {
+            "detected_bugs": sum(r[f"{method}_runs"] >= 3 for r in good),
+            "detected_runs": sum(r[f"{method}_runs"] for r in good),
+            "false_positives": sum(r[f"{method}_false"] for r in good),
+            "median_epoch": float(np.median([r[f"{method}_epoch"] for r in good if r[f"{method}_epoch"]])) if good else None}
+    (args.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    print(json.dumps(summary, indent=1))
+
+
+if __name__ == "__main__":
+    main()
