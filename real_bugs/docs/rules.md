@@ -1,0 +1,43 @@
+# Rules
+
+These rules were fixed before any run was scored.
+
+## Which posts count
+
+A post counts as one real bug when all six points are true.
+
+1. The program in the post trains a neural network, and the training ends with no crash.
+2. The author reports bad training, such as a loss or an accuracy that stays the same, gets worse, or is far too low.
+3. The accepted answer names a defect in the program and gives the fix.
+4. The defect changes the training, through the data, the network, the loss, the optimizer, or the training loop. A defect only in the prediction or in the metric does not count.
+5. The fixed network has the same weight layers with the same shapes, because a healthy range is measured on healthy runs of the same network.
+6. The post gives enough of the program to build the same network and the same training. The data is the same public or generated data, or a stand-in with the shape, the units, and the task of the post.
+
+The first failed point is recorded for every other post.
+
+## How a bug is rebuilt
+
+- One file holds the program with the bug and with the fix, and only the defect of the post differs.
+- The network, the loss, the optimizer, the learning rate, and the batch size come from the post.
+- A program from TensorFlow 1 or another old library is rebuilt in PyTorch or Keras with the same start weights and the same loss.
+- The data is a subset when the full data is slow, and every program records 10 to 20 epochs.
+- The score is measured the same way with the bug and with the fix.
+
+## Runs
+
+| Runs of each bug | Program | Seeds | Use |
+|---|---|---|---|
+| 20 | Fixed | 0 to 19 | Healthy ranges |
+| 5 | Fixed | 1000 to 1004 | False positives |
+| 5 | With the bug | 2000 to 2004 | Detection |
+
+## Which bugs are scored
+
+A bug is reproduced when the final score of the 5 runs with the bug is lower than the final score of the 25 fixed runs, with p under 0.05 in a one-sided Mann-Whitney U test, and when every fixed run ends with finite numbers. LHD's reports are not used for this step. The other bugs are counted and listed.
+
+## Scoring
+
+- LHD has the settings of the study, with a margin of 0.5, a floor of 0.05, a patience of three consecutive epochs, and five signals. The four-signal variant is scored too.
+- For the accuracy baseline, a detection is recorded when the score is below the lowest healthy value for three consecutive epochs.
+- A bug counts as detected when at least 3 of the 5 runs are detected.
+- Every number is given for all reproduced bugs and never only for a chosen group.
