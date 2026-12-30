@@ -29,12 +29,69 @@ In the CNN run below, the second convolutional layer is frozen, so the weight ch
 - All 11 missed runs had 10% of the units in one layer dead, with an accuracy loss under 2 points in every run.
 - Every fault was planted in a small network, with 41,659 to 242,762 parameters, so natural bugs and large networks are still untested.
 
-## Setup
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -e ".[dev]"
-    pytest
+## Install
 
+```sh
+git clone https://github.com/sohan-bhat/lhd.git
+cd lhd
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
+
+The library needs only numpy, and PyTorch is needed only for PyTorch models and for the experiments.
+
+## Use
+
+The saved run from the figure can be replayed in a few seconds.
+
+```python
+import gzip
+import json
+
+from lhd.baseline import healthy_band
+from lhd.replay import replay
+
+runs = [json.loads(line) for line in gzip.open("results/runs/cnn.jsonl.gz")]
+healthy = [run["history"] for run in runs if run["metadata"]["role"] == "calibration"]
+faulty = next(run for run in runs if run["metadata"]["run_id"] == "cnn-fault-frozen-conv2-s1005")
+
+report = replay(faulty["history"], healthy_band(healthy), margin=0.5, floor=0.05, patience=3)
+print(report["epoch"], report["layer"], report["cause"])
+```
+
+The output is `3 conv2 frozen_layer`, and the next step is in `report["check"]`, which is to check that the parameters of this layer are passed to the optimizer.
+
+A PyTorch model on the CPU is watched with three calls in the training loop.
+
+```python
+from lhd.baseline import SIGNALS_V2, healthy_band, load_history
+from lhd.monitor import Monitor
+from lhd.torch_adapter import TorchAdapter
+
+# layer name: (module with the weights, module with the output, unit axis of the output)
+adapter = TorchAdapter(model, {
+    "conv1": (model.conv1, model.relu1, 1),
+    "fc1": (model.fc1, model.relu2, 1),
+})
+band = healthy_band([load_history(path) for path in healthy_runs], SIGNALS_V2)
+monitor = Monitor(adapter, probe_batch, band, margin=0.5, floor=0.05, patience=3)
+
+for epoch in range(1, epochs + 1):
+    monitor.start_epoch()
+    for x, y in batches:
+        optimizer.zero_grad()
+        loss_fn(model(x), y).backward()
+        monitor.after_batch()
+        optimizer.step()
+    report = monitor.end_epoch(epoch, train_accuracy, val_accuracy, seconds)
+    if report:
+        print(report)
+        break
+```
+
+The probe batch is a fixed numpy array of inputs, 256 in the study. Each healthy run is recorded with the same three calls on `Recorder(adapter, probe_batch)` from `lhd.recorder` and saved with `recorder.save(path, metadata)`.
 
 ## Layout
 
