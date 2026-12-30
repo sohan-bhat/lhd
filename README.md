@@ -1,10 +1,33 @@
 # LHD
 
-Layer Health Diagnostics: early detection of silent
-training failures in neural networks.
+Layer Health Diagnostics, early detection of silent training failures in neural networks
 
-**Status:** in development. Signal functions and tests are being built.
-Experiments begin after science fair review approval.
+A layer can stop learning during training with no error, while the accuracy still looks normal. With LHD, the weight change, weight norm, gradient norm and dead units of every layer are recorded after each epoch and compared with the range from 20 healthy runs of the same network. When one signal is outside that range for three epochs in a row, the run is stopped and the layer is reported with a probable cause.
+
+## Results
+
+The study was finished in November 2026, with 885 training runs of a fully connected network, a CNN and a character transformer. One fault was planted in each of 470 runs, either a frozen layer or a layer with 10%, 25% or 50% of the units dead. Every detail is in [the paper](https://sohanbhat.me/research/lhd) and [the full report](results/REPORT.md).
+
+| | LHD | Four-signal variant | Accuracy baseline |
+|---|---|---|---|
+| Detected faulty runs, out of 470 | 459 | 411 | 166 |
+| Detected, out of the 105 runs with an accuracy loss of 2 points or more | 105 | 94 | 60 |
+| Median detection epoch | 3 | 3 | 6 |
+| False positives, out of 150 healthy runs | 6 | 3 | 7 |
+
+The detection rate with LHD was 97.7% on the fully connected network, 95.3% on the CNN and 100% on the transformer, and the correct layer was reported in 452 of the 459 detections. With the accuracy baseline, a run is detected when the validation accuracy is below all 20 healthy runs for three epochs in a row.
+
+I planned and ran the study with four signals, and after examining the missed runs I added a fifth, the share of units dead since before training. The rule for the fifth signal was set on runs that were never scored, but only the four-signal variant is a planned test.
+
+In the CNN run below, the second convolutional layer is frozen, so the weight change is 0 from the first epoch. The run is stopped at epoch 3, while the accuracy is inside the healthy range for all 15 epochs.
+
+![Weight change and validation accuracy of one CNN run with a frozen layer](blog/img/how_lhd_works.png)
+
+## Limits
+
+- LHD is not needed for frozen layers, because with a check for a weight change of exactly zero, all 200 were detected at epoch 1 with no false positives, two epochs before LHD.
+- All 11 missed runs had 10% of the units in one layer dead, with an accuracy loss under 2 points in every run.
+- Every fault was planted in a small network, with 41,659 to 242,762 parameters, so natural bugs and large networks are still untested.
 
 ## Setup
     python3 -m venv .venv
