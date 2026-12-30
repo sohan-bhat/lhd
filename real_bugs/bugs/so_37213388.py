@@ -16,7 +16,7 @@ def spectrograms(count=3421):
     frequency = np.arange(28).reshape(1, 28, 1)
     harmonics = np.cos(2 * np.pi * frequency / rng.uniform(3, 7, (count, 1, 1)))
     ill = (y.reshape(-1, 1, 1) == 0) * (frequency > 14)
-    x = 170 - 3 * frequency + 30 * harmonics + 15 * ill + rng.normal(0, 25, (count, 28, 28))
+    x = 170 - 3 * frequency + 30 * harmonics + 40 * ill + rng.normal(0, 25, (count, 28, 28))
     return x.clip(0, 255).reshape(-1, 784), y
 
 

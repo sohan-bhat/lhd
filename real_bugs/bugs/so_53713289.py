@@ -28,10 +28,10 @@ def comments():
 
 def program(fixed, run):
     texts, y, table = comments()
-    x = keras.utils.pad_sequences(texts, 50, padding="pre" if fixed else "post")
+    x = keras.utils.pad_sequences(texts, 120, padding="pre" if fixed else "post")
     (x, y), (xv, yv) = split(x, y, 1 / 3)
     model = Sequential([
-        Input(shape=(50,), dtype="int32"),
+        Input(shape=(120,), dtype="int32"),
         layers.Embedding(201, 100, trainable=False),
         layers.LSTM(64),
         layers.Dense(64, activation="sigmoid"),
@@ -39,4 +39,4 @@ def program(fixed, run):
     ])
     model.layers[0].set_weights([table])
     model.compile(loss="mse", optimizer="adam")
-    run.fit(model, x, y, epochs=20, batch_size=128, probe=xv, score=lambda: binary_accuracy(output(model, xv), yv))
+    run.fit(model, x, y, epochs=12, batch_size=128, probe=xv, score=lambda: binary_accuracy(output(model, xv), yv))

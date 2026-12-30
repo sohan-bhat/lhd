@@ -6,21 +6,20 @@ kind     last activation
 defect   a softmax on a single output, trained by Adam with a learning rate of 0.00001
 fix      a sigmoid output and RMSprop with a learning rate of 0.0001
 data     stand-in, gray images of two Fashion-MNIST classes with raw pixels
-scale    images of 56x56 in place of 560x560, and all filters and units divided by 10
+scale    images of 28x28 in place of 560x560, and all filters and units divided by 10
 """
 from realbugs.kit import *
 
 
-def gray(x, y):
-    x = x[y < 2].repeat(2, axis=1).repeat(2, axis=2).astype("float32")
-    return x, y[y < 2].reshape(-1, 1, 1)
+def two_classes(x, y):
+    return x[y < 2].astype("float32"), y[y < 2].reshape(-1, 1, 1)
 
 
 def program(fixed, run):
     (x, y), (xv, yv) = images("fashion_mnist", 10000, 2000)
-    (x, y), (xv, yv) = gray(x, y), gray(xv, yv)
+    (x, y), (xv, yv) = two_classes(x, y), two_classes(xv, yv)
     model = Sequential([
-        Input((56, 56)),
+        Input((28, 28)),
         layers.Conv1D(32, 8, activation="relu"),
         layers.Dense(150, activation="relu"),
         layers.Dropout(0.6),
@@ -34,4 +33,6 @@ def program(fixed, run):
     else:
         optimizer = keras.optimizers.Adam(learning_rate=0.00001)
     model.compile(optimizer=optimizer, loss="binary_crossentropy")
-    run.fit(model, x, y, epochs=15, batch_size=150, probe=xv, score=lambda: binary_accuracy(output(model, xv), yv))
+    run.watch(model, xv, lambda: binary_accuracy(output(model, xv), yv))
+    for epoch in run.epochs(15):
+        model.fit(x, y, epochs=4, batch_size=150, verbose=0, callbacks=[run.batches()])

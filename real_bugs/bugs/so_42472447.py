@@ -11,7 +11,7 @@ from realbugs.kit import *
 
 
 def program(fixed, run):
-    (x, y), (xv, yv) = classes(2700, 33, count=122, scale=10)
+    (x, y), (xv, yv) = classes(2700, 33, count=122, spread=0.5, scale=10)
     model = Sequential([Input((33,)), layers.Dense(50, kernel_initializer="uniform", activation="relu")])
     for _ in range(3):
         model.add(layers.Dense(33, kernel_initializer="uniform", activation="relu"))
