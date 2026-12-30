@@ -28,5 +28,6 @@ def program(fixed, run):
         layers.Dense(1, activation="linear" if fixed else "sigmoid"),
     ])
     model.compile(optimizer=keras.optimizers.SGD(learning_rate=0.1), loss="mse")
-    run.fit(model, x, y, epochs=20, batch_size=32, shuffle=False, probe=xv,
-            score=lambda: minus_error(output(model, xv), yv))
+    run.watch(model, xv, lambda: minus_error(output(model, xv), yv))
+    for epoch in run.epochs(20):
+        model.fit(x, y, epochs=5, batch_size=32, shuffle=False, verbose=0, callbacks=[run.batches()])

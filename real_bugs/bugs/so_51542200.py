@@ -21,4 +21,6 @@ def program(fixed, run):
     ])
     optimizer = keras.optimizers.Adam(learning_rate=0.00001 if fixed else 0.001)
     model.compile(optimizer=optimizer, loss="sparse_categorical_crossentropy")
-    run.fit(model, x, y, epochs=10, batch_size=32, probe=xv, score=lambda: accuracy(output(model, xv), yv))
+    run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
+    for epoch in run.epochs(10):
+        model.fit(x, y, epochs=4, batch_size=32, verbose=0, callbacks=[run.batches()])

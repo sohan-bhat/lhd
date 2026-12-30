@@ -42,4 +42,6 @@ def program(fixed, run):
         layers.Dense(1, activation="sigmoid"),
     ])
     model.compile(optimizer=keras.optimizers.Adam(0.001 if fixed else 0.1), loss="binary_crossentropy")
-    run.fit(model, x, y, epochs=12, batch_size=64, probe=xv, score=lambda: binary_accuracy(output(model, xv), yv))
+    run.watch(model, xv, lambda: binary_accuracy(output(model, xv), yv))
+    for epoch in run.epochs(10):
+        model.fit(x, y, epochs=2, batch_size=64, verbose=0, callbacks=[run.batches()])

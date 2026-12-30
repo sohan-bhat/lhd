@@ -26,4 +26,6 @@ def program(fixed, run):
     ])
     loss = "categorical_crossentropy" if fixed else "binary_crossentropy"
     model.compile(loss=loss, optimizer=keras.optimizers.SGD(learning_rate=0.01))
-    run.fit(model, x, one_hot(y, 35), epochs=10, batch_size=50, probe=xv, score=lambda: accuracy(output(model, xv), yv))
+    run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
+    for epoch in run.epochs(10):
+        model.fit(x, one_hot(y, 35), epochs=2, batch_size=50, verbose=0, callbacks=[run.batches()])

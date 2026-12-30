@@ -25,4 +25,4 @@ def program(fixed, run):
     model.compile(loss="mse", optimizer=keras.optimizers.Adam(learning_rate=0.001 if fixed else 0.1))
     run.watch(model, xv, lambda: minus_error(output(model, xv), yv))
     for epoch in run.epochs(15):
-        model.fit(x, y, epochs=80, batch_size=500, verbose=0, callbacks=[run.batches()])
+        model.fit(x, y, epochs=120, batch_size=500, verbose=0, callbacks=[run.batches()])

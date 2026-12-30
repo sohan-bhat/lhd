@@ -52,9 +52,10 @@ def program(fixed, run):
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
     for epoch in run.epochs(20):
-        for xb, yb in minibatches(x, labels, 128):
-            optimizer.zero_grad()
-            loss = -(yb * F.log_softmax(model(xb), dim=1)).sum(dim=1).mean()
-            loss.backward()
-            run.batch()
-            optimizer.step()
+        for _ in range(4):
+            for xb, yb in minibatches(x, labels, 128):
+                optimizer.zero_grad()
+                loss = -(yb * F.log_softmax(model(xb), dim=1)).sum(dim=1).mean()
+                loss.backward()
+                run.batch()
+                optimizer.step()

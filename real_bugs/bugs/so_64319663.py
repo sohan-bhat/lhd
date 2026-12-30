@@ -33,11 +33,12 @@ def program(fixed, run):
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=0.9)
     run.watch(model, xv, lambda: binary_accuracy(output(model, xv), yv, cut=0))
     for epoch in run.epochs(20):
-        for xb, yb in minibatches(x, y, 128):
-            optimizer.zero_grad()
-            loss = F.multilabel_soft_margin_loss(model(xb), yb)
-            loss.backward()
-            run.batch()
-            optimizer.step()
-        if not fixed:
-            scheduler.step()
+        for _ in range(5):
+            for xb, yb in minibatches(x, y, 128):
+                optimizer.zero_grad()
+                loss = F.multilabel_soft_margin_loss(model(xb), yb)
+                loss.backward()
+                run.batch()
+                optimizer.step()
+            if not fixed:
+                scheduler.step()

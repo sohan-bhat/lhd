@@ -44,10 +44,11 @@ def program(fixed, run):
     network = AlexNet(fixed)
     optimizer = torch.optim.Adam(network.parameters(), lr=0.0001)
     run.watch(network, xv, lambda: accuracy(output(network, xv), yv))
-    for epoch in run.epochs(10):
-        for xb, yb in minibatches(x, y.reshape(-1), 256):
-            optimizer.zero_grad()
-            loss = F.nll_loss(network(xb), yb)
-            loss.backward()
-            run.batch()
-            optimizer.step()
+    for epoch in run.epochs(12):
+        for _ in range(2):
+            for xb, yb in minibatches(x, y.reshape(-1), 256):
+                optimizer.zero_grad()
+                loss = F.nll_loss(network(xb), yb)
+                loss.backward()
+                run.batch()
+                optimizer.step()
