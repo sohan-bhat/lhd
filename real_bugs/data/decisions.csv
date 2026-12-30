@@ -79,6 +79,46 @@ question,decision,reason
 73678326,4,nn.ReLU and F.relu compute the same values
 64777959,2,question on how to predict after training
 45378493,kept,softmax on one output
+64838581,kept,from_logits is True after a sigmoid
+70655071,3,answer says the named line could also work and suggests another model
+78201576,6,hidden size and number of layers and optimizer are not shown
+78799800,2,question on input gradients of a trained model
+63311327,2,question on plots of two histories
+45002636,1,queue runners never start so the program hangs
+44385805,3,answer says this model cannot fit parity and gives no fix
+58666904,5,answer changes the output from 1 to 10 units
+65748431,3,answer blames the dataset and names no defect
+50820527,5,answer turns ten classes into a regression with one output
+50571916,kept,raw columns with SGD make the loss nan
+66635334,2,question on a check of input gradients
+62660950,kept,sigmoid before the loss and a scheduler that shrinks the rate
+74589556,3,answer cannot reproduce the problem and writes another program
+51466437,4,accuracy metric on a regression
+55569181,2,training is fine and only the generator metrics differ
+38425785,kept,training runs one step because steps is 0.05
+44886757,kept,output and label shapes differ in the loss
+76980924,2,question on loading weights by name
+42472447,kept,sigmoid output with categorical_crossentropy
+64223840,2,question on trainable variables in a custom loss
+49145544,kept,label shape makes a loss over 11 x 11 pairs
+51542200,kept,default learning rate of Adam too high for raw pixels
+55912817,3,answer sees no problem in the posted code
+77704108,kept,pixels from 0 to 1 with tiny start weights and a softmax
+61898711,5,answer changes the output from 1 to 3 filters
+53461869,kept,relu units die on Hounsfield units
+70639788,5,answer also adds more convolution layers
+56762749,2,training is fine and only the converted model is wrong
+60261103,kept,learning rate of 0.1 for Adam
+60881686,2,accuracy is higher than expected and not bad
+57013791,2,question on a random forest with 100% accuracy
+41064419,2,question on swapping inputs and weights of a graph
+43872812,3,answer says Adam only needs more steps and names no defect
+51457286,kept,categorical_crossentropy for a regression
+49821111,1,backward stops with an error
+56551007,kept,only one image of each pair divided by 255
+51038266,3,answer guesses exploding gradients and suggests two remedies
+43554459,5,answer cuts the hidden layer from 1024 to 40 units
+70790557,6,needs pretrained Xception weights
 44842537,kept,One sample per step with a learning rate of 0.000001
 47750930,kept,Hashing gives the same class number to several classes
 54883847,5,Answer changes the last layer from one unit to all classes
