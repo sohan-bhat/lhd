@@ -17,7 +17,11 @@ The first failed point is recorded for every other post.
 
 ## Where the posts come from
 
-The first search takes Stack Overflow questions with an accepted answer. The second search takes the pages that the first search left out, Stack Overflow questions with no accepted answer, where the answer with the most votes and at least one vote has the place of the accepted answer, and questions with an accepted answer from Data Science, Cross Validated, and Artificial Intelligence. A fixed filter in `src/realbugs/choose.py` removes posts with no network, no training, a crash, or no sign of bad training. The second search also takes posts that show a loss or an optimizer but no call that trains the network, and includes such posts from the first search. The posts of each search are then read in one random order, and the first search is read first.
+The first search takes Stack Overflow questions with an accepted answer. The second search takes every other question in the [public dump of Stack Overflow](https://huggingface.co/datasets/mikex86/stackoverflow-posts) up to June 2023 that has a tag and a word of the first search. For a question with no accepted answer, the answer with the most votes and at least one vote has the place of the accepted answer. A fixed filter in `src/realbugs/choose.py` removes posts with no network, no training, a crash, or no sign of bad training. The second search also takes posts that show a loss or an optimizer but no call that trains the network, and includes such posts from the first search.
+
+The posts of each search are put in one random order and read in batches of 40, and the first search is read first. Reading stops after the batch in which 500 programs show the bug in the pilot, which means that every run with the bug ends with a lower score than every fixed run.
+
+The dump replaced a second search on the website on 2026-12-30, because the daily limit of the website was reached, and the stop rule was added on the same day. No report of LHD was computed before.
 
 ## How a bug is rebuilt
 
