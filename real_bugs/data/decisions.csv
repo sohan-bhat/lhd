@@ -359,6 +359,46 @@ so_47891197,3,Answer explains loss and accuracy and gives no fix
 so_47401556,3,Answer only says that longer training helps
 so_39588008,2,Author asks how the update works and reports no bad training
 so_38906409,5,Answer replaces the Dense layers with convolutional layers
+so_56523793,kept,raw input columns without a scaler and a sigmoid output
+so_50079585,5,the answer changes the last layer from 1 to 3 units
+so_63212385,3,the fix keeps a learning rate of 0.000001 so nothing can learn
+so_65762304,5,the answer replaces the network with a pretrained MobileNet
+so_73506309,1,three rotation angles are trained and no neural network
+so_75360210,5,the answer raises the hidden units from 1 to 32
+so_53177605,5,the answer gives a network with one hidden layer of 8 units
+so_70554413,3,the answer gives general advice and names no defect
+so_50231629,2,accuracy is 96 percent and only 2 points below the other version
+so_41043338,kept,unstable log of a softmax output with raw pixels
+so_71963038,2,training and validation are good and only the test is poor
+so_44616841,3,the answer lists possible reasons and names no exact defect
+so_55270266,kept,output and target shapes differ in the squared error
+so_75496612,2,asks why one weight never changes and reports no bad loss
+so_79493619,2,training accuracy is 0.97 and only the evaluate call is low
+so_41550966,kept,uniform start weights from 0 to 1 with plain gradient descent
+so_38648195,3,the answer blames random data and names no defect in the program
+so_71457035,kept,log softmax on a single output is always 0
+so_48132807,1,the program fits two scalar numbers and has no layer
+so_58505587,3,the answer only guesses and the clip leaves the NaN of arccos
+so_77982021,4,the named defect is the accuracy metric in a regression
+so_50583269,3,the answer only guesses about the label type and gives no fix
+so_64709023,3,the answer gives one assumption about the data order and no fix
+so_64878118,3,the answer proposes a pretrained MobileNet and names no defect
+so_70933625,5,the answer changes the output from 1 unit to one per class
+so_59818727,kept,softmax over an axis of size 1 before the cross entropy
+so_69593105,6,needs a game environment and the DQN agent of TF Agents
+so_41947039,kept,stateful LSTM is trained on one time step of one series
+so_39515518,kept,output and target shapes differ in the squared error
+so_54291381,kept,Adam keeps the old state after the start weights are loaded
+so_33883382,kept,plain gradient descent at 0.01 and a single pass
+so_66235657,5,the answer changes the last layer from 1 to 7 units
+so_72922168,kept,no activation between the two linear layers
+so_33997823,5,the answer changes the hidden bias from 1 to 5 numbers
+so_62209421,2,training is fine and only argmax at prediction is wrong
+so_51994344,3,the answer blames batch normalization in Keras and uses a fork
+so_55457045,2,asks how to switch on dropout and reports no bad training
+so_66667550,3,the answer lists general tips and names no exact defect
+so_68786734,5,the answer replaces one layer of 500 units with two of 20
+so_61997645,kept,softmax on a single output always gives 1
 so_62086077,5,the answer removes the embedding and convolution and LSTM layers
 so_78343980,5,the answer changes the number of input columns so the first layer differs
 so_62341053,3,the answer lists general advice against overfitting
