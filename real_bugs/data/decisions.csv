@@ -1484,3 +1484,43 @@ so_50787555,5,the fix has 12 hidden units instead of 128
 cv_633546,kept,an extra axis in the loss mixes the rows of a batch
 so_65083468,kept,relu on the single output and too few epochs
 so_62485229,kept,raw columns and targets with the wrong shape
+so_65094975,4,the scaler is wrong only at the prediction
+so_62498623,5,the fix needs 30 outputs instead of one
+so_67447393,kept,categorical_crossentropy with a single sigmoid output
+so_55255402,2,the model works and only the printed masks stay the same
+so_74916319,2,asks why the size of the saved file stays the same
+so_64034471,3,the answer finds no defect and asks for more code
+so_58924277,5,the fix replaces the first dense layer with a convolution
+so_56275128,3,the answer adds a linear activation that changes nothing
+so_57861467,kept,labels from 5 to 9 for five outputs
+so_45154470,1,the program fits two scalar numbers and has no layer
+so_47734614,5,the fix needs one output instead of a million
+so_42468292,1,the program solves two equations and trains no network
+so_63555211,3,the answer only fixes the random seed
+so_46674618,kept,the loss ignores all rows of class 0
+so_63345029,6,the post does not show the old start weights
+so_53869349,kept,raw input columns of about 2000 are not normalized
+so_63060735,kept,loss.backward is missing and the learning rate is 1
+so_61436770,6,the box matching and the default boxes are not shown
+so_51602859,kept,the mean squared error is divided again by the rows
+so_39095252,3,the answer shows another layer and names no defect
+so_65180824,kept,rows of 0 and 1 go into an embedding layer
+so_47543589,kept,gradient descent with a tiny learning rate for raw prices
+so_62844452,2,accuracy is 99.5 percent and only the choice of loss is asked
+so_40746229,kept,the clipped error gives no gradient
+so_53145845,3,the answer only guesses at missing values or columns without spread
+so_66386878,1,the program fits one number and has no layer
+so_64987430,2,asks what the forward pass returns
+ai_18134,kept,no activation in the hidden layers
+ds_44302,3,the answer changes the class labels for another task
+cv_462858,3,the answer says that the network may have no problem
+so_37896853,kept,the answer blames the learning rate of 3.0
+so_59142761,5,the fix needs 8 input columns instead of one
+so_71479172,3,the answer gives general advice and names no defect
+so_63793021,2,only the saved weights are incomplete and no bad training
+so_68609125,3,the answer misses zero_grad but the post already has zero_grad
+so_46134806,2,asks what an LSTM cell does
+so_62834393,kept,the last word number has no row in the embedding layer
+so_68404341,4,softmax on one output trains like a sigmoid since TensorFlow 2.4
+so_36651291,4,the type of the labels does not change the training
+so_51052238,kept,batch normalization right before the output of a regression
