@@ -21,7 +21,7 @@ The first search takes Stack Overflow questions with an accepted answer. The sec
 
 For a question with no accepted answer, the answer with the most votes and at least one vote has the place of the accepted answer. A fixed filter in `src/realbugs/choose.py` removes posts with no network, no training, a crash, or no sign of bad training. The second and the third search also take posts that show a loss or an optimizer but no call that trains the network, and the second search includes such posts from the first search.
 
-The posts are read in batches of 40. The first search and the first 6 batches of the second search each have one random order. The rest of the second search and the third search share one order from a word model in `src/realbugs/rank.py`, with the most promising posts first. The model learned from the decisions on the first search and on the first 3 batches of the second search, and gets no score and no report.
+The posts are read in batches of 40. The first search and the first 6 batches of the second search each have one random order. The rest of the second search and the third search share one order from a word model in `src/realbugs/rank.py`, with the most promising posts first. The model learned from the decisions on the first search and on batches 1, 3 and 5 of the second search, which were finished when the order was made, and gets no score and no report.
 
 Reading stops after the batch in which 500 programs show the bug in the pilot, which means that every run with the bug ends with a lower score than every fixed run.
 

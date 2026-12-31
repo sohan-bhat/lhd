@@ -16,7 +16,7 @@ import numpy as np
 from realbugs.choose import SETUP, SITES, SIZE, link, load_dump, name, select, verdict, write_batches
 
 READ = 6  # batches of the second search that were given out in the random order
-LEARNED = 1  # batch of the second search that was finished when the order was made
+LEARNED = (1, 3, 5)  # batches of the second search that were finished when the order was made
 STRENGTH = 3
 
 
@@ -63,7 +63,8 @@ def chances(read: list[dict], kept: list[bool], waiting: list[dict]) -> np.ndarr
 def main(folder: Path, out: Path) -> None:
     first, second = select(folder, False)[0], select(folder, True)[0]
     decisions = {row["post"]: row["decision"] for row in csv.DictReader(open(out / "decisions.csv"))}
-    read, waiting = first + second[:LEARNED * SIZE], second[READ * SIZE:]
+    read = first + [p for batch in LEARNED for p in second[(batch - 1) * SIZE:batch * SIZE]]
+    waiting = second[READ * SIZE:]
     titles, removed = {p["title"].lower() for p in first + second}, []
     folders = [(folder / "dump_3", {p["id"] for p in first + second})] + [(folder / "sites" / site, set()) for site in list(SITES)[1:]]
     for source, seen in folders:
