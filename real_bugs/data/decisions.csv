@@ -319,6 +319,46 @@ so_68211218,kept,Exploding gradients without gradient clipping
 so_54275734,1,Training does not run because the memory is full
 so_51914632,3,Answer gives general overfitting advice and names no defect
 so_60003876,3,Fix of the answer leaves the optimizer tied to an old network
+so_45545109,4,Answer blames the accuracy metric in an autoencoder
+so_69193892,3,Answer says the result is reasonable and names no defect
+so_59553390,kept,Softmax on a single output in a regression
+so_76235101,2,Author reports an accuracy of 0.92 and only argmax is wrong
+so_49739659,3,Answer sees nothing wrong and advises a look at the inputs
+so_65627620,2,Author reports accuracies of 0.86 and 0.94
+so_44833816,kept,Targets of 0 and 1 with a sigmoid and few positive labels
+so_57606060,3,Answer only sets a random seed and names no defect
+so_45368931,kept,Log of an output without a sigmoid
+so_67378194,3,Answer is unsure and the author found a wrong label instead
+so_62419170,3,Answer gives general advice and names no defect
+so_76310625,6,Needs the pretrained RoBERTa weights
+so_73126888,kept,ReLU layers get stuck in a siamese network
+so_69242506,5,Answer replaces the network with MobileNetV2
+so_38762104,kept,Exploding gradient in an RNN without gradient clipping
+so_57092490,2,Author asks about a frozen window and reports no bad training
+so_55696971,kept,Raw inputs up to 1.4 million
+so_65777704,5,Answer asks for convolutional layers instead of Dense layers
+so_46576332,5,Answer raises the LSTM units from 200 to 400
+so_52781277,2,Author compares two gradient calls and reports no bad training
+so_61793268,6,The indexing mistake is in code that the post lacks
+so_47122052,2,Author reports an accuracy of 1.0
+so_46998182,kept,All start weights have the same value
+so_73024232,2,Author asks why two accuracy numbers differ
+so_40451874,5,Answer asks for convolutional layers instead of Dense layers
+so_55059529,2,Author asks how to freeze a layer
+so_74572687,1,No network is trained
+so_57566447,1,Program fits two scalar numbers and has no layer
+so_71739735,3,Answer suggests other features and names no defect
+so_37166268,5,Answer removes one of the two hidden layers
+so_61781193,kept,Softmax before CrossEntropyLoss
+so_59695290,kept,Training for one epoch only
+so_66700577,1,Program computes one gradient and trains no network
+so_46264133,kept,Raw house prices as input and wrong batches
+so_62428590,1,Program only compares gradients and trains no network
+so_66907026,2,Author reports a test accuracy of 0.98
+so_47891197,3,Answer explains loss and accuracy and gives no fix
+so_47401556,3,Answer only says that longer training helps
+so_39588008,2,Author asks how the update works and reports no bad training
+so_38906409,5,Answer replaces the Dense layers with convolutional layers
 so_62086077,5,the answer removes the embedding and convolution and LSTM layers
 so_78343980,5,the answer changes the number of input columns so the first layer differs
 so_62341053,3,the answer lists general advice against overfitting
