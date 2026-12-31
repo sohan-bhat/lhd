@@ -839,8 +839,88 @@ so_53359127,kept,rows of 0 and 1 in place of word numbers
 so_56950239,5,the answer changes the last layer from 32 units to 2
 so_55431690,3,the answer names a nan input and gives no fix
 so_44838782,3,the answer proposes time windows and names no defect
+so_40598365,3,the guarded log stops the nan but nothing can learn
+so_39156674,3,the answer blames unit numbers that the program does not have
+so_50420559,kept,dropout after the final softmax
+so_55434653,4,gradients of fixed statistics are only skipped with a warning
+so_55051978,3,the answer lists general remedies for exploding gradients
+so_57483565,3,the answer proposes OpenCV and names no defect
+so_75179713,5,the answer widens the layers from 24 to 128 units
+so_69557643,2,asks how to maximize one loss and minimize another
+so_58825138,2,training reaches 100 percent and only predict is wrong
+so_65947284,kept,wrong gradient in the backward function of the loss
+so_52823862,2,asks why predict returns only one column
+so_65599903,2,training reaches 85 percent and only the prediction is wrong
+so_57519241,3,the answer calls the loss low and names no defect
+so_68064578,3,the learning rate of 1e-22 remains so nothing can learn
+so_54400971,2,asks for a clean way to write losses
+so_51933123,3,the answer explains the single output and names no defect
+so_65350016,5,the answer changes the last layer from 1 unit to 10
+so_69436647,kept,LSTM gives only the last step after long padding
+so_55189944,3,the answer lists settings that worked and names no defect
+so_78253278,4,the defect is only in the comparison plot
+so_63624526,6,generator and optimizers and batch size are not shown
+so_71841718,2,training is fine and only the test code is wrong
+so_76558502,3,the answer guesses another loss although the labels are class numbers
+so_61993421,kept,mean squared error with class numbers as targets
+so_72598003,1,the program stops with an OMP error before the training
+so_54688502,6,the training needs the Pong game
+so_50838376,6,image size and batch size and one filter number are missing
+so_44879991,6,needs the pretrained weights of InceptionV3
+so_61704292,kept,the scaled columns are never saved
+so_49069026,3,the answer guesses overfitting and names no defect
+so_75706027,kept,images sorted by class and never shuffled
+so_61833704,3,the answer lists several things to try
+so_58237726,5,the answer replaces the Conv1D layer with a Conv3D layer
+so_67803574,3,the answer shows that the weights do change
+so_71905964,kept,learning rate of 0.1 for Adam
+so_47321196,3,the answer lists things to consider and names no exact defect
+so_66408371,2,training went well and only the prediction code is wrong
+so_51623082,2,asks how layers with no activation are trained
+so_66910787,kept,missing values in the input
+so_77177955,kept,raw input columns with SGD make the loss nan
 so_62086077,5,the answer removes the embedding and convolution and LSTM layers
 so_78343980,5,the answer changes the number of input columns so the first layer differs
 so_62341053,3,the answer lists general advice against overfitting
 so_48866301,2,asks how to bind two parameters of a pipeline
 so_69132596,4,accuracy metric on a regression
+so_62006706,kept,Second row is trained alone after the first row
+so_47199514,2,Training is fine and only the test outputs are NaN
+so_67547554,1,Program only loads weights and stops with a shape error
+so_75038573,2,Reports only that each training step gets slower
+so_73148055,3,Named label scaling is undone in the prediction and is harmless
+so_55343875,5,Answer changes the last layer from one unit to three
+so_61413516,2,Author asks how to make predictions
+so_55776200,1,Input size of 8 does not match the data so training stops
+so_59595270,3,Answer calls the task unsuitable and names no defect
+so_51364416,3,Answer only asks about the task and names no defect
+so_52507306,4,Defect is only the top k accuracy metric
+so_55155759,2,Author asks how to read weights from a file
+so_58739419,3,Answer lists things to check and names no certain defect
+so_35917701,1,Training stops with an error about the number of samples
+so_62891760,1,All gradients are None so the optimizer stops with an error
+so_65540507,2,Author asks how to use a saved model for predictions
+so_59268822,1,Layers have no weights yet so the program stops with an error
+so_68244535,2,Author asks for one prediction per sequence and reports no bad training
+so_65205506,5,Answer raises the hidden size to 100
+so_68474451,1,Program computes gradients once and has no training
+so_70193259,1,Inputs and labels differ in length so training cannot start
+so_63195714,6,Needs the pretrained text embedding of TensorFlow Hub
+so_46074863,2,Training reaches 92 percent and only the prediction script is wrong
+so_55566617,3,After the fix the embedding still turns all inputs into zeros
+so_44956256,3,Fixed program keeps a softmax on one output and learns nothing
+so_60160190,4,Defect is only the accuracy metric in a regression
+so_45808595,2,Author asks how to deploy a model
+so_51403712,kept,No activation in the two hidden dense layers
+so_71231556,2,Author asks how to resume training from epoch 35
+so_50047653,4,Batch normalization momentum changes only the averages for the prediction
+so_64080961,5,Answer adds the BERT encoder to the trained network
+so_56001866,3,Answer lists checks and suggestions and names no certain defect
+so_69964929,kept,Last hidden state is read after the zeros of the padding
+so_59288733,3,Answer lists things to check and names no certain defect
+so_39152282,kept,Both weight matrices start at zero
+so_43636736,kept,Learning rate of 0.5 is too high
+so_65928428,4,Defect is only the choice of the validation rows
+so_64446561,5,Answer changes the hidden layers to one with 16 units
+so_59525926,3,Answer only suspects the loss and keeps softmax before CrossEntropyLoss
+so_73218977,3,Answer misses the argmax over one column behind the constant accuracy
