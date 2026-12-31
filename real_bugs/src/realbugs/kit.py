@@ -24,6 +24,7 @@ from keras import Input, Model, Sequential, layers
 
 from lhd.recorder import Recorder
 from realbugs.adapter import AutoAdapter, call
+from realbugs.losses import softmax_loss
 from realbugs.store import arrays
 
 PROBE = 256
