@@ -1,0 +1,92 @@
+"""The old gates and the old optimizer steps, compared with the formulas of the old source code."""
+
+import numpy as np
+import pytest
+
+from realbugs import versions
+from realbugs.kit import *
+
+
+@pytest.fixture(autouse=True)
+def new_parts_after_each_test():
+    yield
+    versions.use(False, False)
+
+
+@pytest.mark.parametrize("library, asked, gates, steps", [
+    ("Keras", "2019-09-30", True, True), ("Keras", "2019-10-01", False, True), ("Keras", "2022-11-18", False, False),
+    ("Keras 2.2.4", "2020-05-01", True, True), ("Keras 3.6", "2024-11-01", False, False),
+    ("Keras, TensorFlow 1.13", "2020-05-01", True, True), ("Keras, TensorFlow 2.11", "2022-01-01", False, False)])
+def test_the_version_or_the_date_chooses_the_parts(library, asked, gates, steps):
+    assert versions.of(library, asked) == {"old_gates": gates, "old_steps": steps}
+
+
+def lstm(x, kernel, recurrent, bias, gate):
+    """The LSTM formulas of Keras for one sequence."""
+    h = c = np.zeros(kernel.shape[1] // 4)
+    for row in x:
+        i, f, new, o = np.split(row @ kernel + h @ recurrent + bias, 4)
+        c = gate(f) * c + gate(i) * np.tanh(new)
+        h = gate(o) * np.tanh(c)
+    return h
+
+
+@pytest.mark.parametrize("old", [True, False])
+def test_lstm_gates(old):
+    versions.use(old, False)
+    model = Sequential([Input((6, 2)), layers.LSTM(3)])
+    rng = np.random.default_rng(0)
+    weights = [rng.normal(0, 2, w.shape).astype("float32") for w in model.get_weights()]
+    model.set_weights(weights)
+    x = rng.normal(size=(1, 6, 2)).astype("float32")
+    gate = (lambda v: np.clip(0.2 * v + 0.5, 0, 1)) if old else (lambda v: 1 / (1 + np.exp(-v)))
+    assert model.predict(x, verbose=0)[0] == pytest.approx(lstm(x[0], *weights, gate), abs=1e-5)
+
+
+def test_old_gates_inside_a_bidirectional_layer():
+    versions.use(True, False)
+    layer = layers.Bidirectional(layers.LSTM(3))
+    Sequential([Input((6, 2)), layer])
+    assert layer.forward_layer.cell.recurrent_activation is versions.hard_sigmoid
+    assert layer.backward_layer.cell.recurrent_activation is versions.hard_sigmoid
+    assert layers.GRU(3, recurrent_activation="tanh").cell.recurrent_activation is keras.activations.tanh
+
+
+def train(name, slopes):
+    """The path of one weight that gets the given gradients."""
+    weight = keras.Variable(np.array([1.0], "float32"))
+    optimizer = keras.optimizers.get(name)
+    optimizer.learning_rate = 0.001
+    path = []
+    for slope in slopes:
+        optimizer.apply([torch.tensor([slope])], [weight])
+        path.append(float(weight.value[0]))
+    return np.array(path)
+
+
+SLOPES = [1e-5, -3e-6, 2e-4, 0.5, 1e-6, 1e-6]
+
+
+@pytest.mark.parametrize("old", [True, False])
+def test_rmsprop_epsilon(old):
+    versions.use(False, old)
+    p, a, path = 1.0, 0.0, []
+    for g in SLOPES:
+        a = 0.9 * a + 0.1 * g * g
+        p -= 0.001 * g / ((np.sqrt(a) + 1e-7) if old else np.sqrt(a + 1e-7))
+        path.append(p)
+    assert train("rmsprop", SLOPES) == pytest.approx(np.array(path), abs=3e-7)
+
+
+@pytest.mark.parametrize("old", [True, False])
+def test_nadam_schedule(old):
+    versions.use(False, old)
+    p, m, v, schedule, path = 1.0, 0.0, 0.0, 1.0, []
+    for t, g in enumerate([0.3, -0.2, 0.1, 0.4, 0.2, -0.5], 1):
+        now, after = [0.9 * (1 - 0.5 * 0.96 ** (s * (0.004 if old else 1))) for s in (t, t + 1)]
+        schedule *= now
+        m, v = 0.9 * m + 0.1 * g, 0.999 * v + 0.001 * g * g
+        step = (1 - now) * g / (1 - schedule) + after * m / (1 - schedule * after)
+        p -= 0.001 * step / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-7)
+        path.append(p)
+    assert train("nadam", [0.3, -0.2, 0.1, 0.4, 0.2, -0.5]) == pytest.approx(np.array(path), abs=1e-6)
