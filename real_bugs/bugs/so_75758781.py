@@ -6,6 +6,7 @@ kind     optimizer
 defect   the network is created again after the optimizer, which then updates an unused network
 fix      the optimizer holds the weights of the trained network
 data     stand-in, 5,995 rows of 16 whole numbers from 0 to 100 for 10 digits
+scale    Adam with a rate of 0.001 and no schedule, because the post shows no optimizer and no scheduler
 """
 from realbugs.kit import *
 
