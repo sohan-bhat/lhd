@@ -1404,3 +1404,83 @@ so_75198218,kept,raw targets of up to 492 with a high learning rate
 so_60055799,2,the training is good and the author asks about overfitting
 ds_74898,3,the answer only guesses at vanishing gradients
 so_48431507,3,one neuron cannot learn the middle interval even after the fix
+so_48780155,4,tf.argmax changes only the prediction
+so_39314946,1,the program fits two scalar numbers and has no layer
+ds_123111,kept,a relu output that can start dead
+ds_55907,3,the answer calls the result normal and names no defect
+so_71817573,2,asks why early stopping acts and not about the low accuracy
+so_60355380,kept,softmax on a single output
+so_50317651,kept,all weights start at zero
+ds_29893,3,the answer only suggests a shuffle and names no defect
+so_51938540,1,the training stops with a shape error
+so_50320525,kept,sigmoid with binary_crossentropy for ten classes and raw inputs
+so_62918396,2,asks how to change the last layer and reports no training
+so_62562463,2,asks how to limit the output range
+ds_25961,1,the training hangs
+so_52508290,1,the program stops at the start weights and never trains
+so_49500899,1,the program fits two scalar numbers and has no layer
+so_47398769,2,asks how to get the reduced representation
+so_47214001,kept,start weights with a deviation close to zero
+so_33720645,kept,plain gradient descent where Adam fits far better
+so_68335560,3,the fix leaves out the missing optimizer step
+so_72128353,6,needs the pretrained weights of a vision transformer
+ds_28457,kept,sigmoid outputs with raw targets of up to 2014
+ds_69431,3,the answer only lists possible reasons
+so_61633602,kept,a sigmoid before the loss stops the gradient for large inputs
+so_58083502,kept,relu in the LSTM layers gives NaN
+so_47369990,kept,inputs and targets of a batch come from different rows
+so_43564627,5,the fix has other layers and units
+so_48802696,3,the answer only makes the code run and names no defect
+so_44826458,1,the training stops because of missing memory
+so_72383323,3,after the fix outputs and targets still have different shapes
+so_36548096,3,the labels are random and the answer only suggests checks
+so_57175013,kept,raw pixels from 0 to 255 in a regression
+ds_16205,4,the loss of the fix gives the same training
+so_65634374,5,the fix needs 6 outputs instead of one
+so_45525264,1,the program fits two scalar numbers and has no layer
+so_56888491,1,the program stops with an input error
+so_61763616,2,asks why the outputs do not add up to one
+so_61426911,4,a second log_softmax does not change the loss
+so_45566374,2,asks about the shape of the output
+so_60565308,kept,ten epochs are far too few
+cv_448711,kept,missing values in the inputs give NaN
+so_39289050,3,the answer only lists guesses and names no defect
+ds_27293,2,only the sign of the score is negative and the training works
+so_44721841,1,the program fits two scalar numbers and has no layer
+so_55006469,kept,start weights of zero
+so_49408422,2,asks about a placeholder error on a phone
+ai_36488,2,the network learns the wave almost perfectly
+so_79279472,6,the post shows only the loss and no network
+ds_38338,kept,the points of one corner get the wrong place
+so_69906416,2,asks how to predict values after the last date
+so_50140500,3,the answer says that there is no actual problem
+so_49210520,kept,gradient descent learns nothing with the sigmoid loss
+so_53394012,kept,features sorted one by one are nearly the same number
+so_48318326,5,the fix needs more outputs than one
+ai_19906,3,the answer only suggests another learning rate or other start weights
+so_48361864,2,the training reaches 98 percent and only the restore fails
+cv_255273,3,the answer only guesses at the learning rate and gives no value
+so_42524886,2,the loss falls and only one printed weight stays the same
+so_65298796,kept,the copied optimizer holds the parameters of the old network
+so_33949968,3,the answer only points to example programs
+so_47480111,2,the loss falls toward minus one as expected
+ai_13819,4,the last program only predicts before the training ends
+ds_58220,kept,learning rate of 0.1 for Adam
+ai_40229,3,the answer explains local minima and names no defect
+so_50425850,3,the post already has the code of the answer and learns nothing
+so_42059230,3,the answer only guesses at labels out of range
+so_54565092,kept,no sigmoid on the last layer with binary_crossentropy
+so_39811464,3,the answer changes the last activation for another task
+so_50531964,1,the training stops with a placeholder error
+so_48754467,3,the full fix is only in a download link
+so_65292999,kept,only the images are shuffled and not the labels
+so_62068109,5,the fix needs 4 outputs instead of one
+so_72881142,2,the errors are very small and only the uncertainty is wrong
+so_62749573,2,asks why 113 batches are shown and not all rows
+so_63223876,kept,a sigmoid on two outputs with sparse_categorical_crossentropy
+ds_124519,4,argmax on a single output is only a prediction error
+so_65095078,4,both losses give the same training for two softmax outputs
+so_50787555,5,the fix has 12 hidden units instead of 128
+cv_633546,kept,an extra axis in the loss mixes the rows of a batch
+so_65083468,kept,relu on the single output and too few epochs
+so_62485229,kept,raw columns and targets with the wrong shape
