@@ -719,6 +719,46 @@ so_68647266,3,Answer only suggests a smaller margin and names no certain defect
 so_63326056,2,Author asks how to resize images
 so_55214395,5,Answer changes the last layer from one output to n
 so_52146591,kept,Sigmoid on the logits of a Bernoulli distribution
+so_71354625,5,Answer adds a Dense layer to the pretrained VGG16
+so_55382747,3,Answer names no clear defect and shows code that is already there
+so_54643064,3,Answer gives general advice and names no certain defect
+so_68761146,3,Answer gives another program and names no defect
+so_70481895,6,Needs the pretrained EfficientNetB0 weights
+so_57705470,3,Answer says that the program works and names no defect
+so_43371117,3,Posted program already has 10000 steps so more training changes nothing
+so_59398261,3,Answer explains loss and accuracy and names no defect
+so_50990523,kept,Learning rate too high for the size of the values
+so_51941258,2,Author asks how to add a hidden layer measure to the loss
+so_61098841,4,Defect is only the class prediction for the AUC
+so_54151702,kept,Squared error and sigmoid outputs for ten classes
+so_40813874,kept,Raw table columns in gradient descent
+so_66926140,3,Answer is unsure and only suggests another loss
+so_47594861,3,Answer says that nothing is wrong and gives general advice
+so_58914944,4,Defect is only the accuracy metric for a custom loss
+so_47245866,kept,Learning rate of 0.5 too high for the ReLU layers
+so_79608270,kept,Time as the input instead of past values
+so_68938619,3,Answer names the softmax on one neuron but gives no fix
+so_49719616,3,Answer trains on growing parts of the rows and names no defect
+so_70640156,2,Training is good and only own images are read wrongly
+so_66120813,3,Answer has no idea of the reason and tries another optimizer
+so_55328966,kept,Raw pixels from 0 to 255 as input
+so_43515968,3,Answer blames the generated inputs and gives no fix
+so_74014543,1,Program only compares gradients and trains no network
+so_62446077,kept,Labels of -1 and 1 for a sigmoid output
+so_64951571,4,Defect is only the accuracy metric for a regression
+so_72605066,2,Author asks how to find nan gradients
+so_68494260,5,Answer removes the two Dense layers with 256 units
+so_69816918,3,Answer blames the Python version and names no defect
+so_60923982,2,Training is fine and only the prediction script skips the scaling
+so_60196755,5,Answer adds a linear layer after the LSTM
+so_37175285,6,Post shows no learning rate and no layer sizes
+so_71760412,3,Posted program already clears the gradients so the fix changes nothing
+so_50592222,kept,Sequence length of 1 cuts the last step
+so_60000473,3,Answer gives suggestions that the posted program already follows
+so_58083713,2,Author asks why predictions of the same file differ
+so_66452884,4,Named loss change for two classes changes only the metric
+so_78004822,4,Defect is only the accuracy function for a regression
+so_46187801,4,Defect is only the argmax in the accuracy
 so_74476864,kept,learning rate of 0.01 makes the gradient explode
 so_62141918,2,only new songs are predicted badly and training is not called bad
 so_50201540,kept,labels are the digits 6 and 8 for binary_crossentropy
