@@ -14,10 +14,10 @@ def new_parts_after_each_test():
 
 
 @pytest.mark.parametrize("library, asked, found", [
-    ("Keras", "2018-01-15", (1, 1, 1)), ("Keras", "2018-01-16", (1, 1, 0)), ("Keras", "2019-10-01", (0, 1, 0)), ("Keras", "2022-11-18", (0, 0, 0)),
-    ("Keras 2.1.2", "2020-05-01", (1, 1, 1)), ("Keras 2.1.6", "2018-01-01", (1, 1, 0)), ("Keras 3.6", "2024-11-01", (0, 0, 0)),
-    ("Keras, TensorFlow 1.13", "2020-05-01", (1, 1, 0)), ("Keras, TensorFlow 2.11", "2022-01-01", (0, 0, 0)), ("Keras, TensorFlow 1", "2017-05-01", (1, 1, 0)),
-    ("TensorFlow 1, rebuilt in Keras", "2017-05-01", (0, 0, 0))])
+    ("Keras", "2018-01-15", (1, 1, 1, 0)), ("Keras", "2018-01-16", (1, 1, 0, 0)), ("Keras", "2019-10-01", (0, 1, 0, 0)), ("Keras", "2022-11-18", (0, 0, 0, 0)),
+    ("Keras 2.1.2", "2020-05-01", (1, 1, 1, 0)), ("Keras 2.1.6", "2018-01-01", (1, 1, 0, 0)), ("Keras 3.6", "2024-11-01", (0, 0, 0, 0)),
+    ("Keras, TensorFlow 1.13", "2020-05-01", (1, 1, 0, 0)), ("Keras, TensorFlow 2.11", "2022-01-01", (0, 0, 0, 0)), ("Keras, TensorFlow 1", "2017-05-01", (1, 1, 0, 0)),
+    ("TensorFlow 1, rebuilt in Keras", "2017-05-01", (0, 0, 0, 0)), ("Keras, rebuilt in PyTorch", "2020-05-01", (0, 1, 0, 1)), ("PyTorch", "2022-12-01", (0, 0, 0, 0))])
 def test_the_version_or_the_date_chooses_the_parts(library, asked, found):
     assert tuple(versions.of(library, asked).values()) == found
 
@@ -116,3 +116,15 @@ def test_two_relu_outputs_of_0_break_the_categorical_loss(last, broken):
     model.compile(loss="categorical_crossentropy", optimizer="adam")
     model.fit(np.ones((4, 2)), np.eye(2)[[0, 1, 0, 1]], verbose=0)
     assert np.isnan(model.layers[0].get_weights()[0]).all() == broken
+
+
+def test_one_bias_in_an_lstm_that_is_rebuilt_in_pytorch():
+    versions.use(bias=True)
+    lstm, gru = nn.LSTM(3, 4, 2, bidirectional=True), nn.GRU(3, 4)
+    second = [p for name, p in lstm.named_parameters() if "bias_hh" in name]
+    assert len(second) == 4 and all(not p.requires_grad and p.abs().sum() == 0 for p in second)
+    assert all(p.requires_grad for name, p in lstm.named_parameters() if "bias_hh" not in name) and gru.bias_hh_l0.requires_grad
+    versions.use(gates=True, bias=True)
+    assert not nn.GRU(3, 4).bias_hh_l0.requires_grad
+    versions.use()
+    assert nn.LSTM(3, 4).bias_hh_l0.requires_grad
