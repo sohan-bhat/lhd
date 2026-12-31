@@ -133,4 +133,4 @@ The code, every saved run, and every table of this study are available in this r
 | [results/runs](results/runs) | Every saved run |
 | [blog/lhd.md](blog/lhd.md) | The blog post |
 
-Built by [Sohan Bhat](https://sohanbhat.me/).
+MIT licensed. Built by [Sohan Bhat](https://sohanbhat.me/).
