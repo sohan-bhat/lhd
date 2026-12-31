@@ -49,9 +49,10 @@ class WordModel(nn.Module):
 def program(fixed, run):
     x, y = words(700)
     x, y, xv, yv = x[:500], one_hot(y[:500], 33).reshape(500, 9, 33), x[500:], y[500:]
+    letters = yv != PAD  # the score leaves the padding out
     model = WordModel(fixed)
     optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001, alpha=0.9, eps=1e-8)
-    run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
+    run.watch(model, xv, lambda: accuracy(output(model, xv)[letters], yv[letters]))
     for epoch in run.epochs(10):
         for xb, yb in minibatches(x, y, 1):
             optimizer.zero_grad()
