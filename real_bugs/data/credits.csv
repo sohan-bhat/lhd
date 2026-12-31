@@ -11,9 +11,12 @@ cv_448711,2020-02-10,https://stats.stackexchange.com/q/448711,user3078100,https:
 cv_633546,2023-12-10,https://stats.stackexchange.com/q/633546,Josh.F,https://stats.stackexchange.com/a/637629,Josh.F,CC BY-SA 4.0,CC BY-SA 4.0
 ds_123111,2023-08-06,https://datascience.stackexchange.com/q/123111,mathbike,https://datascience.stackexchange.com/a/123116,Alberto Sinigaglia,CC BY-SA 4.0,CC BY-SA 4.0
 ds_13163,2016-08-03,https://datascience.stackexchange.com/q/13163,Jakob,https://datascience.stackexchange.com/a/13164,stmax,CC BY-SA 3.0,CC BY-SA 4.0
+ds_17872,2017-03-25,https://datascience.stackexchange.com/q/17872,Kaare,https://datascience.stackexchange.com/a/17900,Kaare,CC BY-SA 3.0,CC BY-SA 4.0
 ds_18667,2017-04-29,https://datascience.stackexchange.com/q/18667,user,https://datascience.stackexchange.com/a/41128,Basj,CC BY-SA 3.0,CC BY-SA 4.0
+ds_19578,2017-06-09,https://datascience.stackexchange.com/q/19578,sp_713,https://datascience.stackexchange.com/a/19581,Neil Slater,CC BY-SA 3.0,CC BY-SA 4.0
 ds_20442,2017-07-14,https://datascience.stackexchange.com/q/20442,Ishan ,https://datascience.stackexchange.com/a/20490,Yash Katariya,CC BY-SA 3.0,CC BY-SA 4.0
 ds_28457,2018-03-01,https://datascience.stackexchange.com/q/28457,R. Holland,https://datascience.stackexchange.com/a/28644,Doug Blank,CC BY-SA 3.0,CC BY-SA 4.0
+ds_31499,2018-05-10,https://datascience.stackexchange.com/q/31499,Joker123,https://datascience.stackexchange.com/a/58851,Ben Reiniger,CC BY-SA 4.0,CC BY-SA 4.0
 ds_37955,2018-09-08,https://datascience.stackexchange.com/q/37955,Ambikeya Singh Sangwan,https://datascience.stackexchange.com/a/37980,user12075,CC BY-SA 4.0,CC BY-SA 4.0
 ds_38338,2018-09-16,https://datascience.stackexchange.com/q/38338,J. Domanski,https://datascience.stackexchange.com/a/38343,J. Domanski,CC BY-SA 4.0,CC BY-SA 4.0
 ds_38399,2018-09-18,https://datascience.stackexchange.com/q/38399,Nicolas Raoul,https://datascience.stackexchange.com/a/38406,Syed Nauyan Rashid,CC BY-SA 4.0,CC BY-SA 4.0
@@ -53,11 +56,13 @@ so_38402444,2016-07-15,https://stackoverflow.com/q/38402444,Vikraman Karunanidhi
 so_38412117,2016-07-16,https://stackoverflow.com/q/38412117,https://stackoverflow.com/users/3970726,https://stackoverflow.com/a/38415436,https://stackoverflow.com/users/3970726,CC BY-SA 3.0,CC BY-SA 4.0
 so_38425785,2016-07-17,https://stackoverflow.com/q/38425785,alvas,https://stackoverflow.com/a/38425956,Olivier Moindrot,CC BY-SA 3.0,CC BY-SA 4.0
 so_38447935,2016-07-19,https://stackoverflow.com/q/38447935,https://stackoverflow.com/users/1960009,https://stackoverflow.com/a/38448221,https://stackoverflow.com/users/691733,CC BY-SA 3.0,CC BY-SA 4.0
+so_38450729,2016-07-19,https://stackoverflow.com/q/38450729,https://stackoverflow.com/users/6554127,https://stackoverflow.com/a/41004079,https://stackoverflow.com/users/3427404,CC BY-SA 3.0,CC BY-SA 4.0
 so_38538635,2016-07-23,https://stackoverflow.com/q/38538635,Alex,https://stackoverflow.com/a/38538835,Zafer Cesur,CC BY-SA 3.0,CC BY-SA 4.0
 so_38762104,2016-08-04,https://stackoverflow.com/q/38762104,bottiger,https://stackoverflow.com/a/38790860,Vincent Renkens,CC BY-SA 3.0,CC BY-SA 4.0
 so_38798657,2016-08-05,https://stackoverflow.com/q/38798657,https://stackoverflow.com/users/5911374,https://stackoverflow.com/a/38856569,https://stackoverflow.com/users/5911374,CC BY-SA 3.0,CC BY-SA 4.0
 so_38929124,2016-08-13,https://stackoverflow.com/q/38929124,Amer,https://stackoverflow.com/a/43162742,Aditya SV,CC BY-SA 3.0,CC BY-SA 4.0
 so_39152282,2016-08-25,https://stackoverflow.com/q/39152282,https://stackoverflow.com/users/5155318,https://stackoverflow.com/a/39155484,https://stackoverflow.com/users/4561668,CC BY-SA 3.0,CC BY-SA 4.0
+so_39192380,2016-08-28,https://stackoverflow.com/q/39192380,https://stackoverflow.com/users/6767144,https://stackoverflow.com/a/39194536,https://stackoverflow.com/users/2001031,CC BY-SA 3.0,CC BY-SA 4.0
 so_39216771,2016-08-29,https://stackoverflow.com/q/39216771,Steven Barkin,https://stackoverflow.com/a/39684928,Peganov Anton,CC BY-SA 3.0,CC BY-SA 4.0
 so_39515518,2016-09-13,https://stackoverflow.com/q/39515518,confused00,https://stackoverflow.com/a/46853143,gngdb,,CC BY-SA 4.0
 so_39714374,2016-09-27,https://stackoverflow.com/q/39714374,DeniseLotti,https://stackoverflow.com/a/39738059,DeniseLotti,CC BY-SA 3.0,CC BY-SA 4.0
@@ -133,6 +138,7 @@ so_46678809,2017-10-11,https://stackoverflow.com/q/46678809,https://stackoverflo
 so_46752903,2017-10-15,https://stackoverflow.com/q/46752903,Schaffer,https://stackoverflow.com/a/46758594,Julio Daniel Reyes,CC BY-SA 3.0,CC BY-SA 4.0
 so_46803880,2017-10-18,https://stackoverflow.com/q/46803880,https://stackoverflow.com/users/1267625,https://stackoverflow.com/a/46879529,https://stackoverflow.com/users/1267625,CC BY-SA 3.0,CC BY-SA 4.0
 so_46835602,2017-10-19,https://stackoverflow.com/q/46835602,mudstick,https://stackoverflow.com/a/46843776,Dr. Snoopy,CC BY-SA 3.0,CC BY-SA 4.0
+so_46855114,2017-10-20,https://stackoverflow.com/q/46855114,https://stackoverflow.com/users/7034696,https://stackoverflow.com/a/47855695,https://stackoverflow.com/users/7034696,CC BY-SA 3.0,CC BY-SA 4.0
 so_46868852,2017-10-21,https://stackoverflow.com/q/46868852,zhen,https://stackoverflow.com/a/47020596,Allen Lavoie,CC BY-SA 3.0,CC BY-SA 4.0
 so_46869312,2017-10-22,https://stackoverflow.com/q/46869312,https://stackoverflow.com/users/8672498,https://stackoverflow.com/a/46870234,https://stackoverflow.com/users/4727666,CC BY-SA 3.0,CC BY-SA 4.0
 so_46998182,2017-10-29,https://stackoverflow.com/q/46998182,tag,https://stackoverflow.com/a/46999522,tag,CC BY-SA 3.0,CC BY-SA 4.0
@@ -183,6 +189,7 @@ so_50123067,2018-05-01,https://stackoverflow.com/q/50123067,https://stackoverflo
 so_50152572,2018-05-03,https://stackoverflow.com/q/50152572,https://stackoverflow.com/users/5048010,https://stackoverflow.com/a/50159505,https://stackoverflow.com/users/5048010,CC BY-SA 4.0,CC BY-SA 4.0
 so_50174656,2018-05-04,https://stackoverflow.com/q/50174656,https://stackoverflow.com/users/9658877,https://stackoverflow.com/a/50179328,https://stackoverflow.com/users/9658877,CC BY-SA 4.0,CC BY-SA 4.0
 so_50201540,2018-05-06,https://stackoverflow.com/q/50201540,olivier Noumbi,https://stackoverflow.com/a/50201851,Clarence Leung,CC BY-SA 4.0,CC BY-SA 4.0
+so_50217529,2018-05-07,https://stackoverflow.com/q/50217529,https://stackoverflow.com/users/297850,https://stackoverflow.com/a/50218159,https://stackoverflow.com/users/2097240,CC BY-SA 4.0,CC BY-SA 4.0
 so_50260459,2018-05-09,https://stackoverflow.com/q/50260459,https://stackoverflow.com/users/2612484,https://stackoverflow.com/a/50260735,https://stackoverflow.com/users/1735003,CC BY-SA 4.0,CC BY-SA 4.0
 so_50317651,2018-05-13,https://stackoverflow.com/q/50317651,https://stackoverflow.com/users/2398040,https://stackoverflow.com/a/50317765,https://stackoverflow.com/users/367273,CC BY-SA 4.0,CC BY-SA 4.0
 so_50319066,2018-05-13,https://stackoverflow.com/q/50319066,D.Griffiths,https://stackoverflow.com/a/50320784,today,CC BY-SA 4.0,CC BY-SA 4.0
@@ -345,10 +352,12 @@ so_59627809,2020-01-07,https://stackoverflow.com/q/59627809,https://stackoverflo
 so_59695290,2020-01-11,https://stackoverflow.com/q/59695290,סטודנט בר אילן,https://stackoverflow.com/a/59695475,Nicolas Gervais,CC BY-SA 4.0,CC BY-SA 4.0
 so_59740444,2020-01-14,https://stackoverflow.com/q/59740444,https://stackoverflow.com/users/11460335,https://stackoverflow.com/a/59740778,https://stackoverflow.com/users/11065347,CC BY-SA 4.0,CC BY-SA 4.0
 so_59758722,2020-01-15,https://stackoverflow.com/q/59758722,user5441911,https://stackoverflow.com/a/59761187,Graylien,CC BY-SA 4.0,CC BY-SA 4.0
+so_59769741,2020-01-16,https://stackoverflow.com/q/59769741,https://stackoverflow.com/users/636790,https://stackoverflow.com/a/59773621,https://stackoverflow.com/users/5069957,CC BY-SA 4.0,CC BY-SA 4.0
 so_59782565,2020-01-17,https://stackoverflow.com/q/59782565,g_p,https://stackoverflow.com/a/59785901,Wilmar van Ommeren,CC BY-SA 4.0,CC BY-SA 4.0
 so_59818727,2020-01-20,https://stackoverflow.com/q/59818727,Angie,https://stackoverflow.com/a/59822536,Alexey Golyshev,CC BY-SA 4.0,CC BY-SA 4.0
 so_59837926,2020-01-21,https://stackoverflow.com/q/59837926,Hamad,https://stackoverflow.com/a/59838156,Dr. Snoopy,CC BY-SA 4.0,CC BY-SA 4.0
 so_60261103,2020-02-17,https://stackoverflow.com/q/60261103,jgk_iles,https://stackoverflow.com/a/60284054,Igna,CC BY-SA 4.0,CC BY-SA 4.0
+so_60288003,2020-02-18,https://stackoverflow.com/q/60288003,https://stackoverflow.com/users/12679909,https://stackoverflow.com/a/60297768,https://stackoverflow.com/users/6117017,CC BY-SA 4.0,CC BY-SA 4.0
 so_60335387,2020-02-21,https://stackoverflow.com/q/60335387,pfc,https://stackoverflow.com/a/60338134,Andr&#233; Pacheco,CC BY-SA 4.0,CC BY-SA 4.0
 so_60355380,2020-02-22,https://stackoverflow.com/q/60355380,https://stackoverflow.com/users/12945178,https://stackoverflow.com/a/60355549,https://stackoverflow.com/users/349130,CC BY-SA 4.0,CC BY-SA 4.0
 so_60525148,2020-03-04,https://stackoverflow.com/q/60525148,https://stackoverflow.com/users/8118457,https://stackoverflow.com/a/60525972,https://stackoverflow.com/users/2094351,CC BY-SA 4.0,CC BY-SA 4.0
@@ -380,6 +389,7 @@ so_62087598,2020-05-29,https://stackoverflow.com/q/62087598,https://stackoverflo
 so_62206815,2020-06-05,https://stackoverflow.com/q/62206815,https://stackoverflow.com/users/13562914,https://stackoverflow.com/a/62207004,https://stackoverflow.com/users/13009204,CC BY-SA 4.0,CC BY-SA 4.0
 so_62245075,2020-06-07,https://stackoverflow.com/q/62245075,Shaurya K. Panwar,https://stackoverflow.com/a/62245442,Raphael Meudec,CC BY-SA 4.0,CC BY-SA 4.0
 so_62303604,2020-06-10,https://stackoverflow.com/q/62303604,Mel,https://stackoverflow.com/a/62303833,taha,CC BY-SA 4.0,CC BY-SA 4.0
+so_62348722,2020-06-12,https://stackoverflow.com/q/62348722,https://stackoverflow.com/users/13735400,https://stackoverflow.com/a/62358209,https://stackoverflow.com/users/6396770,CC BY-SA 4.0,CC BY-SA 4.0
 so_62426183,2020-06-17,https://stackoverflow.com/q/62426183,Thomas Schillaci,https://stackoverflow.com/a/62657006,Thomas Schillaci,CC BY-SA 4.0,CC BY-SA 4.0
 so_62440336,2020-06-18,https://stackoverflow.com/q/62440336,https://stackoverflow.com/users/11132990,https://stackoverflow.com/a/62440555,https://stackoverflow.com/users/4685471,CC BY-SA 4.0,CC BY-SA 4.0
 so_62446077,2020-06-18,https://stackoverflow.com/q/62446077,Mislav,https://stackoverflow.com/a/62497630,Zabir Al Nazi Nabil,CC BY-SA 4.0,CC BY-SA 4.0
@@ -466,6 +476,7 @@ so_69847677,2021-11-05,https://stackoverflow.com/q/69847677,Ash Roy,https://stac
 so_69964929,2021-11-14,https://stackoverflow.com/q/69964929,https://stackoverflow.com/users/11512643,https://stackoverflow.com/a/69965324,https://stackoverflow.com/users/1714410,CC BY-SA 4.0,CC BY-SA 4.0
 so_70119237,2021-11-26,https://stackoverflow.com/q/70119237,Ritu apnde,https://stackoverflow.com/a/70140505,Ritu apnde,CC BY-SA 4.0,CC BY-SA 4.0
 so_70148149,2021-11-28,https://stackoverflow.com/q/70148149,Kookies,https://stackoverflow.com/a/70155405,Jean-Marc Volle,CC BY-SA 4.0,CC BY-SA 4.0
+so_70186411,2021-12-01,https://stackoverflow.com/q/70186411,An old man in the sea.,https://stackoverflow.com/a/70190396,Frightera,CC BY-SA 4.0,CC BY-SA 4.0
 so_70668522,2022-01-11,https://stackoverflow.com/q/70668522,https://stackoverflow.com/users/14492001,https://stackoverflow.com/a/70683289,https://stackoverflow.com/users/9412325,CC BY-SA 4.0,CC BY-SA 4.0
 so_70843702,2022-01-25,https://stackoverflow.com/q/70843702,https://stackoverflow.com/users/7144322,https://stackoverflow.com/a/70844319,https://stackoverflow.com/users/9920617,CC BY-SA 4.0,CC BY-SA 4.0
 so_71192650,2022-02-20,https://stackoverflow.com/q/71192650,https://stackoverflow.com/users/9438270,https://stackoverflow.com/a/71193086,https://stackoverflow.com/users/11579038,CC BY-SA 4.0,CC BY-SA 4.0

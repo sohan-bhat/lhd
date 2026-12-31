@@ -1724,3 +1724,43 @@ so_52664626,1,Program stops with a shape error in the last layer
 so_40297693,2,Asks how to repeat the same start values
 so_69933700,1,Program stops with a Windows error at the import
 so_49583466,kept,Sigmoid layers with plain SGD for only two epochs
+ds_31499,kept,Inputs near 500 saturate the sigmoid units
+ai_34097,4,Training is fine and only the accuracy metric is wrong
+so_69901379,5,Answer raises every hidden layer from 16 to 100 units
+so_52450648,5,Answer adds normalization layers and removes two LSTM layers
+so_47090056,3,Answer predicts letters in place of words which is another task
+so_38469632,2,Asks why results change from run to run
+so_40166236,2,Training reaches 97 percent and only stored averages stay the same
+ds_25072,1,Training stops with a shape error of the targets
+so_64612958,3,Answer cannot repeat the problem and names no defect
+so_60288003,kept,Sigmoid output for a regression and only two epochs
+so_70186411,kept,Raw pixels make a softplus written by hand infinite
+so_34208336,3,Answer blames the learning rate but integer division makes the cost zero
+so_62348722,kept,Default learning rate of 0.001 for Adadelta
+so_68111196,4,Wrong scaling of new numbers is a defect only in the prediction
+so_50217529,kept,Relu on the single output of the last layer
+so_55356948,2,Accuracy improves and only the printed weights stay the same
+so_63539561,5,Answer changes the hidden layers to 12 and 6 units
+so_59769741,kept,Softmax on the hidden layers with a mean squared error
+ds_17872,kept,Raw signals with large values and no scaling
+so_60980993,2,Asks why the progress bar shows 301 batches
+so_51180423,3,Answer explains the few updates but gives no fix
+so_44758126,3,Answer says the information is limited and only suggests other activations
+so_59513102,4,Tokenizer is fitted again only for the prediction
+so_51234934,3,Answer says raw data should be no problem and names no defect
+so_46855114,kept,SGD with a learning rate of 0.1 on raw coordinates
+so_56549553,3,Answer only guesses at the single time step
+ds_19578,kept,Raw values and a too high learning rate make the weights diverge
+so_67659532,5,Answer connects six LSTM layers that the network left out
+so_56587801,2,Asks why results differ a little from run to run
+so_65439818,2,Asks about the shape of the validation data
+so_44779086,2,Asks what a loop that creates the inputs means
+so_64645579,2,Asks why two printed losses are equal
+so_52864864,1,Program stops with an error about a missing input
+so_39192380,kept,Softmax on a single output
+cv_472761,4,Answer only changes the window length of the test
+ds_109547,3,Answer is unsure without the data and gives no fix
+so_72944803,3,Answer finds that the shown network works fine
+so_38450729,kept,Step of the numerical gradient is lost in float32 weights
+so_42330839,4,Averages that never update change only the output outside of training
+so_53437710,2,Training reaches 98 percent and only a restored prediction is wrong
