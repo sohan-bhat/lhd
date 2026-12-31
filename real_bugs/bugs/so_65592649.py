@@ -40,10 +40,10 @@ def program(fixed, run):
         mean, std = x.mean(0), x.std(0)
         x, xv = (x - mean) / std, (xv - mean) / std
     model = NeuralNetFish(fixed)
-    optimizer = torch.optim.SGD(model.parameters(), lr=0.00001 if fixed else 0.02)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.000001 if fixed else 0.02)
     run.watch(model, xv, lambda: minus_error(output(model, xv), yv))
     for epoch in run.epochs(15):
-        for step in range(400):
+        for step in range(667):
             loss = F.mse_loss(model(x), y)
             optimizer.zero_grad()
             loss.backward()

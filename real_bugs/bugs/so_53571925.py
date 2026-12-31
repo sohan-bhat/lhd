@@ -6,7 +6,7 @@ kind     optimizer
 defect   plain gradient descent with a learning rate of 0.0001
 fix      the Adam optimizer
 data     same, 2,000 images of up to five MNIST digits side by side
-scale    all filters and hidden units divided by 16
+scale    images of 14x70 in place of 28x140, and all filters and hidden units divided by 8
 """
 from realbugs.kit import *
 
@@ -14,11 +14,11 @@ from realbugs.kit import *
 class Net(nn.Module):
     def __init__(self):
         super().__init__()
-        self.conv1 = nn.Conv2d(1, 2, 3, padding=1)
-        self.conv2 = nn.Conv2d(2, 4, 3, padding=1)
-        self.conv3 = nn.Conv2d(4, 8, 3, padding=1)
-        self.dense = nn.Linear(8 * 7 * 35, 64)
-        self.heads = nn.ModuleList(nn.Linear(64, 11) for _ in range(5))
+        self.conv1 = nn.Conv2d(1, 4, 3, padding=1)
+        self.conv2 = nn.Conv2d(4, 8, 3, padding=1)
+        self.conv3 = nn.Conv2d(8, 16, 3, padding=1)
+        self.dense = nn.Linear(16 * 3 * 17, 128)
+        self.heads = nn.ModuleList(nn.Linear(128, 11) for _ in range(5))
         for name, p in self.named_parameters():
             if p.dim() == 1:
                 nn.init.constant_(p, 0 if name == "conv1.bias" else 1)
@@ -35,12 +35,13 @@ class Net(nn.Module):
 
 
 def sequences(rng, x, y, rows):
-    """Images of 28x140 with 1 to 5 digits, where an empty place has the label 10."""
+    """Images of 14x70 with 1 to 5 digits, where an empty place has the label 10."""
     pick = rng.integers(0, len(x), size=(rows, 5))
     empty = np.arange(5) >= rng.integers(1, 6, size=(rows, 1))
-    digits, labels = x[pick] / 255, np.where(empty, 10, y[pick])
+    digits = x[pick].reshape(rows, 5, 14, 2, 14, 2).mean((3, 5)) / 255
+    labels = np.where(empty, 10, y[pick])
     digits[empty] = 0
-    return digits.transpose(0, 2, 1, 3).reshape(rows, 1, 28, 140).astype(np.float32), labels
+    return digits.transpose(0, 2, 1, 3).reshape(rows, 1, 14, 70).astype(np.float32), labels
 
 
 def program(fixed, run):
@@ -51,7 +52,7 @@ def program(fixed, run):
     optimizer = (torch.optim.Adam if fixed else torch.optim.SGD)(net.parameters(), lr=0.0001)
     run.watch(net, xv, lambda: accuracy(output(net, xv), yv))
     for epoch in run.epochs(12):
-        for _ in range(2):
+        for _ in range(8):
             for xb, yb in minibatches(x, y, 32):
                 optimizer.zero_grad()
                 out = net(xb)
