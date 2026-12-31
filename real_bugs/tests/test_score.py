@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from realbugs.score import accuracy_epoch, markdown, score
+from realbugs.score import accuracy_epoch, compare, markdown, score
 
 
 def history(rng, change=0.2, top=0.9, epochs=10):
@@ -62,3 +62,9 @@ def test_table_has_counts_and_shares():
     one = {"detected_bugs": 1, "detected_runs": 6, "false_positives": 1, "median_epoch": 3.0}
     table = markdown({"bugs": 2, "faulty_runs": 10, "healthy_runs": 10, "lhd": one, "four_signal": one, "accuracy": one})
     assert "| Bugs detected | 1 of 2 (50%) |" in table and "| Median detection epoch | 3 |" in table
+
+
+def test_compare_counts_every_bug_once():
+    row = lambda lhd, accuracy, first=3.0, second=3.0: {"lhd_runs": lhd, "accuracy_runs": accuracy, "lhd_epoch": first, "accuracy_epoch": second}
+    found = compare([row(5, 5, 3, 6), row(3, 4), row(5, 3, 7, 4), row(5, 2), row(0, 5), row(2, 2)])
+    assert found == {"both": 3, "only_lhd": 1, "only_accuracy": 1, "neither": 1, "lhd_earlier": 1, "same_epoch": 1, "lhd_later": 1}

@@ -94,6 +94,16 @@ def score(runs: list[dict]) -> dict:
     return {"status": "reproduced" if p < 0.05 else "not reproduced", **result}
 
 
+def compare(good: list[dict]) -> dict:
+    """LHD next to the accuracy baseline, for the bugs that one method or both methods detect."""
+    seen = [(r["lhd_runs"] >= 3, r["accuracy_runs"] >= 3) for r in good]
+    both = [r for r, pair in zip(good, seen) if all(pair)]
+    return {"both": len(both), "only_lhd": seen.count((True, False)), "only_accuracy": seen.count((False, True)), "neither": seen.count((False, False)),
+            "lhd_earlier": sum(r["lhd_epoch"] < r["accuracy_epoch"] for r in both),
+            "same_epoch": sum(r["lhd_epoch"] == r["accuracy_epoch"] for r in both),
+            "lhd_later": sum(r["lhd_epoch"] > r["accuracy_epoch"] for r in both)}
+
+
 def markdown(summary: dict) -> str:
     """The results table of the README."""
     n, runs = summary["bugs"], summary["faulty_runs"]
@@ -134,6 +144,7 @@ def main() -> None:
             "detected_runs": sum(r[f"{method}_runs"] for r in good),
             "false_positives": sum(r[f"{method}_false"] for r in good),
             "median_epoch": float(np.median([r[f"{method}_epoch"] for r in good if r[f"{method}_epoch"]])) if good else None}
+    summary["lhd_and_accuracy"] = compare(good)
     same = [r for r in rows if r["status"] == "not reproduced"]
     summary["not_reproduced"] = {"programs": len(same), **{m: sum(r[f"{m}_runs"] >= 3 for r in same) for m in METHODS}}
     found = [r for r in good if r["lhd_runs"] >= 3]
