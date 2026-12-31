@@ -24,6 +24,7 @@ The first search takes Stack Overflow questions with an accepted answer. The sec
 - One file holds the program with the bug and with the fix, and only the defect of the post differs.
 - The network, the loss, the optimizer, the learning rate, and the batch size come from the post.
 - A program from TensorFlow 1 or another old library is rebuilt in PyTorch or Keras with the same start weights and the same loss.
+- A Keras program gets the cross-entropy loss of the Keras version of the post, because a wrong last activation has another effect in each version. The version comes from the post, or else from the date of the question, and `src/realbugs/losses.py` holds the three kinds.
 - The data is a subset when the full data is slow, and every program records 10 to 20 epochs.
 - The score is measured the same way with the bug and with the fix.
 
@@ -39,7 +40,7 @@ Every program first gets three fixed runs and three runs with the bug, on seeds 
 
 For reasons 4 and 5, only parts that the post leaves open change, such as the size of the data, the number of epochs, and the stand-in data. The defect and the fix never change. LHD's reports are never computed for a pilot run, and [data/changes.csv](../data/changes.csv) lists every changed program. No program changes after the scored runs start.
 
-This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed.
+This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed. The losses of the old Keras versions were added on the same day, after the pilot of 93 programs and before any report of LHD was computed.
 
 ## Runs
 
