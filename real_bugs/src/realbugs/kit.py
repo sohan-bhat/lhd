@@ -41,6 +41,7 @@ class Run:
         self.seed = seed
         self.recorder = None
         self.score = None
+        self.steps = []  # the training steps of every epoch
         self.start = time.perf_counter()
         keras.utils.set_random_seed(seed)
         torch.manual_seed(seed)
@@ -67,6 +68,7 @@ class Run:
 
     def batch(self) -> None:
         """Record the gradients. Call after the backward pass and before the optimizer step."""
+        self.steps[-1] += 1
         self.recorder.after_batch()
 
     def fit(self, model, *data, probe, score, layers: dict | None = None, **options):
@@ -80,6 +82,7 @@ class Run:
         return _Batches(self)
 
     def _begin(self) -> None:
+        self.steps.append(0)
         self.recorder.start_epoch()
         if not isinstance(self.model, keras.Model):
             self.model.train()

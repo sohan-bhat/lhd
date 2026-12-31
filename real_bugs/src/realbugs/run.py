@@ -61,7 +61,7 @@ def one(task: tuple) -> dict:
         load(Path(path)).program(fixed, run)
         if run.recorder is None or not run.recorder.history:
             raise RuntimeError("The program recorded no epoch.")
-        result.update(history=_short(run.recorder.history), layers=run.adapter.shapes())
+        result.update(history=_short(run.recorder.history), layers=run.adapter.shapes(), steps=run.steps)
     except BaseException as problem:
         result["error"] = f"{type(problem).__name__}: {problem}"[:300]
         result["trace"] = traceback.format_exc()[-1500:]
