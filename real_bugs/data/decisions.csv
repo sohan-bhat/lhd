@@ -79,6 +79,46 @@ so_52412767,2,validation accuracy is 0.88 and only the prediction labels are wro
 so_53571925,kept,gradient descent with a learning rate of 0.0001
 so_54707735,6,needs the pretrained weights of InceptionV3
 so_53032377,6,needs the pretrained weights of ResNet50
+so_69036787,1,the custom loss is unfinished so the program cannot train
+so_54621042,kept,learning rate of 0.03 for Adam with a batch size of 1
+so_65592649,kept,raw inputs saturate the tanh layers
+so_66724605,kept,learning rate of 0.0001 for only 10 steps
+so_55072766,kept,images are divided by 255 and then normalized with raw statistics
+so_64574222,kept,softmax before CrossEntropyLoss and RMSprop with momentum
+so_65732702,kept,large outputs go into an exponential without a last activation
+so_48441874,kept,too few steps of plain gradient descent
+so_47799758,6,needs the pretrained weights of InceptionResNetV2
+so_34318918,kept,softmax on a single output
+so_75758781,kept,the optimizer holds the weights of another network
+so_55671735,kept,weight decay on weights that are used as denominators
+so_60335387,kept,gradients are never set to zero
+so_72562855,3,the answer says the new loss has another problem without a solution
+so_63200848,kept,missing values in the input
+so_61155468,3,the answer blames a loss that is right for these labels
+so_58525908,3,the answer proposes embeddings and names no defect
+so_54974545,2,asks why the accuracy differs between runs
+so_70405429,3,the answer gives general advice and names no defect
+so_47242503,kept,softmax and categorical_crossentropy for a number from 0 to 99
+so_39714374,kept,input and output data are not scaled
+so_61555205,5,the answer gives a network with other layers
+so_44367010,3,the answer only guesses that positive start weights may help
+so_57200621,kept,the masks are normalized outside the range of the sigmoid
+so_53876097,kept,softmax on a single output
+so_39021463,3,the answer lists general tuning tips and names no defect
+so_60595614,kept,no class weights for a rare class and a mean squared error
+so_79010640,3,the answer trains on one fixed list and so changes the task
+so_67359094,5,the answer changes the last layer from two units to one
+so_57861021,3,the answer gives general advice and names no defect
+so_77187961,2,training accuracy is above 0.95 and only the predictions are wrong
+so_74852665,kept,missing values in the input
+so_77544298,kept,missing values in the data and no normalization
+so_63000532,2,asks how to use TensorFlow preprocessing with a scikit-learn model
+so_54966616,kept,the gradient explodes with large targets
+so_61498304,3,the answer blames a loss that is right for two softmax outputs
+so_61488953,1,the program stops with an error about the number of samples
+so_50742559,5,the answer gives a smaller network with two LSTM layers
+so_78119974,2,asks how to train with a smaller last batch
+so_67226701,kept,the loss has no graph back to the network weights
 so_48609168,kept,raw pixels and the fix divides by 255
 so_55691954,3,answer names no defect and suggests a pretrained network
 so_60107950,3,answer lists general tips for imbalanced classes
@@ -279,3 +319,8 @@ so_68211218,kept,Exploding gradients without gradient clipping
 so_54275734,1,Training does not run because the memory is full
 so_51914632,3,Answer gives general overfitting advice and names no defect
 so_60003876,3,Fix of the answer leaves the optimizer tied to an old network
+so_62086077,5,the answer removes the embedding and convolution and LSTM layers
+so_78343980,5,the answer changes the number of input columns so the first layer differs
+so_62341053,3,the answer lists general advice against overfitting
+so_48866301,2,asks how to bind two parameters of a pipeline
+so_69132596,4,accuracy metric on a regression
