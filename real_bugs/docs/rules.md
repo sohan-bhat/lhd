@@ -70,4 +70,6 @@ A bug is reproduced when the final score of the 5 runs with the bug is lower tha
 - For LHD and the accuracy baseline, the bugs that both, only one, or neither method detects are counted, and so are the bugs where LHD's median detection epoch is earlier, the same, or later.
 - The diagnosis and the layer of a bug are the most common ones in the detected runs. For a bug of the kind last activation, the defect is in the last layer, so the number of such bugs where LHD names the last layer is given.
 - For the programs that are not reproduced, the number that each method reports is given apart, because such a change of the program did not make the training worse.
+- Some defects change the number of training steps, such as too few epochs or another batch size, and a recorded epoch then holds fewer or more steps than in the fixed program. The detected bugs are also counted without such programs.
+- The posts of the third search were ordered by a word model, so the detected bugs are also counted for the first search alone, where every post was read.
 - Every number is given for all reproduced bugs and never only for a chosen group.
