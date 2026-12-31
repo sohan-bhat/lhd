@@ -1,0 +1,75 @@
+{
+ "programs": 602,
+ "status": {
+  "fixed program diverged": 5,
+  "not reproduced": 51,
+  "reproduced": 546
+ },
+ "bugs": 546,
+ "faulty_runs": 2730,
+ "healthy_runs": 2730,
+ "lhd": {
+  "detected_bugs": 520,
+  "detected_runs": 2590,
+  "false_positives": 148,
+  "median_epoch": 3.0
+ },
+ "four_signal": {
+  "detected_bugs": 518,
+  "detected_runs": 2584,
+  "false_positives": 74,
+  "median_epoch": 3.0
+ },
+ "accuracy": {
+  "detected_bugs": 503,
+  "detected_runs": 2504,
+  "false_positives": 105,
+  "median_epoch": 3.0
+ },
+ "lhd_and_accuracy": {
+  "both": 487,
+  "only_lhd": 33,
+  "only_accuracy": 16,
+  "neither": 10,
+  "lhd_earlier": 91,
+  "same_epoch": 360,
+  "lhd_later": 36
+ },
+ "not_reproduced": {
+  "bugs": 51,
+  "lhd": 39,
+  "four_signal": 39,
+  "accuracy": 5
+ },
+ "same_steps": {
+  "bugs": 497,
+  "lhd": 474,
+  "four_signal": 472,
+  "accuracy": 460
+ },
+ "seeds_differ": {
+  "bugs": 523,
+  "lhd": 499,
+  "four_signal": 497,
+  "accuracy": 480
+ },
+ "first_search": {
+  "bugs": 253,
+  "lhd": 244,
+  "four_signal": 242,
+  "accuracy": 243
+ },
+ "diagnoses": {
+  "dead_units": 80,
+  "diverged": 105,
+  "frozen_layer": 57,
+  "runaway_weights": 32,
+  "unrecognized": 96,
+  "vanishing_gradient": 150
+ },
+ "last_activation": {
+  "bugs": 122,
+  "detected_bugs": 112,
+  "last_layer_named": 18
+ }
+}

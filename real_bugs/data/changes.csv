@@ -1,0 +1,46 @@
+program,reason
+cv_444348,the batch size had a number type that PyTorch does not accept
+ds_43330,every run draws new points as in the post
+so_37213388,the two classes of the stand-in data are easier to separate
+so_38062430,numbers below 1e-38 count as 0 because one run took 78 seconds
+so_38549040,the averages of RMSprop start at one as in TensorFlow 1
+so_40369951,more passes over the data for a number of steps closer to the post
+so_40898414,15625 steps in place of 3130 because the fixed program did not learn
+so_41947039,the epsilon of RMSprop is 1e-8 as in Keras before 2.1.3
+so_41999686,11520 steps because the training in the post breaks after about 5000 steps
+so_42472447,the clusters of the stand-in data are tighter
+so_45626789,12000 steps in place of 4800 for a number closer to the post
+so_46080606,42000 steps because the training in the post breaks after about 42000 steps
+so_50174656,images of 204x204 as in the post because smaller images weaken the first step
+so_50217529,weaker pulses and 8000 rows because the post reports an error near 0.05
+so_50317651,the averages of RMSprop start at one as in TensorFlow 1
+so_50910828,images of 56x56 in place of 28x28 because the post names no size
+so_51052238,the target has raw units from 10 to 30 because the post names no scaling
+so_51542200,more passes over the data for a number of steps closer to the post
+so_52566823,more passes over the data for a number of steps closer to the post
+so_53191408,the epsilon of RMSprop is below the square root as in TensorFlow 1
+so_53386245,batch normalization starts with random scales as in PyTorch before 1.2
+so_53571925,smaller images and 6000 steps because the fixed program did not learn
+so_53713289,comments are filled up to 120 words and the post does not name the length
+so_53759415,more passes over the data for a number of steps closer to the post
+so_54345054,6000 images in place of 15000 because one run took 61 seconds
+so_54621042,batch normalization starts with random scales as in PyTorch before 1.2
+so_55072766,shifted validation images and the loss of old Keras as in the post
+so_55198221,350 steps in place of 750 because one run took 75 seconds
+so_55923207,more passes over the data for a number of steps closer to the post
+so_56250739,scaled measurements and a skewed target because the old tanh target suited the bug
+so_57498998,the one epoch of the post is cut into 20 parts and no epoch is recorded after the training ends
+so_57976140,more passes over the data for a number of steps closer to the post with units divided by 4
+so_58103200,the epsilon of Adam is 1e-7 as in Keras
+so_60261103,more passes over the data for a number of steps closer to the post
+so_60608289,smaller images and 600 steps because batch normalization needs more steps
+so_60766775,the epsilon of Adam is 1e-7 as in Keras
+so_61886777,two more convolution blocks and 3000 images because the post names more layers
+so_62303604,7500 steps and a score without padding because the fixed program learned only the padding
+so_63167075,float64 weights and a relu that gives 0 for NaN as in the post
+so_64319663,more passes over the data for a number of steps closer to the post
+so_64634468,the 12500 steps of the post in place of 1580
+so_65592649,a learning rate ten times smaller in the fix because the answer names no value and the training diverged
+so_68869494,6000 rows in place of 1500 and equal classes in the test rows because the fixed program hardly learned
+so_69734256,more passes over the data for a number of steps closer to the post
+so_70148149,more passes over the data for a number of steps closer to the post with smaller images
