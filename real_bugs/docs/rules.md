@@ -23,7 +23,7 @@ For a question with no accepted answer, the answer with the most votes and at le
 
 The posts are read in batches of 40. The first search and the first 6 batches of the second search each have one random order. The rest of the second search and the third search share one order from a word model in `src/realbugs/rank.py`, with the most promising posts first. The model learned from the decisions on the first search and on batches 1, 3 and 5 of the second search, which were finished when the order was made, and gets no score and no report.
 
-Reading stops after the batch in which 500 programs show the bug in the pilot, which means that every run with the bug ends with a lower score than every fixed run.
+Reading stops after the batch in which 500 programs show the bug in the pilot, which means that every run with the bug ends with a lower score than every fixed run. Up to three batches are read at the same time, so a batch that has started is also finished and counted.
 
 The dump replaced a second search on the website on 2026-12-30, because the daily limit of the website was reached. The stop rule, the third search, and the word model were added on the same day, because the second search gives few programs. No report of LHD was computed before.
 
