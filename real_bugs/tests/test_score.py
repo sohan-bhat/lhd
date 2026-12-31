@@ -36,6 +36,12 @@ def test_another_number_of_steps_is_found():
     assert score([*made[:-5], *({**r, "steps": [2] * 10} for r in made[-5:])])["same_steps"] is False
 
 
+def test_equal_fixed_runs_are_found():
+    made = runs({"top": 0.5})
+    assert score(made)["seeds_differ"] is True
+    assert score([{**r, "history": made[0]["history"]} if r["role"] != "bug" else r for r in made])["seeds_differ"] is False
+
+
 def test_detected_needs_three_runs():
     rows = [{"lhd_runs": 3, "four_signal_runs": 2, "accuracy_runs": 5}, {"lhd_runs": 5, "four_signal_runs": 3, "accuracy_runs": 0}]
     assert detected(rows) == {"bugs": 2, "lhd": 2, "four_signal": 1, "accuracy": 1}

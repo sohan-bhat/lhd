@@ -85,6 +85,7 @@ def score(runs: list[dict]) -> dict:
               "epochs": len(fixed[0]["history"]), "layers": len(fixed[0]["layers"]), "last_layer": list(fixed[0]["layers"])[-1]}
     result["same_steps"] = all(r["steps"] == fixed[0]["steps"] for r in by["bug"])
     histories = [r["history"] for r in by["calibration"]]
+    result["seeds_differ"] = any([(e["val_accuracy"], e["layers"]) for e in h] != [(e["val_accuracy"], e["layers"]) for e in histories[0]] for h in histories)
     bands = {"lhd": healthy_band(histories, SIGNALS_V2), "four_signal": healthy_band(histories, SIGNALS)}
     lowest = np.min([[e["val_accuracy"] for e in h] for h in histories], axis=0)
     found = {role: [reports(r, bands, lowest) for r in by[role]] for role in ("healthy", "bug")}
@@ -159,6 +160,7 @@ def main() -> None:
     summary["lhd_and_accuracy"] = compare(good)
     summary["not_reproduced"] = detected([r for r in rows if r["status"] == "not reproduced"])
     summary["same_steps"] = detected([r for r in good if r["same_steps"]])
+    summary["seeds_differ"] = detected([r for r in good if r["seeds_differ"]])
     first = first_search(args.data)
     summary["first_search"] = detected([r for r in good if r["bug"] in first])
     found = [r for r in good if r["lhd_runs"] >= 3]
