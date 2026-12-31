@@ -1644,6 +1644,46 @@ so_66689896,3,the padding is the cause and the answer changes only the loss
 so_67340129,kept,learning rate of 0.1 for Adam
 so_34556932,kept,no relu after the hidden layer for XOR
 so_52797747,kept,sigmoid layers for an output without bounds
+so_62440336,kept,softmax on the single output with a loss for logits
+so_73239018,4,the lazy layer gets weights in the first batch and trains anyway
+cv_498704,3,the answer gives advice about weekly cycles and names no defect
+so_60346044,3,the answer changes the optimizer but does not name the new one
+so_71723063,3,the answer names neither the new loss nor the new batch size
+so_44646547,kept,raw areas and prices with one full batch
+ds_37344,3,the answer only guesses at missing values in the data
+so_56550889,4,only the new image for the prediction is not scaled
+so_55831526,2,asks how to apply several softmax functions to one layer
+so_65812727,3,the answer corrects a name that the shown program does not use
+so_56408285,kept,sigmoid on four outputs with sparse_categorical_crossentropy
+so_60599602,5,the fix adds two more dense layers
+ds_93530,2,asks how to predict values after the last date
+so_55876674,1,the training hangs in the first epoch and never ends
+so_43834303,kept,tiny start weights and a learning rate of 0.5
+so_38412117,kept,raw pixels from 0 to 255
+ai_35850,3,the answer names a loss that the author already knows and rejects
+so_50102555,5,labels with one column need one output instead of two
+so_51530846,2,asks how the outputs follow from the weights
+so_57318714,2,asks about memory use and not about bad training
+so_66835847,2,the training reaches 100 percent and only the prediction call fails
+so_67171245,6,the post shows neither the data nor the targets
+so_47299665,kept,the label array is never set back to zero
+cv_448134,2,the author says that the network performs well
+so_57155691,5,the fix removes the last layer and changes the task
+so_56907971,kept,sigmoid before softmax_cross_entropy_with_logits
+so_34182549,kept,log of a softmax output of zero gives nan
+so_46620813,3,the author already tried the sigmoid of the answer without success
+so_45774938,2,asks about the arguments of tf.split
+ds_20442,kept,batch size of 1 for an LSTM
+so_52118314,4,only the character numbers for the prediction are wrong
+so_60525148,kept,second softmax after the softmax
+so_38447935,kept,shapes of outputs and targets give a matrix of errors
+so_70668522,kept,no zero_grad before the backward pass
+so_49231823,kept,labels of 1 and minus 1 for a sigmoid output
+so_38062430,kept,the loss adds the errors of the whole batch
+so_50513539,kept,default start weights can give a dead network
+so_65906978,3,the blamed softmax layers work in the other model of the post
+so_61435747,5,the fix has 100 hidden units instead of one
+so_71995118,3,the answer only guesses at problems in the data
 so_51330981,2,Asks how to get predictions from a restored network
 so_37175131,3,Answer blames zero weights that the convolutional network never uses
 ai_15715,3,Answer lists working pairs of loss and optimizer but names no defect
