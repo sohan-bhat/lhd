@@ -1,6 +1,7 @@
 program,reason
 so_37213388,the two classes of the stand-in data are easier to separate
 so_38062430,numbers below 1e-38 count as 0 because one run took 78 seconds
+so_38549040,the averages of RMSprop start at one as in TensorFlow 1
 so_40369951,more passes over the data for a number of steps closer to the post
 so_40898414,15625 steps in place of 3130 because the fixed program did not learn
 so_41999686,11520 steps because the training in the post breaks after about 5000 steps
@@ -9,10 +10,12 @@ so_45626789,12000 steps in place of 4800 for a number closer to the post
 so_46080606,42000 steps because the training in the post breaks after about 42000 steps
 so_50174656,images of 204x204 as in the post because smaller images weaken the first step
 so_50217529,weaker pulses and 8000 rows because the post reports an error near 0.05
+so_50317651,the averages of RMSprop start at one as in TensorFlow 1
 so_50910828,images of 56x56 in place of 28x28 because the post names no size
 so_51052238,the target has raw units from 10 to 30 because the post names no scaling
 so_51542200,more passes over the data for a number of steps closer to the post
 so_52566823,more passes over the data for a number of steps closer to the post
+so_53191408,the epsilon of RMSprop is below the square root as in TensorFlow 1
 so_53571925,smaller images and 6000 steps because the fixed program did not learn
 so_53713289,comments are filled up to 120 words and the post does not name the length
 so_53759415,more passes over the data for a number of steps closer to the post
