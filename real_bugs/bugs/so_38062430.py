@@ -36,6 +36,7 @@ def program(fixed, run):
     (in_images, out_images), (xv, yv) = pairs(rng, 20), pairs(rng, 50)
     model = Net()
     optimizer = (torch.optim.Adam if fixed else torch.optim.SGD)(model.parameters(), lr=0.001)
+    torch.set_flush_denormal(True)  # gradients below 1e-38 count as 0, because such numbers make a step ten times slower
     run.watch(model, xv, lambda: minus_error(output(model, xv), yv))
     for epoch in run.epochs(15):
         for _ in range(100):
@@ -45,3 +46,4 @@ def program(fixed, run):
             loss.backward()
             run.batch()
             optimizer.step()
+    torch.set_flush_denormal(False)

@@ -18,9 +18,13 @@ class Net(nn.Module):
             nn.init.normal_(p, std=0.1)
 
     def activation(self, layer, z):
-        return torch.sigmoid(z) if layer is self.dense[-1] else torch.relu(z)
+        if layer is self.dense[-1]:
+            return torch.sigmoid(z)
+        # np.where(x > 0, x, 0) of the post gives 0 for NaN, and torch.relu gives NaN
+        return torch.relu(torch.nan_to_num(z, nan=0.0, posinf=torch.inf, neginf=-torch.inf))
 
     def forward(self, x):
+        x = x.double()  # the post has float64 weights
         for layer in self.dense:
             x = self.activation(layer, layer(x))
         return x
@@ -46,9 +50,9 @@ def train(net, x, y, lr, fixed, run):
 
 def program(fixed, run):
     (x, y), (xv, yv) = images("mnist", 10000, 1000)
-    x, xv = [torch.tensor(a.reshape(-1, 784) / 255).float() for a in (x, xv)]
+    x, xv = [torch.tensor(a.reshape(-1, 784) / 255) for a in (x, xv)]
     y = torch.tensor(one_hot(y, 10))
-    net = Net()
+    net = Net().double()
     run.watch(net, xv, lambda: accuracy(output(net, xv), yv))
     for epoch in run.epochs(10):
         order, lr = torch.randperm(len(x)), 6
