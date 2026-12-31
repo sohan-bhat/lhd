@@ -5,7 +5,7 @@ symptom  the slope and the intercept are NaN for 40 points, and 25 points work
 kind     loss
 defect   the loss adds up the errors of all points, so the steps grow with the number of points
 fix      the mean of the squared errors
-data     same, 40 points from the generator of the post, and 200 more points for the score
+data     same, 40 new points in every run from the generator of the post, and 200 fixed points for the score
 """
 from realbugs.kit import *
 
@@ -17,8 +17,7 @@ def points(rng, n):
 
 
 def program(fixed, run):
-    rng = np.random.default_rng(0)
-    (x_data, y_label), (xv, yv) = points(rng, 40), points(rng, 200)
+    (x_data, y_label), (xv, yv) = points(np.random, 40), points(np.random.default_rng(0), 200)
     x_data, y_label = torch.tensor(x_data), torch.tensor(y_label)
     line = nn.Linear(1, 1)
     nn.init.constant_(line.weight, 0.39)

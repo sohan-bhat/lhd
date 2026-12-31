@@ -1,4 +1,6 @@
 program,reason
+cv_444348,the batch size had a number type that PyTorch does not accept
+ds_43330,every run draws new points as in the post
 so_37213388,the two classes of the stand-in data are easier to separate
 so_38062430,numbers below 1e-38 count as 0 because one run took 78 seconds
 so_38549040,the averages of RMSprop start at one as in TensorFlow 1
@@ -28,13 +30,16 @@ so_55198221,350 steps in place of 750 because one run took 75 seconds
 so_55923207,more passes over the data for a number of steps closer to the post
 so_56250739,scaled measurements and a skewed target because the old tanh target suited the bug
 so_57976140,more passes over the data for a number of steps closer to the post with units divided by 4
+so_58103200,the epsilon of Adam is 1e-7 as in Keras
 so_60261103,more passes over the data for a number of steps closer to the post
 so_60608289,smaller images and 600 steps because batch normalization needs more steps
+so_60766775,the epsilon of Adam is 1e-7 as in Keras
 so_61886777,two more convolution blocks and 3000 images because the post names more layers
 so_62303604,7500 steps and a score without padding because the fixed program learned only the padding
 so_63167075,float64 weights and a relu that gives 0 for NaN as in the post
 so_64319663,more passes over the data for a number of steps closer to the post
 so_64634468,the 12500 steps of the post in place of 1580
 so_65592649,a learning rate ten times smaller in the fix because the answer names no value and the training diverged
+so_68869494,6000 rows in place of 1500 and equal classes in the test rows because the fixed program hardly learned
 so_69734256,more passes over the data for a number of steps closer to the post
 so_70148149,more passes over the data for a number of steps closer to the post with smaller images

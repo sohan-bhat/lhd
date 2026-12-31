@@ -54,7 +54,7 @@ def program(fixed, run):
     train, held_out = sequences()
     xv, yv = (torch.stack(part) for part in zip(*held_out))
     net = Net()
-    optimizer = torch.optim.Adam(net.parameters(), lr=0.001)
+    optimizer = torch.optim.Adam(net.parameters(), lr=0.001, eps=1e-7)
     run.watch(net, xv, lambda: minus_error(output(net, xv), yv))
     for epoch in run.epochs(10):
         for j in np.random.permutation(len(train)):

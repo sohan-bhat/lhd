@@ -28,5 +28,5 @@ def program(fixed, run):
     model.compile(optimizer="rmsprop", loss="binary_crossentropy")
     run.watch(model, X[~train], lambda: binary_accuracy(output(model, X[~train]), y[~train]))
     for epoch in run.epochs(10):
-        model.fit(X[train], y[train], verbose=0, epochs=30 if fixed else 10, batch_size=np.sum(train) // 5 + 1,
+        model.fit(X[train], y[train], verbose=0, epochs=30 if fixed else 10, batch_size=int(np.sum(train) // 5 + 1),
                   callbacks=[run.batches()])

@@ -5,7 +5,7 @@ symptom  accuracy stays at 0.5 on the training set and the test set, even after 
 kind     start weights
 defect   start weights are all positive, and each epoch makes one update with the mean of all rows
 fix      standard normal start weights, one update per row, and the output derivative in the backward pass
-data     same, 1,500 rows of T-shirts and shirts of Fashion MNIST
+data     same, 6,000 rows of T-shirts and shirts of Fashion MNIST
 """
 from realbugs.kit import *
 
@@ -34,13 +34,13 @@ class MLP(nn.Module):
 
 
 def shirts(x, y, rows):
-    keep = np.flatnonzero((y == 0) | (y == 6))[:rows]
+    keep = np.sort(np.concatenate([np.flatnonzero(y == c)[:rows // 2] for c in (0, 6)]))  # equal classes as in the post
     return torch.tensor(x[keep].reshape(-1, 784) / 255).float(), torch.tensor(y[keep] == 6).float()[:, None]
 
 
 def program(fixed, run):
-    train, test = images("fashion_mnist", 10000, 4000)
-    (x, y), (xv, yv) = shirts(*train, 1500), shirts(*test, 600)
+    train, test = images("fashion_mnist", 34000, 4000)
+    (x, y), (xv, yv) = shirts(*train, 6000), shirts(*test, 600)
     model = MLP(fixed)
     optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
     size = 1 if fixed else len(x)

@@ -39,7 +39,7 @@ def program(fixed, run):
     (x, y), (xv, yv) = rows()
     model = Net(fixed)
     if fixed:
-        optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+        optimizer = torch.optim.Adam(model.parameters(), lr=0.001, eps=1e-7)
     else:
         optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.87, nesterov=True)
     run.watch(model, xv, lambda: minus_error(output(model, xv), yv))
