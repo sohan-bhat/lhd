@@ -31,6 +31,8 @@ def program(fixed, run):
     model = Net(fixed)
     # TensorFlow adds 1e-10 below the square root, which is 1e-5 outside.
     optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001, alpha=0.9, eps=1e-5)
+    for p in model.parameters():
+        optimizer.state[p] = {"step": 0, "square_avg": torch.ones_like(p)}  # TensorFlow 1 starts from one
     run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
     for epoch in run.epochs(10):
         for xb, yb in minibatches(x, y, 100):

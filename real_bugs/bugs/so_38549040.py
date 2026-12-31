@@ -50,7 +50,10 @@ def program(fixed, run):
     x = torch.tensor(np.sin(np.linspace(0, 1.5 * np.pi, 5))).float()[None, :, None].repeat(1, 1, 10)
     y = torch.tensor(np.sin(np.linspace(1.5 * np.pi, 3 * np.pi, 5))).float()[None, :, None].repeat(1, 1, 10)
     model = Seq2Seq()
-    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.0007, alpha=0.85, momentum=0.01, eps=1e-10)
+    # TensorFlow adds 1e-10 below the square root, which is 1e-5 outside, and starts the averages from one.
+    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.0007, alpha=0.85, momentum=0.01, eps=1e-5)
+    for p in model.parameters():
+        optimizer.state[p] = {"step": 0, "square_avg": torch.ones_like(p), "momentum_buffer": torch.zeros_like(p)}
     run.watch(model, x, lambda: minus_error(output(model, x), y))
     for epoch in run.epochs(10):
         for step in range(200):

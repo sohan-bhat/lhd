@@ -40,7 +40,7 @@ def program(fixed, run):
     data = days(625)
     x, xv = data[:500], data[500:]
     model = AutoEncoder(fixed)
-    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.005, alpha=0.9, eps=1e-10)
+    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.005, alpha=0.9, eps=1e-5)  # 1e-10 below the square root
     for p in model.parameters():
         optimizer.state[p] = {"step": 0, "square_avg": torch.ones_like(p)}  # TensorFlow 1 starts from one
     run.watch(model, xv, lambda: minus_error(output(model, xv), xv))
