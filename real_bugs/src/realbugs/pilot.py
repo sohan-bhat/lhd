@@ -46,6 +46,7 @@ def main(folders: list[Path], out: Path | None) -> None:
         if out is None:
             print(f"{name:14} {state} | fixed {good} | bug {bad} | {slowest} s")
     if out is not None:
+        found = {name: row for name, row in found.items() if Path("bugs", f"{name}.py").exists()}  # a program can be removed
         with open(out, "w", newline="") as f:
             table = csv.writer(f)
             table.writerow(["program", "state", "fixed_scores", "bug_scores", "seconds"])
