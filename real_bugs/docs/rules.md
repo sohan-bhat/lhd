@@ -13,7 +13,7 @@ A post counts as one real bug when all six points are true.
 5. The fixed network has the same weight layers with the same shapes, because a healthy range is measured on healthy runs of the same network.
 6. The post gives enough of the program to build the same network and the same training. The data is the same public or generated data, or a stand-in with the shape, the units, and the task of the post.
 
-The first failed point is recorded for every other post.
+An answer that clearly leaves the network unable to learn gives no fix, so the post fails point 3. The first failed point is recorded for every other post.
 
 ## Where the posts come from
 
