@@ -964,3 +964,43 @@ so_64155286,3,the answer writes a new training loop and names no defect
 so_57445542,2,accuracy is 95 percent and only single predictions look random
 so_47069065,kept,start weights with a deviation of 1 and a low learning rate
 so_69711078,2,the loss reaches the goal and only predict differs
+so_59029854,6,Post does not show any layer of the network
+so_52707600,3,Answer calls the loss natural and names no defect
+so_65644501,3,Posted program already has the learning rate of the answer
+so_66088066,6,Needs the pretrained VGG19 weights
+so_57494217,3,Answer shows how to compare weights and names no defect
+so_64703669,kept,Callback raises the learning rate to 5.2 within one epoch
+so_67588487,1,BCELoss stops with an error once the ReLU output exceeds 1
+so_58887284,kept,Targets below 0 for a sigmoid output
+so_69988670,3,Answer shows another checkpoint structure and names no defect
+so_52789631,5,Answer adds one more dense layer
+so_53698950,2,Author asks for the right way to clip activations
+so_55695575,2,Author asks why test accuracy is higher than training accuracy
+so_47564039,kept,Raw table columns in plain gradient descent
+so_47624798,3,Answer only links a library and names no defect
+so_67276696,3,Answer says that nothing is wrong and asks for more generations
+so_70420222,5,Answer changes the last layer from one unit to three
+so_72693772,1,Program computes gradients once and trains no network
+so_47320722,1,Program fits two scalar numbers and has no layer
+so_65931302,1,Input shape does not match the data so training stops
+so_66615298,3,Named input shape is not used so the fix changes nothing
+so_50663446,kept,All weights start at zero
+so_64795826,3,Answer only corrects a class name and names no training defect
+so_64751157,2,Author asks how to add class weights to the focal loss
+so_45869131,1,Program fits three scalar numbers and has no layer
+so_68304398,5,Answer removes three of the six layers
+so_61721357,1,Program only prints summaries and trains no network
+so_55163302,2,Author asks how to add a learning rate decay
+so_58508286,4,Defect is only the accuracy metric in a regression
+so_63083899,3,No gradient reaches the weights so a lower learning rate changes nothing
+so_46255221,1,Program fits two scalar numbers and has no layer
+so_70006954,6,Post shows no learning rate and no hidden size
+so_75125489,3,Answer removes the sigmoid and then BCELoss stops with an error
+so_62717494,3,Answer is not sure and only gives suggestions
+so_48458635,3,Answer blames the scaling and misses the ignored nb_epoch
+so_63377050,kept,ReLU after the last layer for targets below 0
+so_53671491,5,Answer changes the input from one number to several bits
+so_42614993,kept,Absolute error of a sigmoid output is almost flat
+so_52107249,kept,Masked loss gives a nan gradient for nan targets
+so_55013633,4,Only the validation rows hold nan values
+so_48159817,3,Answer lists two possible reasons and names no certain defect
