@@ -924,3 +924,43 @@ so_65928428,4,Defect is only the choice of the validation rows
 so_64446561,5,Answer changes the hidden layers to one with 16 units
 so_59525926,3,Answer only suspects the loss and keeps softmax before CrossEntropyLoss
 so_73218977,3,Answer misses the argmax over one column behind the constant accuracy
+so_71915570,2,asks about the count of trainable parameters and reports no bad training
+so_65067446,3,the answer lists general advice and names no exact defect
+so_70117093,3,the answer only suggests cyclic learning rates and names no defect
+so_59322498,3,the answer calls the network fine and lists changes to try
+so_70191012,6,needs the CartPole game simulator
+so_56790971,2,asks how a loss can read a value of a layer
+so_54400723,2,asks why a normal accuracy curve is flat at first
+so_47165079,kept,output and target shapes differ in the squared error
+so_40403490,kept,target and output shapes differ in the squared error
+so_67258316,2,asks how to continue training in a real environment
+so_53012526,2,asks how to compute the predictions by hand
+so_45490484,3,the answer sees no defect and lists general changes
+so_51146597,3,the fix keeps the same bias mistake in the dense layer
+so_57026947,3,the answer lists several changes and names no exact defect
+so_65471354,3,the answer suggests a simpler baseline and names no defect
+so_43291614,kept,softmax before a loss that applies softmax again
+so_38888120,2,only the loaded model predicts differently and training is not called bad
+so_64766435,2,accuracy is 100 percent and only equal images are asked about
+so_74415813,4,the defect is only the accuracy metric
+so_46152407,2,asks how to predict new data
+so_50664666,5,the answer cuts the units of the hidden layers
+so_47869077,3,the named normalization is commented out in the program
+so_61260945,1,the backward pass never ends so nothing is trained
+so_67644421,kept,relu before the sigmoid of the last layer
+so_58879239,1,the images cannot be loaded so nothing is trained
+so_35961434,3,the program already has the random start weights of the answer
+so_69740279,kept,no softmax on the last layer and softmax on the hidden layer
+so_51374115,2,accuracy is 99 percent and only the prediction is called wrong
+so_61490773,3,the answer lists things to check and names no exact defect
+so_56483737,5,the answer replaces global pooling with Flatten before a dense layer
+so_56662065,1,only gradients are computed and no network is trained
+so_46803880,kept,raw input columns without feature scaling
+so_65575371,2,accuracy only stays the same as without L1 regularization
+so_65637165,3,the answer discusses batch normalization and names no defect
+so_66678520,2,accuracy is 100 percent and only the predicted labels are wrong
+so_58797309,2,asks when to use the train and eval modes
+so_64155286,3,the answer writes a new training loop and names no defect
+so_57445542,2,accuracy is 95 percent and only single predictions look random
+so_47069065,kept,start weights with a deviation of 1 and a low learning rate
+so_69711078,2,the loss reaches the goal and only predict differs
