@@ -3,10 +3,11 @@
 LHD's reports are never computed here, so a program cannot change because of LHD's results.
 """
 
+import argparse
+import csv
 import gzip
 import json
 import math
-import sys
 from pathlib import Path
 
 
@@ -31,15 +32,30 @@ def look(rows: list[dict]) -> tuple[str, list, list, float]:
     return state, good, bad, slowest
 
 
-def main(folder: Path) -> None:
+def main(folders: list[Path], out: Path | None) -> None:
+    """Later folders replace earlier ones, because a corrected program gets a second pilot."""
+    found = {}
+    for folder in folders:
+        for path in sorted(folder.rglob("*.json.gz")):
+            state, good, bad, slowest = look(json.load(gzip.open(path, "rt")))
+            text = [" ".join(f"{v:.4g}" for v in values) for values in (good, bad)]
+            found[path.name[:-8]] = (state, *text, round(slowest))
     states = {}
-    for path in sorted(folder.rglob("*.json.gz")):
-        state, good, bad, slowest = look(json.load(gzip.open(path, "rt")))
-        states.setdefault(state.split(",")[0], []).append(path)
-        text = [" ".join(f"{v:.4g}" for v in values) for values in (good, bad)]
-        print(f"{path.name[:-8]:14} {state} | fixed {text[0]} | bug {text[1]} | {slowest:.0f} s")
-    print({state: len(paths) for state, paths in states.items()})
+    for name, (state, good, bad, slowest) in sorted(found.items()):
+        states[state.split(",")[0]] = states.get(state.split(",")[0], 0) + 1
+        if out is None:
+            print(f"{name:14} {state} | fixed {good} | bug {bad} | {slowest} s")
+    if out is not None:
+        with open(out, "w", newline="") as f:
+            table = csv.writer(f)
+            table.writerow(["program", "state", "fixed_scores", "bug_scores", "seconds"])
+            table.writerows((name, *row) for name, row in sorted(found.items()))
+    print(len(found), "programs", states)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folders", type=Path, nargs="+")
+    parser.add_argument("--out", type=Path, help="write a CSV file and print only the counts")
+    args = parser.parse_args()
+    main(args.folders, args.out)
