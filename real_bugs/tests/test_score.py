@@ -8,7 +8,7 @@ import sys
 import numpy as np
 
 from realbugs import score as module
-from realbugs.score import accuracy_epoch, compare, detected, markdown, score
+from realbugs.score import accuracy_epoch, compare, detected, library, markdown, score
 
 
 def history(rng, change=0.2, top=0.9, epochs=10):
@@ -84,8 +84,10 @@ def test_accuracy_baseline_needs_three_epochs_in_a_row():
 def test_table_has_counts_and_shares():
     one = {"detected_bugs": 1, "detected_runs": 6, "false_positives": 1, "median_epoch": 3.0}
     table = markdown({"bugs": 2, "faulty_runs": 10, "healthy_runs": 10, "lhd": one, "four_signal": one, "accuracy": one,
-                      "not_reproduced": {"bugs": 4, "lhd": 2, "four_signal": 1, "accuracy": 0}})
+                      "not_reproduced": {"bugs": 4, "lhd": 2, "four_signal": 1, "accuracy": 0}, "first_search": {"bugs": 0},
+                      "kinds": {"loss": {"bugs": 2, "lhd": 2, "four_signal": 1, "accuracy": 0}}, "libraries": {}})
     assert "| Programs detected although the score was not lower | 2 of 4 (50%) | 1 of 4 (25%) | 0 of 4 (0%) |" in table
+    assert "| Loss | 2 | 2 | 1 | 0 |" in table and "first search" not in table
     assert "| Bugs detected | 1 of 2 (50%) |" in table and "| Median detection epoch | 3 |" in table
 
 
@@ -110,4 +112,11 @@ def test_the_whole_script_with_three_programs(tmp_path, monkeypatch, capsys):
     assert summary["first_search"] == {"bugs": 1, "lhd": 1, "four_signal": 1, "accuracy": 1}
     assert summary["same_steps"]["bugs"] == summary["seeds_differ"]["bugs"] == 2 and summary["not_reproduced"]["bugs"] == 1
     assert [r["title"] for r in csv.DictReader(open(tmp_path / "out" / "bugs.csv"))] == ["Title ds_22", "Title so_11", "Title so_33"]
+    assert summary["kinds"] == {"last activation": {"bugs": 2, "lhd": 1, "four_signal": 1, "accuracy": 2}}
+    assert summary["libraries"] == {"Keras": {"bugs": 2, "lhd": 1, "four_signal": 1, "accuracy": 2}}
     assert "2 reproduced bugs" in (tmp_path / "out" / "table.md").read_text()
+
+
+def test_library_is_the_one_of_the_post():
+    names = ("Keras, TensorFlow 2", "TensorFlow.js, rebuilt in Keras", "PyTorch", "TFLearn, rebuilt in PyTorch")
+    assert [library({"library": n}) for n in names] == ["Keras", "TensorFlow", "PyTorch", "Other"]

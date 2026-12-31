@@ -106,6 +106,20 @@ def detected(rows: list[dict]) -> dict:
     return {"bugs": len(rows), **{m: sum(r[f"{m}_runs"] >= 3 for r in rows) for m in METHODS}}
 
 
+def groups(rows: list[dict], name) -> dict:
+    """The detected bugs of every group, with the largest group first."""
+    found = {}
+    for row in rows:
+        found.setdefault(name(row), []).append(row)
+    return {k: detected(v) for k, v in sorted(found.items(), key=lambda pair: (-len(pair[1]), pair[0]))}
+
+
+def library(row: dict) -> str:
+    """The library of the post."""
+    name = row["library"].split(", rebuilt")[0]
+    return next((k for k in ("Keras", "TensorFlow", "PyTorch") if k in name), "Other")
+
+
 def compare(good: list[dict]) -> dict:
     """LHD next to the accuracy baseline, for the bugs that one method or both methods detect."""
     seen = [(r["lhd_runs"] >= 3, r["accuracy_runs"] >= 3) for r in good]
@@ -117,7 +131,7 @@ def compare(good: list[dict]) -> dict:
 
 
 def markdown(summary: dict) -> str:
-    """The results table of the README."""
+    """The results tables of the README."""
     n, runs = summary["bugs"], summary["faulty_runs"]
     lines = [f"| {n} reproduced bugs | LHD | Four-signal variant | Accuracy baseline |", "|---|---|---|---|"]
     for title, key, total in (("Bugs detected", "detected_bugs", n), ("Runs with the bug detected", "detected_runs", runs),
@@ -126,10 +140,16 @@ def markdown(summary: dict) -> str:
         cells = [summary[m][key] for m in METHODS]
         shown = [f"{c:,} of {total:,} ({c / total:.0%})" if total else f"{c:g}" for c in cells]
         lines.append(f"| {title} | " + " | ".join(shown) + " |")
-    other = summary["not_reproduced"]
-    if other["bugs"]:
-        shown = [f"{other[m]} of {other['bugs']} ({other[m] / other['bugs']:.0%})" for m in METHODS]
-        lines.append("| Programs detected although the score was not lower | " + " | ".join(shown) + " |")
+    for title, key in (("Bugs detected in the first search", "first_search"),
+                       ("Programs detected although the score was not lower", "not_reproduced")):
+        part = summary[key]
+        if part["bugs"]:
+            shown = [f"{part[m]} of {part['bugs']} ({part[m] / part['bugs']:.0%})" for m in METHODS]
+            lines.append(f"| {title} | " + " | ".join(shown) + " |")
+    for title, key in (("Kind of bug", "kinds"), ("Library", "libraries")):
+        lines += ["", f"| {title} | Bugs | LHD | Four-signal variant | Accuracy baseline |", "|---|---|---|---|---|"]
+        for name, part in summary[key].items():
+            lines.append(f"| {name[:1].upper() + name[1:]} | {part['bugs']} | " + " | ".join(str(part[m]) for m in METHODS) + " |")
     return "\n".join(lines) + "\n"
 
 
@@ -167,6 +187,8 @@ def main() -> None:
     summary["seeds_differ"] = detected([r for r in good if r["seeds_differ"]])
     first = first_search(args.data)
     summary["first_search"] = detected([r for r in good if r["bug"] in first])
+    summary["kinds"] = groups(good, lambda r: r.get("kind", "other"))
+    summary["libraries"] = groups(good, library)
     found = [r for r in good if r["lhd_runs"] >= 3]
     summary["diagnoses"] = {c: sum(r["cause"] == c for r in found) for c in sorted({r["cause"] for r in found})}
     last = [r for r in good if r.get("kind") == "last activation"]
