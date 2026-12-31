@@ -28,11 +28,13 @@ def program(fixed, run):
     for p in net.parameters():
         nn.init.normal_(p, std=0.05) if p.dim() > 1 else nn.init.zeros_(p)
     optimizer = torch.optim.Adam(net.parameters(), lr=0.001, eps=1e-7)
+    xv = shifted(xv)  # the post also shifts the validation images
     run.watch(net, xv, lambda: accuracy(output(net, xv), yv))
     for epoch in run.epochs(20):
         for xb, yb in minibatches(x, y, 200):
             optimizer.zero_grad()
-            loss = F.cross_entropy(net(shifted(xb)), yb)
+            p = keras.activations.softmax(net(shifted(xb)))
+            loss = keras.losses.sparse_categorical_crossentropy(yb, p).mean()
             loss.backward()
             run.batch()
             optimizer.step()
