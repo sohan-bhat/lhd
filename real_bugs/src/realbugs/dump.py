@@ -1,6 +1,7 @@
-"""The second search, in the public dump of Stack Overflow up to June 2023.
+"""The second and the third search, in the public dump of Stack Overflow up to June 2023.
 
 questions  every question with a tag and a word of the first search, from one file of the dump
+others     every question with a tag but no word of the first search that passes the filter
 answers    the accepted answer of these questions, and the other answers with at least one vote
 """
 
@@ -17,10 +18,8 @@ from realbugs.collect import PHRASES, TAGS, TITLE_WORDS
 TITLE = re.compile(r"\b(?:" + "|".join(TITLE_WORDS) + ")", re.I)
 
 
-def matches(title: str, body: str, tags: list[str]) -> bool:
-    """Whether a question has a tag of the first search and a title word or a phrase of the first search."""
-    if not set(tags) & set(TAGS):
-        return False
+def matches(title: str, body: str) -> bool:
+    """Whether a question has a title word or a phrase of the first search."""
     text = f"{title} {body}".lower()
     return bool(TITLE.search(title)) or any(phrase in text for phrase in PHRASES)
 
@@ -34,14 +33,17 @@ def rows(path: Path, kind: int):
         yield from batch.filter(pc.equal(batch["PostTypeId"], kind)).to_pylist()
 
 
-def questions(path: Path) -> list[dict]:
+def questions(path: Path, others: bool) -> list[dict]:
     found = []
     for r in rows(path, 1):
         tags = r["Tags"] or []
-        if matches(r["Title"] or "", r["Body"] or "", tags):
-            created = datetime.fromisoformat(r["CreationDate"]).replace(tzinfo=timezone.utc)
-            found.append({"id": r["Id"], "answer": r["AcceptedAnswerId"], "title": r["Title"], "tags": tags, "score": r["Score"],
-                          "created": int(created.timestamp()), "license": r["ContentLicense"], "owner": r["OwnerUserId"], "text": r["Body"]})
+        if not set(tags) & set(TAGS) or matches(r["Title"] or "", r["Body"] or "") == others:
+            continue
+        created = datetime.fromisoformat(r["CreationDate"]).replace(tzinfo=timezone.utc)
+        q = {"id": r["Id"], "answer": r["AcceptedAnswerId"], "title": r["Title"] or "", "tags": tags, "score": r["Score"],
+             "created": int(created.timestamp()), "license": r["ContentLicense"], "owner": r["OwnerUserId"], "text": r["Body"] or ""}
+        if not others or not verdict({**q, "answer_text": "x" * 40}, SETUP):
+            found.append(q)
     return found
 
 
@@ -57,7 +59,7 @@ def answers(path: Path, folder: Path) -> list[dict]:
 
 
 def main(kind: str, path: str, out: str, folder: str = "") -> None:
-    found = questions(Path(path)) if kind == "questions" else answers(Path(path), Path(folder))
+    found = answers(Path(path), Path(folder)) if kind == "answers" else questions(Path(path), kind == "others")
     with gzip.open(out, "wt") as f:
         for row in found:
             f.write(json.dumps(row) + "\n")
