@@ -56,7 +56,7 @@ so_67894213,2,asks what the train method does
 so_50319066,kept,raw inputs and targets with large numbers
 so_56827028,5,the answer removes a dense layer
 so_51369284,kept,truncated normal start weights with a small LeakyReLU slope
-so_47165303,kept,the train step runs only once
+so_47165303,6,the training has one step so no epoch can be recorded
 so_48027263,kept,all weights start at zero
 so_42353056,kept,no normalization of the input
 so_56708518,kept,raw pixels with an unstable log of softmax
@@ -175,7 +175,7 @@ so_62660950,kept,sigmoid before the loss and a scheduler that shrinks the rate
 so_74589556,3,answer cannot reproduce the problem and writes another program
 so_51466437,4,accuracy metric on a regression
 so_55569181,2,training is fine and only the generator metrics differ
-so_38425785,kept,training runs one step because steps is 0.05
+so_38425785,6,the training has one step so no epoch can be recorded
 so_44886757,kept,output and label shapes differ in the loss
 so_76980924,2,question on loading weights by name
 so_42472447,kept,sigmoid output with categorical_crossentropy
@@ -1263,7 +1263,7 @@ so_66316672,3,Answer names a frequent mistake as one of many possible causes
 so_49601077,kept,Start weights between -0.07 and 0.07 are too small
 so_43426454,1,Program prints the first cost and never runs a training step
 so_45405098,3,Answer clips gradients in general and names no cause
-so_51446438,kept,Training step runs only once
+so_51446438,6,the training has one step so no epoch can be recorded
 so_59775085,3,Answer blames a constant rate of the optimizer which is wrong
 so_61792174,5,Last layer needs two outputs in place of one
 so_38319898,3,Squared error of the answer diverges with the rate of 0.5
