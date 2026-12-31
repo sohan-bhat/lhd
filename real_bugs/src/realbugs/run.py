@@ -54,10 +54,9 @@ def one(task: tuple) -> dict:
         from realbugs import losses, versions
         from realbugs.kit import Run
         name = library(Path(path))
-        result["losses"], old = losses.of(name, asked), versions.of(name, asked)
-        result.update(old)
+        result["losses"], result["old"] = losses.of(name, asked), versions.of(name, asked)
         losses.use(result["losses"])
-        versions.use(old["old_gates"], old["old_steps"])
+        versions.use(**result["old"])
         run = Run(seed)
         load(Path(path)).program(fixed, run)
         if run.recorder is None or not run.recorder.history:

@@ -3,6 +3,10 @@
 gates   Keras up to 2.2 and TensorFlow 1 have a hard sigmoid in the gates of LSTM and GRU layers.
 steps   Keras 2 and TensorFlow up to 2.10 add the epsilon of RMSprop after the square root and not
         before, and raise the momentum of Nadam 250 times more slowly.
+epsilon Keras up to 2.1.2 has an epsilon of 1e-8 in every optimizer, and later versions have 1e-7.
+
+For every post with Keras, the gradient of a relu is multiplied by 0 or 1 as in TensorFlow. A NaN from
+the loss then reaches the weights, and PyTorch would turn this NaN into 0.
 """
 
 from __future__ import annotations
@@ -12,27 +16,42 @@ import re
 
 import keras
 import torch
+from keras.src.backend.torch import nn as backend
 from keras.src.backend.torch.optimizers.torch_nadam import Nadam
 from keras.src.backend.torch.optimizers.torch_rmsprop import RMSprop
 
-GATES_FROM, STEPS_FROM = "2019-10-01", "2022-11-18"
-old_gates = old_steps = False
+GATES_FROM, STEPS_FROM, EPSILON_FROM = "2019-10-01", "2022-11-18", "2018-01-16"
+old = {"gates": False, "steps": False, "epsilon": False}
 
 
 def of(library: str, asked: str) -> dict:
     """Which old parts a post needs, from the version that the post shows, or else from the date of the question."""
-    found = re.search(r"(TensorFlow|Keras) (\d+)\.(\d+)", library)
+    if "rebuilt in Keras" in library:  # the parts of plain TensorFlow
+        return {"gates": False, "steps": False, "epsilon": False}
+    found = re.search(r"(TensorFlow|Keras) (\d+)\.(\d+)(?:\.(\d+))?", library)
     if not found:
-        return {"old_gates": asked < GATES_FROM, "old_steps": asked < STEPS_FROM}
-    number = int(found[2]), int(found[3])
-    gates, steps = ((2, 0), (2, 11)) if found[1] == "TensorFlow" else ((2, 3), (3, 0))
-    return {"old_gates": number < gates, "old_steps": number < steps}
+        return {"gates": asked < GATES_FROM, "steps": asked < STEPS_FROM,
+                "epsilon": asked < EPSILON_FROM and "TensorFlow" not in library}
+    number = tuple(int(n or 0) for n in found.groups()[1:])
+    if found[1] == "TensorFlow":
+        return {"gates": number < (2, 0), "steps": number < (2, 11), "epsilon": False}
+    return {"gates": number < (2, 3), "steps": number < (3, 0), "epsilon": number < (2, 1, 3)}
 
 
-def use(gates: bool, steps: bool) -> None:
+def use(gates: bool = False, steps: bool = False, epsilon: bool = False) -> None:
     """Choose the parts for all networks and optimizers of this process."""
-    global old_gates, old_steps
-    old_gates, old_steps = gates, steps
+    old.update(gates=gates, steps=steps, epsilon=epsilon)
+
+
+class _Relu(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x):
+        ctx.save_for_backward(x > 0)
+        return torch.relu(x)
+
+    @staticmethod
+    def backward(ctx, gradient):
+        return gradient * ctx.saved_tensors[0]
 
 
 @keras.saving.register_keras_serializable("realbugs")
@@ -44,16 +63,25 @@ def hard_sigmoid(x: torch.Tensor) -> torch.Tensor:
 def _with_gates(start):
     @functools.wraps(start)
     def init(self, *args, **options):
-        if old_gates and len(args) < 3:
+        if old["gates"] and len(args) < 3:
             options.setdefault("recurrent_activation", hard_sigmoid)
         start(self, *args, **options)
     return init
 
 
-def _with_steps(new, old):
+def _with_epsilon(start):
+    @functools.wraps(start)
+    def init(self, *args, **options):
+        if old["epsilon"]:
+            options.setdefault("epsilon", 1e-8)
+        start(self, *args, **options)
+    return init
+
+
+def _with_steps(new, before):
     @functools.wraps(new)
     def update(self, grads, variables, learning_rate):
-        (old if old_steps else new)(self, grads, variables, learning_rate)
+        (before if old["steps"] else new)(self, grads, variables, learning_rate)
     return update
 
 
@@ -93,3 +121,7 @@ RMSprop._parallel_update_step = _with_steps(_new_rmsprop, _rmsprop)
 Nadam._parallel_update_step = _with_steps(Nadam._parallel_update_step, _nadam)
 for layer in (keras.layers.LSTM, keras.layers.GRU):
     layer.__init__ = _with_gates(layer.__init__)
+for name in ("Adadelta", "Adagrad", "Adam", "Adamax", "Nadam", "RMSprop"):
+    optimizer = getattr(keras.optimizers, name)
+    optimizer.__init__ = _with_epsilon(optimizer.__init__)
+backend.relu = _Relu.apply
