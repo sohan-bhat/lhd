@@ -126,6 +126,10 @@ def markdown(summary: dict) -> str:
         cells = [summary[m][key] for m in METHODS]
         shown = [f"{c:,} of {total:,} ({c / total:.0%})" if total else f"{c:g}" for c in cells]
         lines.append(f"| {title} | " + " | ".join(shown) + " |")
+    other = summary["not_reproduced"]
+    if other["bugs"]:
+        shown = [f"{other[m]} of {other['bugs']} ({other[m] / other['bugs']:.0%})" for m in METHODS]
+        lines.append("| Programs detected although the score was not lower | " + " | ".join(shown) + " |")
     return "\n".join(lines) + "\n"
 
 

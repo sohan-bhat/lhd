@@ -83,7 +83,9 @@ def test_accuracy_baseline_needs_three_epochs_in_a_row():
 
 def test_table_has_counts_and_shares():
     one = {"detected_bugs": 1, "detected_runs": 6, "false_positives": 1, "median_epoch": 3.0}
-    table = markdown({"bugs": 2, "faulty_runs": 10, "healthy_runs": 10, "lhd": one, "four_signal": one, "accuracy": one})
+    table = markdown({"bugs": 2, "faulty_runs": 10, "healthy_runs": 10, "lhd": one, "four_signal": one, "accuracy": one,
+                      "not_reproduced": {"bugs": 4, "lhd": 2, "four_signal": 1, "accuracy": 0}})
+    assert "| Programs detected although the score was not lower | 2 of 4 (50%) | 1 of 4 (25%) | 0 of 4 (0%) |" in table
     assert "| Bugs detected | 1 of 2 (50%) |" in table and "| Median detection epoch | 3 |" in table
 
 
