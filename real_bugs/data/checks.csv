@@ -1,0 +1,121 @@
+program,verdict,note
+cv_376851,small,The post trains with float64 and the program with float32
+cv_544337,right,
+cv_633546,right,
+ds_13163,right,
+ds_17872,right,
+ds_39916,small,Both versions keep the pairwise loss so the best fixed output is a constant and not the 48 and 60 of the answer
+ds_40935,right,
+ds_43330,small,All 25 fixed runs are the same run because start values and points never change but the post draws new points in every run
+ds_57185,wrong,Point 4. All fixed pilot runs stay at the majority share 0.4925. Widths divided by 4 with a rate of 0.000001 learn nothing here
+ds_97404,right,
+so_31880720,right,
+so_35976954,right,
+so_38399609,right,
+so_38402444,right,
+so_38425785,right,
+so_38447935,small,The post trains with float64 and a rate of 0.00001 but the program has float32 and a rate of 0.003
+so_39152282,right,
+so_40403490,right,
+so_40746229,right,
+so_41054149,right,
+so_42329959,right,
+so_43023097,right,
+so_43239467,right,
+so_43507944,right,
+so_43611745,right,
+so_45080071,right,
+so_45490265,small,All fixed pilot runs end near 2.58 which is the error of always giving the mean so the fixed network learns only the mean
+so_45642077,right,
+so_45741469,right,
+so_45871016,small,Keras 2.0 of August 2017 has an Adam epsilon of 1e-8 and the program has 1e-7
+so_45874560,right,
+so_46868852,right,
+so_46869312,small,The run with the bug ends at 0.93 against 0.94 but the post reports an accuracy near 0 that comes partly from its metric
+so_47241622,small,The second bias of the PyTorch LSTM is trained too so the LSTM biases learn twice as fast as in Keras
+so_47369990,right,
+so_47735201,right,
+so_48486598,right,
+so_49583466,right,
+so_49601263,right,
+so_49910778,small,The LSTM gates use sigmoid but Keras before 2.3 uses hard_sigmoid. The bias is also stored twice and learns twice as fast
+so_50032197,right,
+so_50513539,right,
+so_50663446,right,
+so_51052238,right,
+so_51118032,right,
+so_51175190,right,
+so_51546176,right,
+so_51775577,right,
+so_51814138,right,
+so_51898570,right,
+so_51931932,small,The second bias of the PyTorch LSTM is trained too and the score starts from empty states but the stateful post keeps them
+so_52455928,wrong,Point 2. PyTorch sets the NaN gradient to 0 in the backward pass of relu but TensorFlow spreads it so the NaN never appears
+so_52485793,right,
+so_52738146,right,
+so_53242203,right,
+so_53254870,right,
+so_53324596,right,
+so_53571925,right,
+so_53654360,right,
+so_53982799,right,
+so_54073177,right,
+so_54118546,small,GRU gates use sigmoid for the hard_sigmoid of Keras before 2.3 and RMSprop of Keras 3 adds epsilon inside the root
+so_54291381,right,
+so_54732675,right,
+so_55072766,small,The loss gets logits without the cut of old Keras and the validation images are not shifted as in the post
+so_55088857,right,
+so_55543264,right,
+so_55731025,right,
+so_56551007,right,
+so_56599871,right,
+so_56907971,right,
+so_57175013,small,The post trains 1000 epochs and the program 75 so the constant output ends near 0 and not near the mean of the labels
+so_57976140,small,Old Keras accuracy rounds outputs so values above 1.5 count as wrong. The 0.12 of the post comes from this and our score differs
+so_58055105,right,
+so_58354951,small,Only 15 epochs against 100 in the answer and two of three fixed pilot runs still give a constant
+so_58457901,right,
+so_58940735,right,
+so_59009865,right,
+so_59132526,small,The post trains with float64 and the program with float32. The program also records a zero gradient by hand after the training stops
+so_60335387,right,
+so_60595614,right,
+so_60848072,right,
+so_61633602,right,
+so_61886777,small,The post hides the middle layers and the pixel range so two blocks and raw pixels are a guess
+so_61968370,right,
+so_62006706,right,
+so_62245075,small,The code of the answer also changes the hidden layer of 1024 units to sigmoid but its text names only the last layer
+so_62303604,wrong,Point 4. The score counts padding. All fixed pilot runs end at 0.457708 which is exactly the padding share so no word is learned
+so_62413462,right,
+so_62881874,right,
+so_63035319,right,
+so_63060735,wrong,Point 1. The post also lacks zero_grad and the answer does not add it so all fixed runs diverge and rule 3 fails
+so_63200848,right,
+so_63500337,right,
+so_63562024,right,
+so_63819602,right,
+so_64319663,right,
+so_64365333,wrong,Point 4. The highest possible accuracy is 0.9375 and the post has it with the bug too so the score cannot show the high loss
+so_64395424,right,
+so_64634468,right,
+so_65182649,right,
+so_65292999,right,
+so_65660125,small,The code of the answer also puts a relu on the last layer but its text does not name this change
+so_65947284,right,
+so_66186662,right,
+so_67340129,right,
+so_68672764,right,
+so_68869494,wrong,Point 4. Two of three fixed pilot runs stay near 0.5233 of one constant class and the bug at 0.4767 of the other
+so_68928529,right,
+so_69734256,right,
+so_69740279,right,
+so_69847677,right,
+so_70668522,right,
+so_70843702,right,
+so_71272353,small,The generator of the answer has a batch size of 1 and the fixed program keeps 16
+so_72922168,right,
+so_73126888,wrong,Point 5. The post names no raw pixels. With raw pixels two of three fixed pilot runs stay at 0.5 so another problem remains
+so_74852665,right,
+so_74877936,small,The linked question of the author shows seven columns from about 7900 to 18100 and not weather columns of very different sizes
+so_75758781,small,The post steps a learning rate scheduler and shows no optimizer. The program uses Adam at 0.001 with no scheduler and no word
