@@ -1244,6 +1244,46 @@ so_53962586,kept,Labels from 0 to 4 for a sigmoid output
 so_71199665,2,Network runs well and only a table has too many rows
 so_55936611,kept,Sigmoid before BCEWithLogitsLoss in the discriminator
 ai_11337,3,Answer tries another loss and names no defect
+so_52183433,3,Answer says the loss is not zero and names no defect
+so_55433696,5,Fix gives the last layer two outputs
+ds_103471,5,Answer asks for 50 LSTM units in place of 2
+so_47500817,3,Relu of the answer does not repair the too high learning rate
+so_45702402,3,Answer names large raw columns but the list of fixes is empty
+so_34010935,kept,Softmax cross-entropy on a single output
+cv_277049,kept,Rows sorted by class are never shuffled
+ds_82820,5,Labels need one output for each class
+so_33747596,5,Answer adds a hidden layer for XOR
+so_47340860,3,Lower rate or other activation does not repair the log loss
+so_43611001,3,Answer gives general tips and names no defect
+so_59815381,6,Inception block of the network is not in the post
+so_59138513,kept,Softmax on one output
+so_55087458,3,Answer only says to try clipping and normalization
+ds_13163,kept,Rows are normalized in place of columns and too few epochs
+so_66316672,3,Answer names a frequent mistake as one of many possible causes
+so_49601077,kept,Start weights between -0.07 and 0.07 are too small
+so_43426454,1,Program prints the first cost and never runs a training step
+so_45405098,3,Answer clips gradients in general and names no cause
+so_51446438,kept,Training step runs only once
+so_59775085,3,Answer blames a constant rate of the optimizer which is wrong
+so_61792174,5,Last layer needs two outputs in place of one
+so_38319898,3,Squared error of the answer diverges with the rate of 0.5
+cv_267848,kept,Start weights and inputs are not centered at zero
+so_44803158,kept,Sigmoid before a loss that applies a sigmoid
+so_60344253,4,Accuracy is the wrong metric for a regression
+cv_330951,3,Answer guesses at the learning rate and gives no value
+so_41725873,3,Answer blames a rate the program never uses and names no weights
+so_62726928,3,Answer confirms the loss and does not repair the nan
+so_31880720,kept,Softmax on one output
+so_57054685,2,Training works and only the restored test uses wrong labels
+so_42535795,3,Answer only tries other layer sizes
+so_56214579,kept,Raw pixels from 0 to 255
+so_62284832,6,Optimizer and learning rate for the VGG network are not given
+so_73644038,kept,Softmax on a single output
+so_64103683,5,Answer asks for fewer and larger LSTM layers
+so_41116909,3,Answer gives no numbers for the rate and the steps
+so_68809470,kept,Empty values in the age column
+so_50540768,3,Fixed loop still diverges with raw prices and a rate of 0.1
+so_73762984,kept,Batch of one window with one step in each epoch
 so_41999686,kept,sigmoid on the last layer with categorical_crossentropy
 so_48385830,kept,both layers have no activation
 ds_45933,kept,only the inputs are scaled and not the revenue
