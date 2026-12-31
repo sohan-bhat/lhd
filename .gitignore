@@ -4,9 +4,12 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .venv-exp/
-data/
+/data/
 *.tmp
 results/runs/*/
 archive/
 results/never_fired/
 results/never_fired.log
+real_bugs/raw/
+real_bugs/new_runs/
+real_bugs/new_results/
