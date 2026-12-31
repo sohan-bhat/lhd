@@ -5,7 +5,7 @@ symptom  training and validation accuracy are 1.0 in every epoch, and the loss f
 kind     labels
 defect   the one-hot targets are all zeros, because the index of the right word is never set to 1
 fix      the index of the right word is set to 1 in every target row
-data     stand-in, 2,000 generated sentence pairs of 3 to 8 words with 200 words in each language
+data     stand-in, 8,000 generated sentence pairs of 3 to 8 words with 200 words in each language
 scale    64 LSTM units and word vectors of 32 numbers, because the post does not show the sizes
 """
 from realbugs.kit import *
@@ -55,20 +55,21 @@ def pairs(count):
 
 
 def program(fixed, run):
-    source, target_in, target_out = pairs(2400)
-    targets = np.zeros((2400, 12, 200), dtype=np.float32)
+    source, target_in, target_out = pairs(8400)
+    targets = np.zeros((8400, 12, 200), dtype=np.float32)
     if fixed:
         targets = one_hot(target_out, 200).reshape(targets.shape)
-    x, x2, y = [torch.tensor(a[:2000]) for a in (source, target_in, targets)]
-    held_out = source[2000:], target_in[2000:]
+    x, x2, y = [torch.tensor(a[:8000]) for a in (source, target_in, targets)]
+    held_out, truth = (source[8000:], target_in[8000:]), target_out[8000:]
+    words = truth > 0  # the score leaves the padding out
     vectors = torch.tensor(np.random.default_rng(1).normal(0, 0.3, (200, 32))).float()
     vectors[0] = 0  # the padding has no word vector
     model = Seq2Seq(vectors)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.0001, eps=1e-7)
-    run.watch(model, held_out, lambda: accuracy(output(model, held_out), target_out[2000:]))
+    run.watch(model, held_out, lambda: accuracy(output(model, held_out)[words], truth[words]))
     for epoch in run.epochs(20):
-        for _ in range(2):
-            for rows in torch.randperm(2000).split(64):
+        for _ in range(3):  # 7,500 steps, near the 8,700 steps of the post for a batch of 64
+            for rows in torch.randperm(8000).split(64):
                 optimizer.zero_grad()
                 loss = keras.losses.binary_crossentropy(y[rows], model(x[rows], x2[rows])).mean()
                 loss.backward()
