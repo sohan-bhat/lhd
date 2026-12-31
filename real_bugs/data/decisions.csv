@@ -159,6 +159,46 @@ so_56551007,kept,only one image of each pair divided by 255
 so_51038266,3,answer guesses exploding gradients and suggests two remedies
 so_43554459,5,answer cuts the hidden layer from 1024 to 40 units
 so_70790557,6,needs pretrained Xception weights
+so_60817677,3,answer guesses a zero deviation and gives no exact fix
+so_73567385,5,answer gives two output units for two classes
+so_59278771,5,answer replaces the hidden layer with larger layers
+so_61625301,kept,softmax output with from_logits set to True
+so_63630290,3,answer lists four possible solutions and names no defect
+so_57498998,kept,nb_epoch is ignored so training ends after one epoch
+so_42351645,4,only the accuracy of the minibatch uses the wrong layer
+so_45906845,3,answer calls the problem impossible and names no defect
+so_43548738,3,author does not know why the other layers helped
+so_52283000,kept,images are too narrow for the labels of the CTC loss
+so_70293583,5,whole recordings as rows change the shape of the first layer
+so_65659888,kept,softmax before CrossEntropyLoss
+so_55943498,3,answer lists general advice about models and data and tuning
+so_48429743,2,training is fine and only the average precision score is nan
+so_60943550,2,author asks how to set epochs and reports no bad training
+so_67159157,6,layers and sizes of the transformer are not shown
+so_54738769,kept,softmax on a single output is always 1
+so_43507944,kept,index in the custom loss gives a wrong gradient
+so_38399609,kept,outputs and targets have different shapes in the squared error
+so_68458462,5,answer replaces all layers with other sizes
+so_66087653,kept,softmax on a single output with categorical_crossentropy
+so_37898795,3,answer lists several errors and is unsure of all suggestions
+so_59442922,3,answer only asks for more training data
+so_56991909,2,author asks how Keras computes the accuracy in the progress bar
+so_48594888,3,answer guesses missing scaling but the post already scales the images
+so_55874958,2,the weights did change and the training was fine
+so_57671282,3,answer blames the csv reader and the fixed program still diverges
+so_45578203,6,hidden size and image height and batch size are not shown
+so_42329959,kept,target columns are not normalized
+so_43369783,4,only the accuracy of single test rows is wrong
+so_58994627,6,NaN comes from a data file that the post lacks
+so_50800974,5,answer adds more hidden units
+so_66642948,3,answer puts fit and predict in a loop without a defect
+so_68709574,1,program computes one gradient and trains no network
+so_46210876,3,answer suggests binary inputs and names no defect in the program
+so_43637478,kept,wrong indexing sets every one-hot label to 1
+so_64841327,kept,loss.backward has no parentheses
+so_52606075,kept,learning rate of 0.01 makes the loss diverge
+so_47813715,kept,weight decay of 0.1 in Adam stops the training
+so_71855440,3,fix cannot work because LogSoftmax over one channel is always zero
 so_44842537,kept,One sample per step with a learning rate of 0.000001
 so_47750930,kept,Hashing gives the same class number to several classes
 so_54883847,5,Answer changes the last layer from one unit to all classes
@@ -199,3 +239,43 @@ so_36127436,kept,Summed loss over all images and zero start weights
 so_54275436,6,NaN comes from a data file that the post lacks
 so_59363397,3,Answer sees no obvious way to improve the program
 so_61723364,3,Answer gives a general statement about data variety
+so_68450437,5,Answer changes the last block from 1 to 32 channels
+so_55829015,kept,Class imbalance without class weights
+so_77242818,5,Answer changes the input shape and adds a Dense layer
+so_41559425,3,Answer is unsure between the epochs and the data
+so_73591918,kept,Loss reads the digit positions as the classes
+so_43831937,kept,Learning rate of 0.001 is too low
+so_58847723,kept,Sigmoid output cannot reach targets from minus 4 to 4
+so_57019590,kept,ReLU output cannot give negative targets
+so_56617858,2,Author reports good training that only slows down late
+so_45632549,4,Defect is the accuracy metric in a regression
+so_63763714,3,Answer could not recreate the problem and names no defect
+so_79368494,kept,Linear activations in all layers
+so_57208478,kept,Integer labels in categorical_crossentropy and no normalization
+so_61656444,5,Answer replaces the last four Dense layers with one
+so_40551200,3,Answer lists three general tips and names no defect
+so_47103581,1,Program fits two scalar numbers and has no layer
+so_63927234,kept,One training step per epoch for 50 images
+so_53233633,kept,Zero start weights and a too high learning rate
+so_62665454,5,Answer changes the last layer from 1 to 10 units
+so_79487152,2,Author reports correct predictions and errors only on the phone
+so_51175190,kept,Labels lie far outside the two classes
+so_57126813,5,Answer asks for a larger network and more epochs
+so_61846345,5,Answer reduces the filters and the units
+so_58369314,2,Author asks for equal results and reports no bad training
+so_53471855,1,Training hangs in the first epoch and never ends
+so_58043606,5,Answer removes two of four input columns
+so_61274792,kept,No activation in the hidden Dense layer
+so_62100119,3,Answer changes a patience that the program already sets higher
+so_64151679,kept,Softmax on a single output for two classes
+so_63763164,2,Author reports no bad loss or accuracy
+so_49332994,5,Answer code changes the last layer from two units to one
+so_45826089,kept,Softmax on a single output for two classes
+so_62912497,2,Author reports a training accuracy of 0.98
+so_51912960,kept,Softmax is missing before sparse_categorical_crossentropy
+so_49806496,5,Answer changes the number of filters in most layers
+so_70790286,2,Author reports wrong output only in the Android app
+so_68211218,kept,Exploding gradients without gradient clipping
+so_54275734,1,Training does not run because the memory is full
+so_51914632,3,Answer gives general overfitting advice and names no defect
+so_60003876,3,Fix of the answer leaves the optimizer tied to an old network
