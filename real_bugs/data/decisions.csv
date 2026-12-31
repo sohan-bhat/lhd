@@ -2124,3 +2124,43 @@ so_55177781,6,Optimizer and number of steps are missing
 so_68367293,2,Asks how to load an own dataset
 so_55601155,2,Training works and only the sigmoid of the prediction is missing
 so_38876765,3,Answer only lists general advice against overfitting
+so_62911421,3,Program already has the loss of the answer
+so_49671677,1,Program stops because a DataFrame has no train attribute
+so_64945630,6,Loss and optimizer and batch size are not shown
+so_52878027,2,Loss is good and only a reshape flattens the prediction
+so_44758894,5,One-hot columns of the answer change the input size
+so_61771330,1,Program only reads gradients and trains nothing
+so_60877353,4,Old session state changes neither data nor network nor optimizer
+so_48764427,6,Optimizers and learning rates and batch size are missing
+so_52802370,3,Answer only guesses about unloaded weights and preprocessing
+so_48646743,3,Answer blames the dataset and names no defect
+so_63836999,1,Program stops with an error about the call of a layer
+ds_36736,kept,Relu units die in a tiny network with a relu output
+so_40327541,2,Asks about the fill level of a data queue
+so_63955365,6,Batch size and data are missing and smaller layers train well
+ds_117417,3,Answer fills gaps with neighbors and names no defect
+so_53080289,3,Constant added to the loss changes no gradient
+ds_104896,2,Asks which loss fits and reports no bad training
+so_68696835,kept,Relu in place of softmax on the last layer
+so_51582024,2,Asks how to predict with a trained model
+so_69999033,kept,Empty labels inside tf.where give NaN gradients
+so_71692032,kept,KL divergence weighs too much against the reconstruction
+so_62110742,5,Answer changes the last layer from 2 units to 1
+ds_60637,5,Answer adds more LSTM layers
+so_50267291,2,Asks how FLAGS and argparse work
+ds_49355,3,Answer finds no definite cause and gives general advice
+so_42569141,2,Asks how a tutorial cuts the data into batches
+so_43703477,5,Answer replaces the network with a single unit
+so_54919849,3,Answer cannot find the cause and shows other code
+so_54870295,2,Asks how to use a validation set from tfrecords
+so_54136325,5,Answer changes the last layer from 1 to 30 filters
+so_67444953,kept,Shapes of outputs and targets give a loss over all pairs
+so_44241607,2,Asks how to handle sequences of different length
+so_47900083,kept,Dropout of 0.5 is too high
+so_68968213,2,Asks how to show the layers of a submodel
+so_34966614,3,Answer asks what the labels mean and names no certain defect
+so_73765263,2,Asks how to predict several future values
+so_67441084,3,Answer says slow waves have little pattern and names no defect
+so_46812797,kept,Two sequences with one step in place of one with two
+ds_43330,kept,Summed loss makes the steps too large
+so_53930651,3,Answer sees nothing wrong in the output
