@@ -21,7 +21,7 @@ def posts(raw: Path, wanted: set) -> dict[str, tuple[dict, list[dict]]]:
     questions, answers = {}, {}
     files = [(site, sorted((raw / "sites" / site).rglob("*.jsonl.gz"))) for site in list(SITES)[1:]]
     files.append(("so", [raw / f"{kind}_{n}.jsonl.gz" for n in ("phrase", "title") for kind in ("questions", "answers")]
-                  + sorted((raw / "dump").rglob("*.jsonl.gz"))))
+                  + sorted((raw / "dump").rglob("*.jsonl.gz")) + sorted((raw / "dump_3").rglob("*.jsonl.gz"))))
     for site, paths in files:
         for path in paths:
             for post in rows(path):
