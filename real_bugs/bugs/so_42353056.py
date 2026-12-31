@@ -38,11 +38,12 @@ def weibull_loglik_discrete(y_true, ab_pred):
 
 def program(fixed, run):
     (x, y), (xv, yv) = engines()
-    real = x[x.any(-1)]
+    if fixed:  # the same values as from a normalization layer after the masking layer
+        mean, std = x[x.any(-1)].mean(0), x[x.any(-1)].std(0)
+        x, xv = [np.where(a.any(-1, keepdims=True), (a - mean) / std, 0) for a in (x, xv)]
     model = Sequential([
         Input((15, 24)),
         layers.Masking(0.0),
-        *([layers.Normalization(mean=real.mean(0), variance=real.var(0))] if fixed else []),
         layers.LSTM(100),
         layers.Dense(2),
         layers.Activation(activate),

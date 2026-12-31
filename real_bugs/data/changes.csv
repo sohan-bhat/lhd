@@ -1,6 +1,7 @@
 program,reason
 so_37213388,the two classes of the stand-in data are easier to separate
 so_40369951,more passes over the data for a number of steps closer to the post
+so_42353056,the same normalization is applied before the network because the layer of Keras 3 gave nan
 so_42472447,the clusters of the stand-in data are tighter
 so_46080606,42000 steps because the training in the post breaks after about 42000 steps
 so_51542200,more passes over the data for a number of steps closer to the post
