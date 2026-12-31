@@ -31,6 +31,11 @@ def about(path: Path) -> dict:
     return found
 
 
+def first_search(data: Path) -> set[str]:
+    """The programs from the posts of the first search, where every post was read."""
+    return {"so_" + row["question"] for row in csv.DictReader(open(data / "posts.csv"))}
+
+
 def finite(run: dict) -> bool:
     """Whether every signal and score of a run is a finite number."""
     return all(math.isfinite(e["val_accuracy"]) and e["val_accuracy"] > -1e30
@@ -78,6 +83,7 @@ def score(runs: list[dict]) -> dict:
     p = 1.0 if len(set(good + bad)) == 1 else float(mannwhitneyu(bad, good, alternative="less").pvalue)
     result = {"fixed_score": float(np.median(good)), "bug_score": float(np.median(bad)), "p": p,
               "epochs": len(fixed[0]["history"]), "layers": len(fixed[0]["layers"]), "last_layer": list(fixed[0]["layers"])[-1]}
+    result["same_steps"] = all(r["steps"] == fixed[0]["steps"] for r in by["bug"])
     histories = [r["history"] for r in by["calibration"]]
     bands = {"lhd": healthy_band(histories, SIGNALS_V2), "four_signal": healthy_band(histories, SIGNALS)}
     lowest = np.min([[e["val_accuracy"] for e in h] for h in histories], axis=0)
@@ -92,6 +98,11 @@ def score(runs: list[dict]) -> dict:
     places = [r["lhd"]["layer"] for r in found["bug"] if r["lhd"]]
     result["layer"] = max(sorted(set(places)), key=places.count) if places else ""
     return {"status": "reproduced" if p < 0.05 else "not reproduced", **result}
+
+
+def detected(rows: list[dict]) -> dict:
+    """The number of bugs that each method detects."""
+    return {"bugs": len(rows), **{m: sum(r[f"{m}_runs"] >= 3 for r in rows) for m in METHODS}}
 
 
 def compare(good: list[dict]) -> dict:
@@ -121,6 +132,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     parser.add_argument("--bugs", type=Path, default=Path("bugs"))
+    parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -145,8 +157,10 @@ def main() -> None:
             "false_positives": sum(r[f"{method}_false"] for r in good),
             "median_epoch": float(np.median([r[f"{method}_epoch"] for r in good if r[f"{method}_epoch"]])) if good else None}
     summary["lhd_and_accuracy"] = compare(good)
-    same = [r for r in rows if r["status"] == "not reproduced"]
-    summary["not_reproduced"] = {"programs": len(same), **{m: sum(r[f"{m}_runs"] >= 3 for r in same) for m in METHODS}}
+    summary["not_reproduced"] = detected([r for r in rows if r["status"] == "not reproduced"])
+    summary["same_steps"] = detected([r for r in good if r["same_steps"]])
+    first = first_search(args.data)
+    summary["first_search"] = detected([r for r in good if r["bug"] in first])
     found = [r for r in good if r["lhd_runs"] >= 3]
     summary["diagnoses"] = {c: sum(r["cause"] == c for r in found) for c in sorted({r["cause"] for r in found})}
     last = [r for r in good if r.get("kind") == "last activation"]
