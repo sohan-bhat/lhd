@@ -1364,3 +1364,43 @@ so_45741469,kept,softmax before a loss that has a sigmoid
 so_75598879,1,the training stops because inputs and labels differ in size
 so_52929868,kept,a softmax on a single output
 so_44638697,2,the training works and only the prediction is always 0
+so_39497924,1,the distributed training never starts
+so_39217567,3,a smaller learning rate cannot help the slow sigmoid layers
+so_41860195,3,the answer only suggests dropout and names no defect
+so_59992703,4,the answer blames only the function used for the prediction
+ds_81404,kept,softmax on a single output
+so_47928554,1,the program fits two scalar numbers and has no layer
+cv_593135,3,the answer names no defect and only suggests a simple comparison
+so_59601739,2,the training is good and only inputs of another length fail
+so_57888656,kept,two hidden layers share one batch normalization layer
+so_44814531,3,the answer only swaps the optimizer and names no defect
+so_51814138,kept,the loss pairs every label with every output
+so_45105645,5,the fix changes the LSTM input from 1 to 50 features
+so_38798657,kept,raw pixels with large start weights and a high learning rate
+so_68100518,3,the answer only guesses at another loss
+cv_309507,5,the fix has 3 hidden units instead of 10
+so_60742211,3,the answer swaps the optimizer without knowing the reason
+ds_86373,3,the answer calls the predictions good and names no defect
+so_56084625,3,a missing relu does not explain 100 steps with little progress
+so_48373038,3,the answer blames a loop variable that the posted program lacks
+so_55980785,2,asks about TensorBoard and reports no bad training
+ds_48922,4,the answer changes only the metric
+so_66286991,3,the author removed the softmax and the training stayed bad
+so_48121895,4,the loss of the post already equals the cross-entropy of the fix
+so_55698026,3,the answer only adds a cyclic learning rate and names no defect
+so_48221692,kept,sigmoid output for targets of up to 103
+ds_13607,3,the answer only guesses at the loss and the learning rate
+so_49649236,kept,empty LSTM output of the padded last step
+ds_35985,3,the answer blames a sigmoid output that the program lacks
+so_70843702,kept,no softmax before categorical_crossentropy
+so_38034782,3,the fix still pairs inputs with random labels
+so_35819407,5,the fix has two outputs instead of one
+so_66833960,4,the answer changes only the metric
+so_45577747,3,the answer describes another program with raw pixels
+ds_46252,3,the answer only lists possible reasons for NaN
+so_72028701,3,the fix leaves a discriminator with no sigmoid that cannot train
+so_56817588,6,the sine needs far more steps than one run allows
+so_75198218,kept,raw targets of up to 492 with a high learning rate
+so_60055799,2,the training is good and the author asks about overfitting
+ds_74898,3,the answer only guesses at vanishing gradients
+so_48431507,3,one neuron cannot learn the middle interval even after the fix
