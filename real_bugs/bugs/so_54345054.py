@@ -5,7 +5,7 @@ symptom  the network does not learn and always predicts a single class
 kind     input scale
 defect   raw pixels from 0 to 255 give distances so large that every radial unit outputs 0
 fix      pixels scaled to the range from 0 to 1
-data     same, MNIST with 15,000 training images, one image in each step
+data     same, MNIST with 6,000 training images, one image in each step
 scale    200 prototypes instead of 1,000
 """
 from realbugs.kit import *
@@ -26,7 +26,7 @@ class RBF_NN(nn.Module):
 
 
 def program(fixed, run):
-    (x, y), (xv, yv) = images("mnist", 15000, 400)
+    (x, y), (xv, yv) = images("mnist", 6000, 400)
     x, xv = [torch.tensor(a.reshape(-1, 784)).float() for a in (x, xv)]
     if fixed:
         x, xv = x / 255, xv / 255
@@ -35,7 +35,7 @@ def program(fixed, run):
     optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
     run.watch(model, xv, lambda: accuracy(output(model, xv, size=100), yv))
     for epoch in run.epochs(15):  # one pass in all, as in the post
-        for i in range((epoch - 1) * 1000, epoch * 1000):
+        for i in range((epoch - 1) * 400, epoch * 400):
             loss = F.cross_entropy(model(x[i:i + 1]), y[i:i + 1])
             optimizer.zero_grad()
             loss.backward()
