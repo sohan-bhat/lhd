@@ -17,6 +17,8 @@ class Net(nn.Module):
         self.norm1 = nn.BatchNorm2d(16)
         self.conv2 = nn.Conv2d(16, 32, 3)
         self.norm2 = nn.BatchNorm2d(32)
+        for layer in (self.norm1, self.norm2):
+            nn.init.uniform_(layer.weight)  # the start scales before PyTorch 1.2
         self.fc1 = nn.Linear(32 * 6 * 6, 256)
         self.fc2 = nn.Linear(256, 512)
         self.fc3 = nn.Linear(512, 10)

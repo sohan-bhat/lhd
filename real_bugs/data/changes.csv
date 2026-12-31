@@ -16,10 +16,12 @@ so_51052238,the target has raw units from 10 to 30 because the post names no sca
 so_51542200,more passes over the data for a number of steps closer to the post
 so_52566823,more passes over the data for a number of steps closer to the post
 so_53191408,the epsilon of RMSprop is below the square root as in TensorFlow 1
+so_53386245,batch normalization starts with random scales as in PyTorch before 1.2
 so_53571925,smaller images and 6000 steps because the fixed program did not learn
 so_53713289,comments are filled up to 120 words and the post does not name the length
 so_53759415,more passes over the data for a number of steps closer to the post
 so_54345054,6000 images in place of 15000 because one run took 61 seconds
+so_54621042,batch normalization starts with random scales as in PyTorch before 1.2
 so_55072766,shifted validation images and the loss of old Keras as in the post
 so_55198221,350 steps in place of 750 because one run took 75 seconds
 so_55923207,more passes over the data for a number of steps closer to the post

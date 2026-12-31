@@ -23,6 +23,8 @@ class FeedForwardNN(nn.Module):
             nn.init.kaiming_normal_(layer.weight)
         self.first_bn_layer = nn.BatchNorm1d(no_of_cont)
         self.bn_layers = nn.ModuleList([nn.BatchNorm1d(size) for size in lin_layer_sizes])
+        for layer in (self.first_bn_layer, *self.bn_layers):
+            nn.init.uniform_(layer.weight)  # the start scales before PyTorch 1.2
         self.emb_dropout_layer = nn.Dropout(emb_dropout)
         self.dropout_layers = nn.ModuleList([nn.Dropout(rate) for rate in lin_layer_dropouts])
 
