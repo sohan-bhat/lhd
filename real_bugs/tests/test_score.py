@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from realbugs.score import accuracy_epoch, compare, markdown, score
+from realbugs.score import accuracy_epoch, compare, detected, markdown, score
 
 
 def history(rng, change=0.2, top=0.9, epochs=10):
@@ -20,7 +20,7 @@ def runs(bug):
     made = [{"role": "calibration", "seed": s, "history": history(rng)} for s in range(20)]
     made += [{"role": "healthy", "seed": 1000 + s, "history": history(rng)} for s in range(5)]
     made += [{"role": "bug", "seed": 2000 + s, "history": history(rng, **bug)} for s in range(5)]
-    return [{**r, "layers": {"fc": [[3, 3]]}} for r in made]
+    return [{**r, "layers": {"fc": [[3, 3]]}, "steps": [8] * 10} for r in made]
 
 
 def test_frozen_layer_is_detected_at_epoch_three():
@@ -28,6 +28,17 @@ def test_frozen_layer_is_detected_at_epoch_three():
     assert result["status"] == "reproduced" and result["lhd_runs"] == 5 and result["lhd_epoch"] == 3
     assert result["cause"] == "frozen_layer" and result["layer"] == "fc"
     assert result["lhd_false"] == result["accuracy_false"] == 0 and result["accuracy_runs"] == 5
+
+
+def test_another_number_of_steps_is_found():
+    made = runs({"top": 0.5})
+    assert score(made)["same_steps"] is True
+    assert score([*made[:-5], *({**r, "steps": [2] * 10} for r in made[-5:])])["same_steps"] is False
+
+
+def test_detected_needs_three_runs():
+    rows = [{"lhd_runs": 3, "four_signal_runs": 2, "accuracy_runs": 5}, {"lhd_runs": 5, "four_signal_runs": 3, "accuracy_runs": 0}]
+    assert detected(rows) == {"bugs": 2, "lhd": 2, "four_signal": 1, "accuracy": 1}
 
 
 def test_equal_scores_are_not_reproduced():
