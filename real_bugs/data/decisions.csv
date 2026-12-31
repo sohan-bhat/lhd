@@ -1884,6 +1884,46 @@ so_75486794,5,Answer removes nine of the ten hidden layers
 so_61108578,2,Reports only evaluation results that change with the batch size
 so_66868916,3,Answer only suspects a too large network
 so_38321409,3,Answer explains batch normalization and is unsure about the problem
+so_72049566,2,Asks how to turn a classification into a regression
+ds_55963,3,Answer only lists general advice against overfitting
+so_58418290,kept,Loss counts high activations and gives no gradient
+so_50768538,1,Training stops with an error about an index out of range
+so_49945462,5,Answer also cuts the last layer from 12 outputs to one
+so_49320188,6,Layer sizes and optimizer and learning rate are missing
+so_68450374,kept,Sigmoid on the last layer for prices
+so_69659913,6,Program needs the pretrained weights of Inception
+so_58362316,kept,Labels other than 0 and 1 for binary cross-entropy
+ds_80785,3,Answer only lists things to try
+ds_67933,3,Answer only gives general advice against overfitting
+cv_320672,5,Answer suggests a larger network with 4 and 2 units
+so_64050391,2,Asks how federated training picks the data
+so_51198474,5,Answer also cuts the network from 500 to 100 units
+so_53242203,kept,Loss compares the output with a label of another shape
+ds_77124,3,Class weights of the answer leave the constant output
+so_48873833,kept,Raw motor commands above 1000 as the input
+so_57980344,2,Asks how to handle sequences of different length
+so_62867291,1,Concat over axis 3 of a flat tensor stops the program
+so_54231049,kept,Raw stats and sigmoid layers and SGD for a regression
+so_43204194,5,Answer also reduces the number of filters
+so_47228270,1,Training stops because the input has the wrong shape
+so_39113871,5,Answer changes the output from one to two units
+so_56714388,2,Asks how to load a CSV file faster
+so_71462468,2,Asks how to change a sigmoid head to softmax
+so_70779875,5,Answer replaces the network with Conv1D layers
+ds_28463,3,Answer only gives a best guess about the prediction code
+ai_23666,3,Answer only suggests longer training
+ds_15307,5,Fix changes the kernel sizes
+so_50485506,5,Code of the answer has 3 hidden units instead of 2
+so_50428763,3,Answer explains the divergence and gives no fix
+so_64010559,3,Answer shows another program for smaller numbers and names no defect
+so_62652271,6,Sizes of the network and the data are missing
+so_51329107,kept,Weights start at zero with a learning rate of 0.5
+so_68800615,5,Answer changes the last layer from two units to one
+so_64887009,4,Accuracy for a regression is a defect only in the metric
+ds_72439,4,Accuracy for a regression is a defect only in the metric
+cv_388690,2,Asks how to write down the learned function
+so_48934338,kept,Learning rate of 0.1 for SGD
+ds_76112,3,Answer names another loss and no defect
 so_56845144,1,Training stops with a shape error of the targets
 so_40089089,4,Answer names only the accuracy metric of a regression
 so_62456127,2,Validation takes too long and no bad training is reported
