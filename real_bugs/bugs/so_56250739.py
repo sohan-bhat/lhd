@@ -5,16 +5,17 @@ symptom  the output is almost identical for all test samples
 kind     last activation
 defect   a tanh on the output of a regression, and inputs and targets that are not standardized
 fix      a linear output, and inputs and targets with a mean of 0 and a deviation of 1
-data     stand-in, 1,500 rows of 40 columns from 0 to 1 with a target from -1 to 1
+data     stand-in, 1,500 rows of 40 measurements scaled to 0 to 1, with a skewed target scaled to -1 to 1
 """
 from realbugs.kit import *
 
 
 def program(fixed, run):
     rng = np.random.default_rng(0)
-    x = rng.uniform(0, 1, (2000, 40))
-    y = np.tanh((x - 0.5) @ rng.normal(size=40) / 2)
-    (x, y), (xv, yv) = split(x, y)
+    x = rng.normal(size=(2000, 40))
+    y = np.exp(x @ rng.normal(size=40) / 12)
+    x, y = [(a - a.min(axis=0)) / (a.max(axis=0) - a.min(axis=0)) for a in (x, y)]
+    (x, y), (xv, yv) = split(x, 2 * y - 1)
     mean, std = (y.mean(), y.std()) if fixed else (0, 1)
     if fixed:
         x, xv = [(a - x.mean(axis=0)) / x.std(axis=0) for a in (x, xv)]
