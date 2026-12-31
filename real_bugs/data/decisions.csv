@@ -2004,3 +2004,43 @@ cv_433365,3,Named defect is not there because the rows are shuffled
 so_61106217,2,Outputs are right and the author misreads the number format
 so_64400250,4,Test images are scaled wrongly only in the prediction
 so_58118462,6,Layer sizes and dropout rate and learning rate are missing
+so_44737385,6,Needs the weights of an earlier training and hides the convolutional layers
+so_48507991,2,Asks why a scaler fitted again gives other predictions
+so_62344220,2,Asks about the shape of the predictions
+so_35599328,kept,Learning rate of 0.1 is too high
+so_68113134,3,Answer blames overfitting and only advises early stopping
+ds_120672,2,Training is good and the author asks for constraints
+so_49595326,3,Relu logits of the answer keep every sigmoid output above 0.5
+so_51442459,2,Asks why a tutorial uses relu for regression
+so_62864731,2,Asks why no file is saved
+cv_233639,3,Fix keeps a learning rate of 0.0000001 that learns nothing
+ds_87013,kept,Positions are not normalized
+cv_340898,3,LSTM still fails after the fix and changed parameters have no values
+so_51438306,kept,Step of 0.01 is too small
+cv_420231,kept,Raw pixels are not divided by 255
+so_43329935,kept,Relu units die on noisy data
+so_69929155,3,Linear output with the same categorical loss still cannot learn pixels
+so_71789971,3,Answer asks for a size change that the author already made
+ds_25988,3,Answer gives general advice and names no defect
+so_64960794,3,Answer says the task cannot work and gives no fix
+so_68751439,5,Answer changes the last layer from 1 to 11 units
+so_62406104,4,Answer blames only the computation of the accuracy metric
+so_45853706,2,Asks how to read the softmax output
+ai_39651,2,Asks which loss fits and reports no training result
+so_62635046,2,Asks how to set the weights of a linear layer
+so_49369176,kept,Raw columns with a sigmoid output
+so_57317133,kept,Target shape gives a loss over all pairs of a batch
+so_71425241,5,Answer changes the filters of the convolutional layers
+so_72227926,3,Answer calls the named cause a very wild guess
+so_73081318,3,Answer swaps equal last layers and is unclear about the regularizer
+so_59040393,3,Answer lists general suggestions and names no defect
+cv_272800,5,Answer replaces dense layers with convolutional layers
+so_56208607,2,Asks why the training stops after one epoch
+so_74941033,kept,Inputs and targets in the thousands with no scaling
+so_65530928,2,Asks whether detach is needed when noise is added
+so_46853293,2,Asks how to train on several machines
+so_65272175,6,Training needs 16-bit layers that a CPU does not have
+so_44586333,kept,Linear output with mse for 33 characters
+so_41399752,3,Answer only asks about scaling and guesses scaling or mixed labels
+so_71069290,2,Asks how to invert the scaling of predictions
+so_65527582,5,Answer also moves the Flatten layer which changes the dense shapes
