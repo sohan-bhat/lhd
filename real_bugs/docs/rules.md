@@ -13,7 +13,7 @@ A post counts as one real bug when all six points are true.
 5. The fixed network has the same weight layers with the same shapes, because a healthy range is measured on healthy runs of the same network.
 6. The post gives enough of the program to build the same network and the same training. The data is the same public or generated data, or a stand-in with the shape, the units, and the task of the post.
 
-An answer that clearly leaves the network unable to learn gives no fix, so the post fails point 3. The first failed point is recorded for every other post.
+An answer that clearly leaves the network unable to learn gives no fix, so the post fails point 3. A training of a single step has no epochs to record, so the post fails point 6. The first failed point is recorded for every other post.
 
 ## Where the posts come from
 
@@ -33,7 +33,7 @@ The dump replaced a second search on the website on 2026-12-30, because the dail
 - The network, the loss, the optimizer, the learning rate, and the batch size come from the post.
 - A program from TensorFlow 1 or another old library is rebuilt in PyTorch or Keras with the same start weights and the same loss.
 - A Keras program gets the cross-entropy loss of the Keras version of the post, because a wrong last activation has another effect in each version. The version comes from the post, or else from the date of the question, and `src/realbugs/losses.py` holds the three kinds. The gates of LSTM and GRU layers, the steps of RMSprop and Nadam, and the epsilon of all optimizers follow the version in the same way, in `src/realbugs/versions.py`. A relu of Keras hands on a NaN gradient as in TensorFlow, and an LSTM of another library that is rebuilt in PyTorch has one bias vector and not two. An LSTM or a GRU of old Keras that is rebuilt in PyTorch has the gates of PyTorch.
-- The data is a subset when the full data is slow, and every program records 10 to 20 epochs.
+- The data is a subset when the full data is slow, and every program records 10 to 20 epochs. When the training with the bug is much shorter than the fixed training, the whole short training is cut into the same number of recorded epochs, so no epoch is recorded after the training ends.
 - The score is measured the same way with the bug and with the fix.
 
 ## Pilot
