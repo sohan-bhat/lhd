@@ -399,6 +399,126 @@ so_55457045,2,asks how to switch on dropout and reports no bad training
 so_66667550,3,the answer lists general tips and names no exact defect
 so_68786734,5,the answer replaces one layer of 500 units with two of 20
 so_61997645,kept,softmax on a single output always gives 1
+so_67767519,2,Author reports proper logits and nan only in a manual calculation
+so_61722973,kept,ReLU on the single output for two classes
+so_64398085,kept,Raw columns with very different ranges
+so_59078187,5,Answer changes the last layer from 10 units to 1
+so_43728359,3,Answer lists suggestions and names no certain defect
+so_72640932,4,Moving zero_grad to the front gives the same training
+so_61113722,4,Defect is the accuracy metric
+so_70261912,2,Author asks why one gradient is None and reports no bad loss
+so_76080611,3,Answer gives general overfitting advice and names no defect
+so_68761686,kept,NLLLoss gets a raw output that is no probability
+so_46835602,kept,Zero start weights and no activation in the hidden layer
+so_67789148,6,Needs the CartPole game simulator
+so_45016785,3,Answer lists general ideas and names no defect
+so_47477790,1,Program fits four scalar numbers and has no layer
+so_68062143,2,Author asks how to scale gradients and reports no bad training
+so_56317174,kept,Labels of minus 1 for a sigmoid output
+so_73972567,kept,Empty rows in the resampled prices
+so_53769556,2,Author asks why a shuffle changes the plot
+so_41259555,5,Answer asks for one-hot letters and convolution layers
+so_76945574,3,Answer rewrote the model and names no defect
+so_61437538,2,Author asks why two loss values of one step differ
+so_42821125,4,Defect is the cut of the accuracy metric
+so_51678213,kept,Raw input columns with SGD make the cost nan
+so_40404468,5,Answer replaces the network with a single Dense layer
+so_31738520,3,Answer lists guesses and is unsure of the cause
+so_68321264,5,Answer changes the last layer from 1 unit to 3
+so_60304828,5,Answer changes the last layer from 1 unit to 4
+so_74263809,kept,Arguments of the binary cross entropy are swapped
+so_63562024,kept,Softmax on the single output of the discriminator
+so_45260993,1,Program fits two scalar numbers and has no layer
+so_66892893,kept,Inputs and labels are shuffled independently
+so_55549537,4,Named defects are the metric and a mean over one value
+so_58143041,kept,Sigmoid outputs with categorical_crossentropy for three classes
+so_45871016,kept,Tiny scaled inputs and targets with too few epochs
+so_66821451,2,Author reports a training accuracy of 0.98
+so_79185545,kept,Return inside the loop leaves nearly all input rows empty
+so_65275387,kept,Softmax in a hidden layer and sigmoid on seven classes
+so_51187664,3,Answer calls the dropout too large and gives no value
+so_70118363,1,Program computes one gradient and trains no network
+so_53848232,3,Answer guesses and writes the same loss again
+so_65660125,kept,Missing values and a loss for two classes in a regression
+so_63094818,5,Answer asks for fewer and smaller Dense layers
+so_50026996,3,Fix leaves the generator with a second discriminator that never trains
+so_60572542,5,Answer changes the last layer from two channels to one
+so_71272353,kept,Generator pairs every input with the target of the next row
+so_49933056,3,Lower learning rate cannot work with the softmax before the loss
+so_38538635,kept,Log of a softmax output of exactly zero
+so_67173932,3,Moving zero_grad before the forward pass changes nothing
+so_54509928,2,Author reports good training and only unscaled inputs at prediction
+so_66662526,2,Author reports different predictions after loading the model
+so_38169582,4,Answer names only the accuracy metric of a regression
+so_49202007,3,Answer suggests convolutional layers and names no defect
+so_58344477,2,Validation accuracy is 0.8 and only the test images are unscaled
+so_72763884,kept,Binary cross-entropy for images and all rows in every step
+so_39242818,5,One-hot labels need two output columns instead of one
+so_54732675,kept,Class numbers go from 1 to 20 for 20 outputs
+so_62594647,4,Answer only changes the name of the accuracy metric
+so_54689503,4,Accuracy metric on a regression
+so_69795577,6,The faulty standardization is not in the post
+so_59462354,4,Only the accuracy metric differs between two Keras versions
+so_33967634,kept,Mean absolute error lets the network fall into poor solutions
+so_50104913,1,Program fits three scalar numbers and has no layer
+so_63351844,3,Answer sees no mistake and lists possible reasons
+so_50732229,5,Answer changes the bias from one per row to one number
+so_45473426,5,Answer asks for convolutional layers instead of Dense layers
+so_64944914,kept,Learning rate of 0.1 for Adam
+so_64237179,5,Answer changes the last layer from 256 units to one
+so_59474065,3,Answer gives example networks and names no defect
+so_43239467,kept,ReLU on the logits of the last layer
+so_51872150,3,Answer lists changes that helped and names no defect
+so_73554174,kept,Targets are the input columns instead of the diabetes values
+so_45433672,3,Answer lists general ideas and cannot name a fix
+so_71576422,5,Answer raises the number of classes in the last layer
+so_64296681,3,Answer cannot explain the drop and gives general advice
+so_44915284,3,Log loss of the answer is NaN for negative start predictions
+so_63035319,kept,Log softmax over a single output is always zero
+so_66066179,2,Model trains and only two loss parameters stay constant
+so_74552312,3,Answer is unsure and binary_crossentropy does not fit four classes
+so_57812402,2,Author asks how to print tensors in a loss
+so_62426183,kept,Every batch holds samples that follow each other in time
+so_54185672,2,Author reports a validation accuracy of 0.98 and does not complain
+so_58500095,3,Sigmoid layers of the answer cannot remove the missing input values
+so_51840826,kept,Sigmoid output for data outside the range from 0 to 1
+so_53703825,6,Needs the pretrained ResNet50 weights
+so_68617894,2,Training accuracy is 0.92 and only the prediction order is wrong
+so_52121536,kept,Exponential of a custom activation is infinite for raw pixels
+so_47685341,3,Weight normalization cancels the scale of the proposed start weights
+so_42301218,4,Main defect is an accuracy metric that compares floats
+so_55606809,2,Training and validation are good and only the test images are unscaled
+so_46891142,5,Answer also asks for one or two hidden layers instead of five
+so_46878325,3,Answer guesses at the data and tries a lower learning rate
+so_72508249,4,Accuracy metric on a regression
+so_70459267,3,Activity penalty stops all learning at the lower learning rate too
+so_69755379,kept,Default learning rate of SGD is too high for raw inputs
+so_45561873,3,Answer guesses unbalanced classes but the post has equal classes
+so_51581521,6,Needs the pretrained VGG16 weights
+so_63607991,3,Named fix leaves two input columns with only missing values
+so_46672864,kept,All one-hot rows are zero because of the csv file
+so_57467193,3,Answer lists several general remedies and names no exact defect
+so_65845857,2,Author asks how to update only some layers
+so_60367118,3,Answer lists checks and remedies and names no exact defect
+so_65225816,5,Answer cuts the units from 13689 to between 100 and 200
+so_75562404,2,Author asks how to train for a set time
+so_65816564,3,Answer suggests smaller layers and callbacks and names no defect
+so_70589997,5,Answer changes the last layer from 1 to 101 units
+so_64568622,1,Program stops with an error
+so_52282108,3,Answer calls the advice only a best guess
+so_57663233,3,Answer lists possible reasons and names no exact defect
+so_42264716,3,Answer lists four options and names no exact defect
+so_53988889,3,Posted program already has both changes of the answer
+so_71718929,kept,Output and target shapes differ in the squared error
+so_46247619,kept,ReLU on the last layer of a regression
+so_64725275,3,Answer only asks whether one step per epoch is a typo
+so_70428592,4,Only the accuracy takes argmax over a single output
+so_67250249,5,Answer code changes two hidden layers to 128 units
+so_65135003,kept,Softmax on a single output with a mean squared error
+so_71163462,5,Answer uses 41 input columns instead of 42
+so_63158891,kept,Class numbers go from 1 to 4 for 4 outputs
+so_53896168,kept,Raw input columns are not normalized
+so_56599871,kept,Gradients are never set to zero
 so_62086077,5,the answer removes the embedding and convolution and LSTM layers
 so_78343980,5,the answer changes the number of input columns so the first layer differs
 so_62341053,3,the answer lists general advice against overfitting
