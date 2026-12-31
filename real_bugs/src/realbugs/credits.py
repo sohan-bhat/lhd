@@ -7,6 +7,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from realbugs.choose import SITES, name
+
 LICENSE = "CC BY-SA 4.0"
 
 
@@ -17,29 +19,31 @@ def rows(path: Path) -> list[dict]:
 def posts(raw: Path, wanted: set) -> dict[str, tuple[dict, list[dict]]]:
     """The question and the answers behind every wanted program name, such as so_48187607."""
     questions, answers = {}, {}
-    for path in [raw / f"questions_{n}.jsonl.gz" for n in ("phrase", "title")] + sorted((raw / "dump").rglob("questions_*.jsonl.gz")):
-        for q in rows(path):
-            if f"so_{q['id']}" in wanted:
-                questions.setdefault(f"so_{q['id']}", q)
-    for path in [raw / f"answers_{n}.jsonl.gz" for n in ("phrase", "title")] + sorted((raw / "dump").rglob("answers_*.jsonl.gz")):
-        for a in rows(path):
-            if f"so_{a['question']}" in wanted:
-                answers.setdefault(f"so_{a['question']}", []).append(a)
-    return {name: (q, answers[name]) for name, q in questions.items()}
+    files = [(site, sorted((raw / "sites" / site).rglob("*.jsonl.gz"))) for site in list(SITES)[1:]]
+    files.append(("so", [raw / f"{kind}_{n}.jsonl.gz" for n in ("phrase", "title") for kind in ("questions", "answers")]
+                  + sorted((raw / "dump").rglob("*.jsonl.gz"))))
+    for site, paths in files:
+        for path in paths:
+            for post in rows(path):
+                if "question" in post and f"{site}_{post['question']}" in wanted:
+                    answers.setdefault(f"{site}_{post['question']}", []).append(post)
+                elif "question" not in post and name(post) in wanted:
+                    questions.setdefault(name(post), post)
+    return {n: (q, answers[n]) for n, q in questions.items()}
 
 
-def author(post: dict, names: dict) -> str:
+def author(post: dict, site: str, names: dict) -> str:
     """The name of the author, or the link to the author when the name is unknown."""
     if post.get("author"):
         return post["author"]
     user = post.get("owner")
-    return names.get(str(user)) or (f"https://stackoverflow.com/users/{int(user)}" if user else "deleted user")
+    return site.endswith("//stackoverflow.com") and names.get(str(user)) or (f"{site}/users/{int(user)}" if user else "deleted user")
 
 
 def main(raw: Path, out: Path) -> None:
     decisions = [row for path in sorted((raw / "screen").glob("*.csv")) for row in csv.DictReader(open(path))]
     for row in decisions:
-        row["post"] = "so_" + row["question"].removeprefix("so_")
+        row["post"] = row["question"] if "_" in row["question"] else "so_" + row["question"]
     with open(out / "decisions.csv", "w", newline="") as f:
         table = csv.DictWriter(f, ["post", "decision", "reason"], extrasaction="ignore")
         table.writeheader()
@@ -50,12 +54,13 @@ def main(raw: Path, out: Path) -> None:
     with open(out / "credits.csv", "w", newline="") as f:
         table = csv.writer(f)
         table.writerow(["program", "asked", "question", "question_author", "answer", "answer_author", "post_license", "program_license"])
-        for name in kept:
-            q, options = found[name]
+        for program in kept:
+            q, options = found[program]
+            site = f"https://{SITES[program[:2]]}"
             a = max(options, key=lambda a: (a["id"] == q["answer"], a["score"], -a["id"]))
             asked = datetime.fromtimestamp(q["created"], timezone.utc).date()
-            table.writerow([name, asked, f"https://stackoverflow.com/q/{q['id']}", author(q, names), f"https://stackoverflow.com/a/{a['id']}",
-                            author(a, names), q["license"], LICENSE])
+            table.writerow([program, asked, f"{site}/q/{q['id']}", author(q, site, names), f"{site}/a/{a['id']}", author(a, site, names),
+                            q["license"], LICENSE])
     print(len(decisions), "decisions,", len(kept), "credits")
 
 

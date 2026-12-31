@@ -7,9 +7,12 @@ import json
 import random
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 SEED = 20261230
+SIZE = 40
+SITES = {"so": "stackoverflow.com", "ds": "datascience.stackexchange.com", "cv": "stats.stackexchange.com", "ai": "ai.stackexchange.com"}
 MODEL = re.compile(r"Dense\(|Linear\(|Conv[123]D?d?\(|LSTM|GRU|SimpleRNN|nn\.Module|Sequential|tf\.Variable|tf\.layers|"
                    r"tf\.matmul|fully_connected|Embedding\(")
 TRAINS = re.compile(r"\.fit\(|fit_generator|\.backward\(|\.minimize\(|train_on_batch|apply_gradients|GradientTape|\.step\(")
@@ -82,40 +85,51 @@ def verdict(post: dict, trains: re.Pattern = TRAINS) -> str:
     return ""
 
 
-def main(folder: Path, out: Path, second: bool) -> None:
+def name(post: dict) -> str:
+    """The name of a post, such as so_48187607."""
+    return f"{post.get('site', 'so')}_{post['id']}"
+
+
+def link(post: dict) -> str:
+    return f"https://{SITES[post.get('site', 'so')]}/questions/{post['id']}"
+
+
+def select(folder: Path, second: bool) -> tuple[list[dict], list[tuple[dict, str]]]:
+    """The kept posts of the first or the second search in one random order, and the removed posts with the reasons."""
     first = load(folder)
     if second:
         # Posts of the first search with a loss or an optimizer but no training call join the second search
         posts = load_dump(folder / "dump", {p["id"] for p in first}) + [p for p in first if verdict(p) == "no training code"]
     else:
         posts = first
-    reasons = {p["id"]: verdict(p, SETUP if second else TRAINS) for p in posts}
-    kept = [p for p in posts if not reasons[p["id"]]]
+    reasons = [verdict(p, SETUP if second else TRAINS) for p in posts]
+    kept = [p for p, reason in zip(posts, reasons) if not reason]
     random.Random(SEED).shuffle(kept)
+    return kept, [(p, reason) for p, reason in zip(posts, reasons) if reason]
+
+
+def write_batches(folder: Path, kept: list[dict], label: str, answer: str) -> None:
+    """Text files with 40 posts each."""
+    folder.mkdir(exist_ok=True)
+    for start in range(0, len(kept), SIZE):
+        lines = []
+        for n, p in enumerate(kept[start:start + SIZE], start + 1):
+            lines.append(f"{'#' * 20} POST {n} | id {name(p)} | tags {', '.join(p['tags'])}\nTITLE {html.unescape(p['title'])}\n\n"
+                         f"{p['text']}\n\n{'-' * 10} {answer}\n{p['answer_text'][:5000]}\n")
+        (folder / f"{label}_{start // SIZE + 1:03d}.txt").write_text("\n".join(lines))
+    print(len(kept), "posts in", (len(kept) + SIZE - 1) // SIZE, "batches")
+
+
+def main(folder: Path, out: Path, second: bool) -> None:
+    kept, removed = select(folder, second)
     out.mkdir(parents=True, exist_ok=True)
-    url = "https://stackoverflow.com/questions/{}".format
     with open(out / ("posts_2.csv" if second else "posts.csv"), "w", newline="") as f:
         table = csv.writer(f)
         table.writerow(["order", "question", "url", "removed"])
-        for n, p in enumerate(kept, 1):
-            table.writerow([n, p["id"], url(p["id"]), ""])
-        for p in posts:
-            if reasons[p["id"]]:
-                table.writerow(["", p["id"], url(p["id"]), reasons[p["id"]]])
-    counts = {}
-    for reason in reasons.values():
-        counts[reason or "kept"] = counts.get(reason or "kept", 0) + 1
-    print(len(posts), "posts", counts)
-    batches = folder / "batches"
-    batches.mkdir(exist_ok=True)
-    size = 40
-    for start in range(0, len(kept), size):
-        lines = []
-        for n, p in enumerate(kept[start:start + size], start + 1):
-            lines.append(f"{'#' * 20} POST {n} | id so_{p['id']} | tags {', '.join(p['tags'])}\nTITLE {html.unescape(p['title'])}\n\n"
-                         f"{p['text']}\n\n{'-' * 10} {'ANSWER' if second else 'ACCEPTED ANSWER'}\n{p['answer_text'][:5000]}\n")
-        (batches / f"{'second' if second else 'batch'}_{start // size + 1:03d}.txt").write_text("\n".join(lines))
-    print(len(kept), "posts in", (len(kept) + size - 1) // size, "batches")
+        table.writerows([n, p["id"], link(p), ""] for n, p in enumerate(kept, 1))
+        table.writerows(["", p["id"], link(p), reason] for p, reason in removed)
+    print(len(kept), "kept", dict(Counter(reason for _, reason in removed)))
+    write_batches(folder / "batches", kept, "second" if second else "batch", "ANSWER" if second else "ACCEPTED ANSWER")
 
 
 if __name__ == "__main__":
