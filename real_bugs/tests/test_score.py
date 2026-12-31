@@ -1,7 +1,13 @@
 """Scoring on made histories where the right answer is known."""
 
+import csv
+import gzip
+import json
+import sys
+
 import numpy as np
 
+from realbugs import score as module
 from realbugs.score import accuracy_epoch, compare, detected, markdown, score
 
 
@@ -85,3 +91,21 @@ def test_compare_counts_every_bug_once():
     row = lambda lhd, accuracy, first=3.0, second=3.0: {"lhd_runs": lhd, "accuracy_runs": accuracy, "lhd_epoch": first, "accuracy_epoch": second}
     found = compare([row(5, 5, 3, 6), row(3, 4), row(5, 3, 7, 4), row(5, 2), row(0, 5), row(2, 2)])
     assert found == {"both": 3, "only_lhd": 1, "only_accuracy": 1, "neither": 1, "lhd_earlier": 1, "same_epoch": 1, "lhd_later": 1}
+
+
+def test_the_whole_script_with_three_programs(tmp_path, monkeypatch, capsys):
+    (tmp_path / "bugs").mkdir(), (tmp_path / "runs").mkdir(), (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "posts.csv").write_text("order,question,url,removed\n1,11,u,\n2,33,u,\n")
+    for name, bug in (("so_11", {"change": 0.0, "top": 0.5}), ("ds_22", {"top": 0.4}), ("so_33", {})):
+        (tmp_path / "bugs" / f"{name}.py").write_text(f'"""Title {name}\n\nlibrary  Keras\nkind     last activation\n"""\n')
+        with gzip.open(tmp_path / "runs" / f"{name}.json.gz", "wt") as f:
+            json.dump(runs(bug), f)
+    monkeypatch.setattr(sys, "argv", ["score", *(f"--{n}={tmp_path / n}" for n in ("runs", "bugs", "data", "out"))])
+    module.main()
+    summary = json.loads((tmp_path / "out" / "summary.json").read_text())
+    assert summary["programs"] == 3 and summary["status"] == {"not reproduced": 1, "reproduced": 2}
+    assert summary["lhd"]["detected_bugs"] == 1 and summary["accuracy"]["detected_bugs"] == 2
+    assert summary["first_search"] == {"bugs": 1, "lhd": 1, "four_signal": 1, "accuracy": 1}
+    assert summary["same_steps"]["bugs"] == summary["seeds_differ"]["bugs"] == 2 and summary["not_reproduced"]["bugs"] == 1
+    assert [r["title"] for r in csv.DictReader(open(tmp_path / "out" / "bugs.csv"))] == ["Title ds_22", "Title so_11", "Title so_33"]
+    assert "2 reproduced bugs" in (tmp_path / "out" / "table.md").read_text()
