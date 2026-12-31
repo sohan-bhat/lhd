@@ -51,10 +51,13 @@ def one(task: tuple) -> dict:
     try:
         import torch
         torch.set_num_threads(1)
-        from realbugs import losses
+        from realbugs import losses, versions
         from realbugs.kit import Run
-        result["losses"] = losses.of(library(Path(path)), asked)
+        name = library(Path(path))
+        result["losses"], old = losses.of(name, asked), versions.of(name, asked)
+        result.update(old)
         losses.use(result["losses"])
+        versions.use(old["old_gates"], old["old_steps"])
         run = Run(seed)
         load(Path(path)).program(fixed, run)
         if run.recorder is None or not run.recorder.history:
