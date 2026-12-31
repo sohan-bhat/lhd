@@ -439,6 +439,46 @@ so_65275387,kept,Softmax in a hidden layer and sigmoid on seven classes
 so_51187664,3,Answer calls the dropout too large and gives no value
 so_70118363,1,Program computes one gradient and trains no network
 so_53848232,3,Answer guesses and writes the same loss again
+so_44078629,1,Program fits two scalar numbers and has no layer
+so_42211833,2,Author asks how to predict with a trained model
+so_53700537,kept,ReLU on the last layer for three classes
+so_67451311,6,Needs pretrained VGG16 weights
+so_67755365,5,Answer replaces the global pooling with a Dense layer
+so_56838750,kept,torch.tensor cuts the gradient of the loss
+so_45420926,kept,Start weights with a standard deviation of 1
+so_55509463,1,Program stops with an input shape error
+so_39216771,kept,Learning rate of 0.5 is too high
+so_55576608,2,Author asks how to save the best weights
+so_48675563,1,Answer says that the program stops with an error
+so_60622685,2,Author asks for class numbers and reports no bad training
+so_54320819,6,Needs pretrained VGGFace weights
+so_45074082,4,Answer names only the accuracy metric of a regression
+so_51425688,6,Needs the Lunar Lander simulator
+so_41054149,kept,Softmax runs over the images of a batch
+so_48082655,1,Custom loss stops with a shape error
+so_71715697,5,Answer gives a model with other filters and batch normalization
+so_55551277,3,Answer lists general ideas and names no defect
+so_77672172,4,Defect is the printed loss of a single batch
+so_58043002,3,Answer lists things to try and names no defect
+so_49189711,5,Answer asks for another model such as a GAN
+so_62845291,kept,One nearly empty row has no label
+so_55490811,2,Author reports an accuracy of nearly 100 percent
+so_57449301,5,Answer asks for a smaller network
+so_58053509,2,Author asks why a second script starts the training
+so_73997809,kept,ReLU on the output for negative targets
+so_43965581,3,Answer is unsure of the cause and changes many parts
+so_57661086,3,Answer gives only general advice on tuning
+so_76812516,3,Answer discusses the metric and names no certain defect
+so_73216253,1,Program stops with an error on the number of classes
+so_70562317,3,Answer names the detached output but gives no fix
+so_63400667,4,Outputs never reach the targets so the fix changes nothing
+so_55074681,2,Author asks how to find the wrong predictions
+so_73503162,2,Author asks why two accuracy values differ after good training
+so_65194079,3,Answer suggests a random forest and names no certain defect
+so_59782565,kept,Adadelta optimizer makes only tiny steps
+so_61867231,4,Answer names only the computation of the accuracy
+so_61676303,3,Answer gives general advice on batch size and data
+so_38402444,kept,Learning rate of 0.01 is too high for large inputs
 so_65660125,kept,Missing values and a loss for two classes in a regression
 so_63094818,5,Answer asks for fewer and smaller Dense layers
 so_50026996,3,Fix leaves the generator with a second discriminator that never trains
