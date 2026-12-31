@@ -31,7 +31,7 @@ def program(fixed, run):
     xv = rng.integers(0, 256, (2000, 10)).astype(np.float32)
     xv[:1000, 0], xv[1000:, 0] = rng.integers(0, 4, 1000), rng.integers(4, 256, 1000)
     model = Net()
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.001, eps=1e-7)
+    optimizer = torch.optim.Adam(model.parameters(), lr=0.001, eps=1e-8)
 
     def score():
         """The mean output for class 1 minus the mean output for class 0, the two numbers of the post."""

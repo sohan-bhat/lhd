@@ -52,7 +52,7 @@ def program(fixed, run):
         mean, std = y[:50].mean((0, 1)), y[:50].std((0, 1))
     x, xv, target, yv = x[:50], x[50:], (y[:50] - mean) / std, y[50:]
     model = Net(0 if fixed else 0.5)
-    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001, alpha=0.9, eps=1e-7)
+    optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001, alpha=0.9, eps=1e-8)
     run.watch(model, xv, lambda: minus_error(torch.tensor(output(model, xv)) * std + mean, yv))
     for epoch in run.epochs(15):
         if fixed:  # 7 of about 100 passes over all series

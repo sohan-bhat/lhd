@@ -4,6 +4,7 @@ so_38062430,numbers below 1e-38 count as 0 because one run took 78 seconds
 so_38549040,the averages of RMSprop start at one as in TensorFlow 1
 so_40369951,more passes over the data for a number of steps closer to the post
 so_40898414,15625 steps in place of 3130 because the fixed program did not learn
+so_41947039,the epsilon of RMSprop is 1e-8 as in Keras before 2.1.3
 so_41999686,11520 steps because the training in the post breaks after about 5000 steps
 so_42472447,the clusters of the stand-in data are tighter
 so_45626789,12000 steps in place of 4800 for a number closer to the post
