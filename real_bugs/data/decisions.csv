@@ -924,6 +924,46 @@ so_65928428,4,Defect is only the choice of the validation rows
 so_64446561,5,Answer changes the hidden layers to one with 16 units
 so_59525926,3,Answer only suspects the loss and keeps softmax before CrossEntropyLoss
 so_73218977,3,Answer misses the argmax over one column behind the constant accuracy
+so_49837507,2,Accuracy is 0.94 and only the rounding of the prediction is wrong
+so_50054049,2,Reports only missing zeros in the weights and no bad loss
+so_59517639,6,Needs the pretrained weights of ResNet50
+so_57268705,3,Answer only guesses a vanishing gradient
+so_70803497,2,Training is good and random numbers in the loss change nothing
+so_70916841,5,Answer changes the last layer from two outputs to one
+so_68928529,kept,ReLU after the last linear layer
+so_50773202,3,Labels are still all zero after the fix
+so_54064299,3,Author says the sigmoid of the answer did not help
+so_54134632,kept,All weights start at one
+so_52028365,1,Program fits two scalar numbers and has no layer
+so_67216419,2,Author asks how to stop the training at an accuracy
+so_69817536,2,Author asks how to write a gradient hook
+so_47049853,1,Program fits a few numbers one by one and has no layer
+so_70518288,3,Fixed loss still compares every prediction with all targets
+so_68131274,6,Needs the pretrained weights of MobileNetV3
+so_59665852,2,Loss is very low and the author only wonders about the curves
+so_67262452,2,Author asks why the output has 20 numbers per row
+so_61010234,2,Training works and only the plot fails with a key error
+so_47622680,2,Accuracy is 1 and only the argmax of the prediction is wrong
+so_61552946,3,Answer explains random start weights and names no defect
+so_43793801,1,Program fits one number and has no layer
+so_47141844,kept,Start weights with a deviation of 100 and relu on the output
+so_53277246,3,Answer only sets a seed and names no defect
+so_68394909,3,Tanh with binary cross entropy still cannot learn the label minus one
+so_44167393,5,Answer raises the hidden units from 10 to 100
+so_62911831,kept,Missing ages in the input and softmax on a single output
+so_72881661,3,Answer only names the two optimizers and gives no fix
+so_43636321,3,Answer is unsure and only lists start values to try
+so_67157753,1,Training hangs and sometimes ends with an error
+so_58972674,3,Cross entropy does not help a network with one hidden neuron
+so_58457901,kept,Adam step in half precision divides by zero
+so_51156573,3,Answer lists general tips and names no certain defect
+so_59293247,2,Author asks how to save predictions to a file
+so_50174656,kept,Log of a sigmoid output that is exactly zero
+so_59009865,kept,Start weights and biases with a deviation of 1
+so_60454432,3,Answer blames unclear labels and gives no fix
+so_46587685,3,Answer only asks to double check the input range
+so_47521759,2,Training works and only the accuracy metric of a regression fails
+so_41522364,1,Program fits two numbers and has no layer
 so_71915570,2,asks about the count of trainable parameters and reports no bad training
 so_65067446,3,the answer lists general advice and names no exact defect
 so_70117093,3,the answer only suggests cyclic learning rates and names no defect
@@ -964,6 +1004,46 @@ so_64155286,3,the answer writes a new training loop and names no defect
 so_57445542,2,accuracy is 95 percent and only single predictions look random
 so_47069065,kept,start weights with a deviation of 1 and a low learning rate
 so_69711078,2,the loss reaches the goal and only predict differs
+so_63328885,3,the answer says the algorithm works and names no defect
+so_71192650,kept,300 epochs are too few so every output stays below 0.5
+so_68113728,kept,the loss gets the output after a cut at 0.5
+so_78721703,4,the defect is only the accuracy metric of a regression
+so_45626789,kept,every call of fit trains on one fixed batch
+so_63630526,1,the callback stops the training with an error
+so_40898414,kept,the default learning rate of SGD is too small
+so_42081257,4,the defect is only the accuracy metric
+so_55267538,2,asks how to keep the weights of one layer fixed
+so_56472510,3,the answer lists general advice and names no exact defect
+so_62348810,2,training accuracy is 80 percent and only the predictions are called poor
+so_43405492,3,the answer lists several changes and names no exact defect
+so_69761364,3,the answer lists general advice and names no exact defect
+so_62714842,5,the answer replaces the network with a pretrained MobileNet
+so_53265281,3,the answer asks about validation and names no defect
+so_55389103,3,the stored answer lost the text of the changes
+so_69323932,4,only the printed loss is a growing sum
+so_55244695,4,the late start of the variables changes only the prediction
+so_65527210,3,the answer changes the data set and names no program defect
+so_42191656,2,accuracy is 100 percent and only the measurement is wrong
+so_55230183,5,the answer merges both folders so the last layer gets more classes
+so_62020946,6,needs the unknown game environment of the author
+so_53664423,3,the answer misses the softmax on the single output
+so_53689840,3,the answer lists suggestions and names no exact defect
+so_67438397,kept,dropout layers after every block keep the accuracy at 52 percent
+so_62087598,kept,no softmax before sparse_categorical_crossentropy
+so_54574813,3,the answer lists several changes and names no exact defect
+so_49729362,kept,log of a handwritten sigmoid gives NaN
+so_55883714,3,the answer only guesses several causes
+so_63127564,5,the answer builds another network with two linear layers
+so_66027724,kept,relu on the last layer of a regression
+so_46019893,5,one-hot labels need three outputs instead of one
+so_66678360,5,the answer asks for another architecture
+so_59627809,kept,all rows share one list of zeros for the labels
+so_63218778,6,needs the pretrained DistilBERT weights
+so_45450015,3,the answer gives general advice and names no defect
+so_66080967,4,the defect is only the name of the accuracy metric
+so_41156460,1,the shown code does not run and trains no network
+so_59535239,2,asks how to train on several data files
+so_45900449,2,accuracy is 80 percent and only the prediction misses the scaling
 so_59029854,6,Post does not show any layer of the network
 so_52707600,3,Answer calls the loss natural and names no defect
 so_65644501,3,Posted program already has the learning rate of the answer
@@ -1004,3 +1084,203 @@ so_42614993,kept,Absolute error of a sigmoid output is almost flat
 so_52107249,kept,Masked loss gives a nan gradient for nan targets
 so_55013633,4,Only the validation rows hold nan values
 so_48159817,3,Answer lists two possible reasons and names no certain defect
+so_53559671,1,Training stops with a size mismatch error
+so_45393429,3,Answer cannot find the problem and shows a working toy program
+so_51113328,3,Answer lists many possible changes and names no certain defect
+so_63226288,3,Answer names the division by zero and gives no fix
+so_45574025,1,Program crashes when several threads take batches
+so_61801066,kept,zero_grad is called only once before the loop
+so_39103614,3,Stable loss stops the nan but random inputs hold nothing to learn
+so_69157755,kept,Class numbers divided by 255 like the pixels
+so_52857959,3,Answer only guesses that the images need scaling
+so_65695581,4,Defect is only the unscaled input in the prediction
+so_57375240,2,Author asks if the scheduler can use the test accuracy
+so_50559586,2,Author asks how the grid of YOLO works
+so_54032216,4,Defect is only the accuracy metric in a regression
+so_75407348,2,Author asks where to set the learning rate
+so_62033143,kept,Adadelta with the default learning rate of 0.001
+so_49891163,6,Post shows no learning rate and no class weights
+so_65669308,3,Negative loss comes from labels above 1 and the answer misses that
+so_62776084,3,Answer says that training has converged and names no defect
+so_74865571,2,Author asks why accuracy and balanced accuracy are equal
+so_75405014,3,Answer only names SGD with no learning rate and no defect
+so_64676073,3,Answer blames a short sequence although 30 steps exceed 25 labels
+so_60190365,1,Training never starts in the new SageMaker version
+so_60603746,3,Answer explains recurrent dropout and gives no fix
+so_57592155,1,Training stops with an error about the shapes
+so_61835742,2,Training is good and only the metrics look wrong
+so_65475110,1,Program only prints a summary and never trains
+so_55095545,3,Answer only links a list of methods for rare classes
+so_48852907,1,Training stops with an error about nan gradients
+so_55811017,3,Answer only guesses that the data are not scaled
+so_55974198,3,Answer only suggests something like a weighted jaccard loss
+so_65859726,3,Binary labels already fit the loss so the fix changes nothing
+so_48898104,6,Needs the Atari games
+so_61240758,1,Gradient for word numbers is None so the loss cannot be computed
+so_66667949,3,Answer adds a second task with labels and names no defect
+so_59095603,3,Answer shows another toy program and names no defect
+so_62454130,5,Answer asks for more convolutional layers
+so_44090278,3,Answer only lists possible weak points of the network
+so_74522448,5,Answer replaces two scalar weights by a full matrix and vector
+so_51031691,2,Author asks how to write a loss over all samples
+so_72186789,3,Answer names the vanishing gradient and gives no fix
+so_44996468,kept,Log of a relu output and zero start weights
+so_51775577,kept,Clipped cross-entropy by hand with SGD and a rate of 0.5
+so_46596716,kept,The loss uses the first layer and hidden layers have a softmax
+so_50928863,3,After the fix the learning rate of 0.2 still allows no training
+so_55543264,kept,Start weights with a deviation of only 0.01
+ds_10015,5,Answer adds bias vectors to both layers
+so_45509872,3,Answer keeps one output with a softmax loss so nothing can learn
+so_40592422,kept,Raw pixels from 0 to 255 as whole numbers
+so_44859550,2,Training reaches 0.941 and only the printed logits look wrong
+so_43023097,kept,Raw pixels from 0 to 255
+so_35964410,3,Answer blames zero start weights that the program does not have
+so_44119392,3,Answer rejects the loss but only links another question
+ds_27035,3,Answer gives no numbers for the epochs and the learning rate
+so_37479033,kept,Learning rate of 0.5 and start weights with a deviation of 1
+so_52405276,kept,Relu on the last layer in front of the softmax loss
+so_46031736,kept,Both weight matrices start at zero
+so_50123067,kept,Learning rate is too high for the large targets
+so_48145420,kept,Log of a softmax output of exactly zero
+so_51221312,kept,Softmax loss on a single output is always zero
+so_40147568,kept,truncated_normal gets the deviation as the mean
+ds_87630,kept,Each batch becomes one long sequence with one output
+so_66778368,kept,Summed loss makes the steps far too large
+so_45642077,kept,Softmax and softmax loss on a single output
+so_53175678,5,Answer also changes the hidden layers to 256 units
+so_50902648,3,Answer asks for a feed_dict that the program already has
+ds_33662,5,Answer removes most of the hidden layers
+so_65548876,5,Answer changes the last layer from one unit to two
+so_50038585,5,Answer changes the last layer from one unit to two
+so_39470802,3,Answer only lists usual reasons for nan
+so_43789760,2,Asks why printed weights stay zero and the training is fine
+so_37914647,3,After the fix the softmax on one output still gives 1
+so_39770254,2,Asks how to train with new batches from constants
+so_45080071,kept,Raw pixels from 0 to 255
+so_63968082,1,Training hangs at the start on two computers
+so_35078027,3,Answer is unsure and clipping leaves most outputs without a gradient
+so_53950795,3,Answer replaces sigmoid layers that the posted program does not have
+so_45807493,1,Program hangs because the queue runners start too early
+so_50634776,3,Answer names the zero start weights but gives no fix
+so_55446412,kept,All weights start at zero and the learning rate is high
+so_48477198,kept,Raw pixels from 0 to 255
+so_35976954,kept,Log of a softmax output that becomes zero
+so_48528719,4,Sigmoid with the binary loss also learns and only the metric misleads
+so_38341329,2,Author asks why the restored weights differ
+so_47084923,3,Answer names a sigmoid on the output that is not there
+so_61017850,3,Post already shows the linear layer that the answer asks for
+so_45674449,2,Only the printed corner weights stay the same and no bad training
+so_40513499,3,Answer names the softmax on one output but gives no fix
+so_64395424,kept,No activation on the last layer for binary cross entropy
+so_46014723,3,Answer only takes a loss with smaller numbers and names no defect
+so_63454365,1,Program ends with an error about the input shape
+so_74338863,3,Answer is a list of possible solutions and names no certain defect
+so_36468701,kept,Sigmoid on two outputs lets both probabilities go to one
+so_46521985,2,Training works and only the restored weights are zero
+so_65733721,2,Author asks about the shape of the prediction
+so_54101286,kept,No activation on the last layer for categorical_crossentropy
+so_39613377,2,Author asks about a picture of filters and reports no bad training
+ds_56366,kept,Sigmoid output cannot reach targets of about 100
+ds_37955,kept,Training step is never run
+so_53618912,kept,Results are one step after the window
+so_58333926,2,Training accuracy is 1 and the other loss has no reported result
+so_57489612,2,Author asks about the values of a softmax and the speed
+so_45134309,1,Training ends with a segmentation fault
+so_63500337,kept,No batch normalization in a deep autoencoder
+so_56218256,3,Answer lists general steps and names no exact defect
+so_57081738,3,LogSoftmax over an axis of size one still gives no gradient
+ds_23844,3,Named missing start weights are already Glorot weights in TensorFlow
+so_72293996,4,Answer only changes the metric
+so_44601367,kept,Sigmoid output cannot reach the targets 2 and 3
+so_55198221,kept,Sigmoid on the outputs of categorical_crossentropy
+so_58608113,kept,Sigmoid units in all hidden layers
+so_63287959,3,Sigmoid output still cannot reach targets near 110 after the fix
+so_60709941,kept,Division of whole numbers makes the loss zero
+cv_198463,3,Author rebuilt the whole program and names no single defect
+so_74865987,3,Author does not know if the fix gives good predictions
+so_50912994,kept,Start weights with a mean of 0.1
+so_54853225,6,Network needs images of about 512x544 and is far too slow
+so_53962586,kept,Labels from 0 to 4 for a sigmoid output
+so_71199665,2,Network runs well and only a table has too many rows
+so_55936611,kept,Sigmoid before BCEWithLogitsLoss in the discriminator
+ai_11337,3,Answer tries another loss and names no defect
+so_41999686,kept,sigmoid on the last layer with categorical_crossentropy
+so_48385830,kept,both layers have no activation
+ds_45933,kept,only the inputs are scaled and not the revenue
+so_50546934,1,the cross validation freezes and never ends
+so_49419645,2,asks how to write a loss that skips missing labels
+so_35438808,kept,learning rate too large for a summed loss over all rows
+so_50910828,kept,raw pixels go into the network
+so_63083555,3,the answer only lists things to try and names no defect
+ds_31543,5,the fix removes input columns so the first dense layer shrinks
+so_51033066,3,scaled salaries do not stop the divergence at this learning rate
+so_71776519,3,the answer names no defect and only moves tensors to the device
+so_60698148,2,asks why two printed losses differ
+ds_122678,kept,a softmax on a single output
+so_49779836,3,the post already shows bad predictions with the named fix
+so_47845448,3,the answer only guesses at the learning rate and the data
+so_46678809,kept,labels from 1 to 3 for one_hot with three classes
+so_51475745,kept,targets and outputs of different shapes give a loss over all pairs
+so_65684501,kept,relu output with mse and targets with an extra axis
+so_63532837,kept,a softmax on a single output
+so_60559840,3,the answer only guesses at exploding gradients
+so_56016743,kept,sigmoid output and learning rate of 0.5 in a regression
+ds_62353,4,the named defect is a new tokenizer in the prediction
+so_65036814,2,reports only a loop that ends early and no bad result
+so_43611745,kept,log of a handwritten softmax and batches from 100 rows
+so_59261098,1,the training freezes in epoch 2
+ds_38399,kept,raw pixels go into the network
+ai_15529,3,the answer only suggests longer training or a mean loss
+so_48619928,3,the post already shows that the named fix fails
+so_73264096,3,the answer only guesses at the learning rate
+so_72815092,3,the program already does what the answer suggests
+so_47415471,3,the answer explains the sigmoid but gives no fix
+cv_398883,kept,sigmoid on the last layer with categorical_crossentropy
+so_62957334,3,the answer swaps the labels for random numbers without a defect
+so_56268409,2,reports only a stop after one epoch and no bad result
+so_47735201,kept,relu in the last convolution before the softmax
+so_69769799,3,the answer explains a linear model but gives no fix
+so_53986088,kept,all weights start at 1
+so_51901386,kept,relu on the last layer of a regression
+ds_95081,4,the named fix changes only the prediction
+so_59129802,kept,a softmax on a single output
+so_43504221,3,the answer only lists settings to try and names no defect
+so_50032197,kept,softmax before a loss that has a softmax
+cv_362619,kept,no sigmoid on the last layer with binary_crossentropy
+so_62710845,3,the answer only guesses that relu kills the gradients
+so_43237170,3,the target is the next random number so no fix can help
+so_46388793,3,the answer misses the empty cells that give nan
+ds_17193,3,the answer only guesses at too few epochs
+so_51737993,kept,a softmax on a single output
+ds_9495,3,the answer only quotes a paper and gives no fix
+so_45586978,3,the answer only shows another program to try
+so_65287454,2,the network learns well and several outputs are normal
+so_68241787,4,both losses give the same training for two softmax outputs
+so_50014365,2,asks how to prune neurons and reports no bad training
+so_59946574,2,asks how to round a prediction after good training
+so_48131106,1,the training stops with a shape error
+so_42264649,kept,labels 1 and 2 with binary_crossentropy
+so_58354951,kept,the loss compares only the last value and not the series
+so_59740444,kept,softmax on a single output and sigmoid in hidden layers
+so_42122539,3,the answer is unclear and gives no fix
+so_44696166,3,the answer names no defect in the program
+so_44485367,5,the fix has 100 LSTM units instead of 1000
+so_60884636,6,the posted reshape does not fit the output of the convolutions
+so_54923573,5,the fix needs 14 outputs instead of one
+so_70183973,3,the fix changes the task to a smaller range of numbers
+so_45327463,3,the answer explains the slow start of Adam without a defect
+so_67192941,4,the posted numbers show that the softmax changes only the prediction
+so_34167537,kept,raw house sizes diverge at a learning rate of 0.01
+so_46729444,1,the program stops at the start because of missing memory
+ds_67047,3,the answer only guesses at exploding gradients
+so_62381380,3,the answer explains the high learning rate and gives no fix
+so_45184525,1,the distributed training hangs
+so_48161987,1,the program fits two scalar numbers and has no layer
+so_55962112,1,compares two CTC losses and trains no network
+so_50303670,3,the answer blames a bidirectional LSTM that the program lacks
+so_44522934,1,the program stops because the variables have no start values
+so_44702089,2,the accuracy is good and only the printed loss looks strange
+so_45741469,kept,softmax before a loss that has a sigmoid
+so_75598879,1,the training stops because inputs and labels differ in size
+so_52929868,kept,a softmax on a single output
+so_44638697,2,the training works and only the prediction is always 0
