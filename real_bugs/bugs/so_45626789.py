@@ -5,7 +5,7 @@ symptom  the loss spikes back up to near the start after every restored checkpoi
 kind     training loop
 defect   the input function runs the queue in another session, so each call of fit trains on one fixed batch
 fix      the input function returns the batching operation, so every step gets a new batch
-data     stand-in, 12,000 generated rows with 64 columns and two classes, with 4,800 steps instead of 48,000
+data     stand-in, 12,000 generated rows with 64 columns and two classes, with 12,000 steps instead of 48,000
 scale    all hidden units divided by 16
 """
 from realbugs.kit import *
@@ -25,7 +25,7 @@ def program(fixed, run):
     optimizer = torch.optim.SGD(model.parameters(), lr=0.001)
     run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
     for epoch in run.epochs(12):
-        for step in range(400):
+        for step in range(1000):
             if fixed or epoch % 2 == 1 and step == 0:  # one of the 6 calls of fit fills two epochs
                 rows = torch.randint(len(x), (500,))
             optimizer.zero_grad()
