@@ -4,6 +4,8 @@ gates   Keras up to 2.2 and TensorFlow 1 have a hard sigmoid in the gates of LST
 steps   Keras 2 and TensorFlow up to 2.10 add the epsilon of RMSprop after the square root and not
         before, and raise the momentum of Nadam 250 times more slowly.
 epsilon Keras up to 2.1.2 has an epsilon of 1e-8 in every optimizer, and later versions have 1e-7.
+bias    An LSTM of another library has one bias vector. PyTorch adds two, so the second one stays at 0
+        in a program that is rebuilt in PyTorch. Only a GRU of new Keras has two as in PyTorch.
 
 For every post with Keras, the gradient of a relu is multiplied by 0 or 1 as in TensorFlow. A NaN from
 the loss then reaches the weights, and PyTorch would turn this NaN into 0.
@@ -19,28 +21,30 @@ import torch
 from keras.src.backend.torch import nn as backend
 from keras.src.backend.torch.optimizers.torch_nadam import Nadam
 from keras.src.backend.torch.optimizers.torch_rmsprop import RMSprop
+from torch import nn
 
 GATES_FROM, STEPS_FROM, EPSILON_FROM = "2019-10-01", "2022-11-18", "2018-01-16"
-old = {"gates": False, "steps": False, "epsilon": False}
+old = {"gates": False, "steps": False, "epsilon": False, "bias": False}
 
 
 def of(library: str, asked: str) -> dict:
     """Which old parts a post needs, from the version that the post shows, or else from the date of the question."""
     if "rebuilt in Keras" in library:  # the parts of plain TensorFlow
-        return {"gates": False, "steps": False, "epsilon": False}
+        return dict.fromkeys(old, False)
+    bias = "rebuilt in PyTorch" in library
     found = re.search(r"(TensorFlow|Keras) (\d+)\.(\d+)(?:\.(\d+))?", library)
     if not found:
         return {"gates": asked < GATES_FROM, "steps": asked < STEPS_FROM,
-                "epsilon": asked < EPSILON_FROM and "TensorFlow" not in library}
+                "epsilon": asked < EPSILON_FROM and "TensorFlow" not in library, "bias": bias}
     number = tuple(int(n or 0) for n in found.groups()[1:])
     if found[1] == "TensorFlow":
-        return {"gates": number < (2, 0), "steps": number < (2, 11), "epsilon": False}
-    return {"gates": number < (2, 3), "steps": number < (3, 0), "epsilon": number < (2, 1, 3)}
+        return {"gates": number < (2, 0), "steps": number < (2, 11), "epsilon": False, "bias": bias}
+    return {"gates": number < (2, 3), "steps": number < (3, 0), "epsilon": number < (2, 1, 3), "bias": bias}
 
 
-def use(gates: bool = False, steps: bool = False, epsilon: bool = False) -> None:
+def use(gates: bool = False, steps: bool = False, epsilon: bool = False, bias: bool = False) -> None:
     """Choose the parts for all networks and optimizers of this process."""
-    old.update(gates=gates, steps=steps, epsilon=epsilon)
+    old.update(gates=gates, steps=steps, epsilon=epsilon, bias=bias)
 
 
 class _Relu(torch.autograd.Function):
@@ -66,6 +70,17 @@ def _with_gates(start):
         if old["gates"] and len(args) < 3:
             options.setdefault("recurrent_activation", hard_sigmoid)
         start(self, *args, **options)
+    return init
+
+
+def _with_one_bias(start):
+    @functools.wraps(start)
+    def init(self, *args, **options):
+        start(self, *args, **options)
+        if old["bias"] and (old["gates"] or not isinstance(self, nn.GRU)):
+            for name, p in self.named_parameters():
+                if "bias_hh" in name:
+                    nn.init.zeros_(p).requires_grad_(False)
     return init
 
 
@@ -124,4 +139,6 @@ for layer in (keras.layers.LSTM, keras.layers.GRU):
 for name in ("Adadelta", "Adagrad", "Adam", "Adamax", "Nadam", "RMSprop"):
     optimizer = getattr(keras.optimizers, name)
     optimizer.__init__ = _with_epsilon(optimizer.__init__)
+for layer in (nn.LSTM, nn.LSTMCell, nn.GRU, nn.RNN):
+    layer.__init__ = _with_one_bias(layer.__init__)
 backend.relu = _Relu.apply
