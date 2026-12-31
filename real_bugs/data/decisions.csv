@@ -2044,3 +2044,83 @@ so_44586333,kept,Linear output with mse for 33 characters
 so_41399752,3,Answer only asks about scaling and guesses scaling or mixed labels
 so_71069290,2,Asks how to invert the scaling of predictions
 so_65527582,5,Answer also moves the Flatten layer which changes the dense shapes
+so_51967552,2,Asks why an exported graph gives one output
+so_47460383,5,Answer adds a dense layer after the LSTM
+so_55555044,2,Training is good and only the prediction misses the scaling
+ds_100518,3,Answer asks for one-hot labels that the sparse loss does not take
+so_72684451,1,Program stops with a negative dimension error
+ai_10194,2,Asks why rewards are normalized
+ai_17202,3,Answer lists guesses and names no defect
+so_75161255,3,Edge weights of the answer give negative degrees and nan outputs
+so_63126125,2,Asks how to define the input shape
+so_55477909,4,Wrong word table changes only the decoded prediction
+ds_72314,6,Focal loss that gives minus infinity is not shown
+ai_41880,2,Asks how to estimate mutual information
+so_70217712,6,Post shows no batch size and no sequence length or channels
+so_68509227,3,Answer only sets a seed and names no defect
+so_74028023,kept,Learning rate of 0.01 for Adam is too high
+so_58562089,kept,Raw pixels from the generator are not divided by 255
+so_62487029,2,Loss falls and only one extra bias stays the same
+so_44975876,1,Program stops with an input shape error
+cv_505315,3,Answer only guesses that the loss has some bug
+ds_51687,kept,Targets up to 2500 are not scaled
+so_45521025,6,Post hides the learning rate and the range of the pixels
+so_49601263,kept,Missing optimizer step
+so_42875770,2,Asks why metrics change with frozen layers
+so_56452176,kept,Relu units die in a tiny network with five rows
+so_38639713,3,Answer advises good start weights and names no fixed choice
+so_63194095,4,Answer blames only the plot
+so_43951554,3,Absolute value keeps the infinite slope of the square root at zero
+so_60038871,4,Answer replaces only the accuracy metric
+so_61603512,2,Asks why no progress is printed
+cv_444348,kept,Softmax on a single output
+so_59745668,5,Classification needs a larger last layer than two outputs
+so_67039666,1,Two numbers of a distribution are fitted and no neural network
+so_50407251,2,Asks how to read the output of a layer
+so_51345535,2,Reports only one mixed image and no bad training
+ds_14978,5,Answer adds biases to both layers of the network
+so_49391386,2,Asks about memory for long sequences
+so_55065924,3,Answer only lists possible reasons and names no defect
+ds_61242,3,Answer gives general advice and names no defect
+ds_111217,2,Asks whether an accuracy of 100 percent is good
+so_55558978,kept,Learning rate of 0.01 is too high for raw inputs
+so_52376142,3,Answer only criticizes the accuracy metric and gives no fix
+so_50571245,6,Training steps and batch size of the adversarial part are not shown
+so_59928081,2,Asks why early stopping ends the training
+so_41840239,kept,Softmax and logarithm of the loss are written by hand
+so_48284427,3,Answer explains normalization in general and the program already divides by 255
+ds_109905,5,Larger images of the answer change the shape of the dense layer
+so_54388566,2,Training works and only an own picture gets a wrong prediction
+ds_32831,2,Asks how to choose the batch size of a stateful LSTM
+ds_74812,6,Optimizer and learning rate and number of users are missing
+so_67079513,1,Function returns no network so nothing is trained
+ds_43003,3,Answer blames the CPU credits of a cloud computer
+cv_283244,kept,Batch normalization comes after the saturated tanh
+so_51717874,2,Asks why a copy of the weights changes too
+so_61762338,2,Asks how to send columns to different layers
+so_45655156,kept,Default learning rate of Adam is too high
+ds_27288,2,Asks why the list of trainable variables is empty
+so_46001464,5,Answer also cuts the LSTM from 100 to 32 units
+ds_80410,5,Answer changes the output from one to two units
+ds_123151,2,Results are good and only stay equal for other networks
+so_74753189,3,Clipped gradients still leave a sigmoid output for raw targets
+so_62336594,6,Program needs a game for the training
+so_63258986,2,Asks why the progress bar shows 14297 steps
+cv_442294,kept,Adam with small steps for a linear regression
+so_63495532,kept,Raw feature from 0 to 30 and plain SGD
+so_75444625,3,Answer builds an equal network and leaves the training the same
+so_58740563,3,Answer only gives general advice about generalization
+so_60874661,5,Answer changes the last layer from 1 to 82 units
+so_53374114,5,Answer replaces the dense network with an LSTM
+so_45280823,2,Asks why a random search only draws zeros
+so_43318766,3,Reshape of the answer needs one-hot labels that the program lacks
+so_59789256,3,Answer names stateful=True and the program already has stateful=False
+ds_34004,kept,Learning rate ten times lower than in the Keras program
+ds_31785,kept,Ten epochs are too few for a rare class
+so_62944015,3,Answer only asks to try other activations and names no defect
+so_50537777,2,Asks how to read predictions from a softmax layer
+so_73199505,4,Defect is only an argmax of the prediction
+so_55177781,6,Optimizer and number of steps are missing
+so_68367293,2,Asks how to load an own dataset
+so_55601155,2,Training works and only the sigmoid of the prediction is missing
+so_38876765,3,Answer only lists general advice against overfitting
