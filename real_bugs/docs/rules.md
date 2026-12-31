@@ -50,6 +50,8 @@ For reasons 4 and 5, only parts that the post leaves open change, such as the si
 
 This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed. The losses of the old Keras versions were added on the same day, after the pilot of 93 programs and before any report of LHD was computed. The gates and the steps of the old versions were added at the end of the same day, after an independent check of 30 programs, and the epsilon, the relu gradient and the one bias vector followed on 2026-12-31 after a check of 60 more programs. No report of LHD was computed before these additions, and every affected program got a new pilot.
 
+After the pilot, 120 random programs were compared with the posts again. 91 were right, 22 had a small difference, and 7 broke a rule, and [data/checks.csv](../data/checks.csv) holds every result. Differences that touch more programs were corrected in all programs.
+
 ## Runs
 
 | Runs of each bug | Program | Seeds | Use |
