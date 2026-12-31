@@ -1,11 +1,10 @@
-"""Gets questions about bad training with their answers, by a fixed search.
+"""The first search, for solved Stack Overflow questions about bad training, with the accepted answers.
 
-The first search takes Stack Overflow questions with an accepted answer. The second search takes
-the pages that the first search left out, Stack Overflow questions with no accepted answer together
-with the highest answer that has at least one vote, and questions with an accepted answer from Data
-Science, Cross Validated and Artificial Intelligence.
+phrase or title  one part of the search
+names            the names of the authors of the posts in data/credits.csv
 """
 
+import csv
 import gzip
 import json
 import sys
@@ -13,8 +12,6 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
-
-from realbugs.choose import SETUP, verdict
 
 API = "https://api.stackexchange.com/2.3"
 TAGS = ("keras", "pytorch", "tensorflow", "neural-network")
@@ -31,9 +28,9 @@ PHRASES = (
 TITLE_WORDS = ("accuracy", "loss", "learn", "converge", "nan", "predict", "gradient", "train", "weights")
 
 
-def get(path: str, site: str = "stackoverflow", **params) -> dict:
+def get(path: str, **params) -> dict:
     """One API call, with the pause that the API requests."""
-    query = urllib.parse.urlencode({"site": site, "filter": "withbody", "pagesize": 100, **params})
+    query = urllib.parse.urlencode({"site": "stackoverflow", "filter": "withbody", "pagesize": 100, **params})
     request = urllib.request.Request(f"{API}/{path}?{query}", headers={"Accept-Encoding": "gzip"})
     with urllib.request.urlopen(request, timeout=40) as response:
         body = response.read()
@@ -103,49 +100,24 @@ def answers(folder: Path, found: dict, name: str) -> None:
     print(len(rows), "accepted answers, quota left", data.get("quota_remaining"))
 
 
-def more(folder: Path, name: str) -> None:
-    """One part of the second search, where the name is a site, stackoverflow_deep or stackoverflow_voted."""
-    site, _, part = name.partition("_")
-    accepted, found, rows, left = part != "voted", {}, {}, 300
-    if part == "deep":
-        log = json.loads((folder / "searches_title.json").read_text())
-        searches = [(x["tag"], x["text"], MAX_PAGES + 1, 15) for x in log if x["more"]]
-    else:
-        tags = TAGS if site == "stackoverflow" else (*TAGS, "deep-learning")
-        searches = [(tag, word, 1, MAX_PAGES if site == "stackoverflow" else 2) for word in TITLE_WORDS for tag in tags]
-    for tag, word, page, last in searches:
-        again = True
-        while again and page <= last and left > RESERVE:
-            data = get("search/advanced", site, tagged=tag, sort="votes", order="desc", page=page, title=word,
-                       accepted=str(accepted), answers=1)
-            add(found, data.get("items", []), f"{site}/{tag}/title {word}")
-            again, page, left = data.get("has_more", False), page + 1, data.get("quota_remaining", 0)
-    ids = sorted(i for i, q in found.items() if not verdict({**q, "answer_body": "x" * 40}, SETUP))
-    print(name, len(found), "questions,", len(ids), "pass the filter, quota left", left, flush=True)
-    for start in range(0, len(ids), 50):
-        if left <= 2:
-            print("The daily API quota is used up. Run the command again tomorrow.")
-            break
-        page, again = 1, True
-        while again and left > 2:
-            data = get("questions/" + ";".join(map(str, ids[start:start + 50])) + "/answers", site, sort="votes", order="desc", page=page)
-            again, page, left = data.get("has_more", False), page + 1, data.get("quota_remaining", 0)
-            for a in data.get("items", []):
-                old = rows.get(a["question_id"])
-                better = a.get("is_accepted") if accepted else a["score"] >= 1 and (old is None or a["score"] > old["score"])
-                if better:
-                    rows[a["question_id"]] = {"id": a["answer_id"], "question": a["question_id"], "score": a["score"],
-                                              "author": a.get("owner", {}).get("display_name"),
-                                              "license": a.get("content_license"), "body": a["body"]}
-    save(folder / f"more_questions_{name}.jsonl.gz", found)
-    save(folder / f"more_answers_{name}.jsonl.gz", rows)
-    print(name, len(rows), "questions with a usable answer, quota left", left, flush=True)
+def names(folder: Path) -> None:
+    """The names of the authors that data/credits.csv gives only as a user number."""
+    path = folder / "names.json"
+    known = json.loads(path.read_text()) if path.exists() else {}
+    wanted = {row[key].rsplit("/", 1)[1] for row in csv.DictReader(open("data/credits.csv")) for key in ("question_author", "answer_author")
+              if row[key].startswith("https://stackoverflow.com/users/")}
+    ids = sorted(wanted - set(known), key=int)
+    for start in range(0, len(ids), 100):
+        data = get("users/" + ";".join(ids[start:start + 100]))
+        known.update({str(u["user_id"]): u["display_name"] for u in data["items"]})
+    path.write_text(json.dumps(known, indent=1, sort_keys=True))
+    print(len(known), "names")
 
 
 if __name__ == "__main__":
     out, kind = Path(sys.argv[1]), sys.argv[2]
     out.mkdir(parents=True, exist_ok=True)
-    if kind in ("phrase", "title"):
-        answers(out, questions(out, kind == "title"), kind)
+    if kind == "names":
+        names(out)
     else:
-        more(out, kind)
+        answers(out, questions(out, kind == "title"), kind)

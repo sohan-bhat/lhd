@@ -24,30 +24,8 @@ SYMPTOM = re.compile(
     r"guess(?:es|ing)?", re.I)
 
 
-SITES = {"stackoverflow_deep": ("so", "stackoverflow.com"), "stackoverflow_voted": ("so", "stackoverflow.com"), "datascience": ("ds", "datascience.stackexchange.com"),
-         "stats": ("cv", "stats.stackexchange.com"), "ai": ("ai", "ai.stackexchange.com")}
-
-
-def load_more(folder: Path, seen: set) -> list[dict]:
-    """The questions of the second search with a usable answer."""
-    posts = []
-    for name, (short, host) in SITES.items():
-        path = folder / f"more_questions_{name}.jsonl.gz"
-        if not path.exists():
-            continue
-        answers = {row["question"]: row for row in map(json.loads, gzip.open(folder / f"more_answers_{name}.jsonl.gz", "rt"))}
-        for q in map(json.loads, gzip.open(path, "rt")):
-            if (short == "so" and q["id"] in seen) or q["id"] not in answers:
-                continue
-            seen.add(q["id"] if short == "so" else f"{short}{q['id']}")
-            a = answers[q["id"]]
-            posts.append({**q, "answer_body": a["body"], "answer_author": a["author"], "answer": a["id"], "site": short,
-                          "url": f"https://{host}/questions/{q['id']}"})
-    return posts
-
-
 def load(folder: Path) -> list[dict]:
-    """Every collected question together with the accepted answer."""
+    """Every question of the first search together with the accepted answer."""
     found, answers = {}, {}
     for name in ("phrase", "title"):
         for line in gzip.open(folder / f"questions_{name}.jsonl.gz", "rt"):
@@ -57,8 +35,25 @@ def load(folder: Path) -> list[dict]:
         for line in gzip.open(folder / f"answers_{name}.jsonl.gz", "rt"):
             row = json.loads(line)
             answers[row["question"]] = row
-    return [{**q, "answer_body": answers[i]["body"], "answer_author": answers[i]["author"]}
+    return [{**q, "text": plain(q["body"]), "answer_text": plain(answers[i]["body"]), "answer_author": answers[i]["author"]}
             for i, q in sorted(found.items()) if i in answers]
+
+
+def load_dump(folder: Path, seen: set) -> list[dict]:
+    """The questions of the second search with the accepted answer, or else with the highest answer that has a vote."""
+    answers = {}
+    for path in sorted(folder.rglob("answers_*.jsonl.gz")):
+        for a in map(json.loads, gzip.open(path, "rt")):
+            answers.setdefault(a["question"], []).append(a)
+    posts = []
+    for path in sorted(folder.rglob("questions_*.jsonl.gz")):
+        for q in map(json.loads, gzip.open(path, "rt")):
+            options = answers.get(q["id"])
+            if q["id"] in seen or not options:
+                continue
+            best = max(options, key=lambda a: (a["id"] == q["answer"], a["score"], -a["id"]))
+            posts.append({**q, "answer_text": best["text"], "answer_owner": best["owner"], "answer": best["id"]})
+    return posts
 
 
 def plain(body: str) -> str:
@@ -69,7 +64,7 @@ def plain(body: str) -> str:
 
 def verdict(post: dict, trains: re.Pattern = TRAINS) -> str:
     """The first rule that removes the post, or an empty string for a post that stays."""
-    text = plain(post["body"])
+    text = post["text"]
     parts = text.split("```")
     code, words = "\n".join(parts[1::2]), post["title"] + "\n" + "\n".join(parts[0::2])
     if not MODEL.search(code):
@@ -82,7 +77,7 @@ def verdict(post: dict, trains: re.Pattern = TRAINS) -> str:
         return "no sign of bad training"
     if len(text) > 12000:
         return "longer than 12,000 characters"
-    if len(plain(post["answer_body"])) < 40:
+    if len(post["answer_text"]) < 40:
         return "answer shorter than 40 characters"
     return ""
 
@@ -91,23 +86,22 @@ def main(folder: Path, out: Path, second: bool) -> None:
     first = load(folder)
     if second:
         # Posts of the first search with a loss or an optimizer but no training call join the second search
-        posts = load_more(folder, {p["id"] for p in first}) + [p for p in first if verdict(p) == "no training code"]
+        posts = load_dump(folder / "dump", {p["id"] for p in first}) + [p for p in first if verdict(p) == "no training code"]
     else:
         posts = first
-    reasons = {(p.get("site"), p["id"]): verdict(p, SETUP if second else TRAINS) for p in posts}
-    kept = [p for p in posts if not reasons[p.get("site"), p["id"]]]
+    reasons = {p["id"]: verdict(p, SETUP if second else TRAINS) for p in posts}
+    kept = [p for p in posts if not reasons[p["id"]]]
     random.Random(SEED).shuffle(kept)
     out.mkdir(parents=True, exist_ok=True)
-    name = "posts_2" if second else "posts"
-    url = lambda p: p.get("url") or f"https://stackoverflow.com/questions/{p['id']}"
-    with open(out / f"{name}.csv", "w", newline="") as f:
+    url = "https://stackoverflow.com/questions/{}".format
+    with open(out / ("posts_2.csv" if second else "posts.csv"), "w", newline="") as f:
         table = csv.writer(f)
         table.writerow(["order", "question", "url", "removed"])
         for n, p in enumerate(kept, 1):
-            table.writerow([n, p["id"], url(p), ""])
+            table.writerow([n, p["id"], url(p["id"]), ""])
         for p in posts:
-            if reasons[p.get("site"), p["id"]]:
-                table.writerow(["", p["id"], url(p), reasons[p.get("site"), p["id"]]])
+            if reasons[p["id"]]:
+                table.writerow(["", p["id"], url(p["id"]), reasons[p["id"]]])
     counts = {}
     for reason in reasons.values():
         counts[reason or "kept"] = counts.get(reason or "kept", 0) + 1
@@ -118,8 +112,8 @@ def main(folder: Path, out: Path, second: bool) -> None:
     for start in range(0, len(kept), size):
         lines = []
         for n, p in enumerate(kept[start:start + size], start + 1):
-            lines.append(f"{'#' * 20} POST {n} | id {p.get('site', 'so')}_{p['id']} | tags {', '.join(p['tags'])}\nTITLE {html.unescape(p['title'])}\n\n"
-                         f"{plain(p['body'])}\n\n{'-' * 10} {'ANSWER' if second else 'ACCEPTED ANSWER'}\n{plain(p['answer_body'])[:5000]}\n")
+            lines.append(f"{'#' * 20} POST {n} | id so_{p['id']} | tags {', '.join(p['tags'])}\nTITLE {html.unescape(p['title'])}\n\n"
+                         f"{p['text']}\n\n{'-' * 10} {'ANSWER' if second else 'ACCEPTED ANSWER'}\n{p['answer_text'][:5000]}\n")
         (batches / f"{'second' if second else 'batch'}_{start // size + 1:03d}.txt").write_text("\n".join(lines))
     print(len(kept), "posts in", (len(kept) + size - 1) // size, "batches")
 
