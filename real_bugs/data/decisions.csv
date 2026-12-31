@@ -1256,7 +1256,7 @@ ds_31543,5,the fix removes input columns so the first dense layer shrinks
 so_51033066,3,scaled salaries do not stop the divergence at this learning rate
 so_71776519,3,the answer names no defect and only moves tensors to the device
 so_60698148,2,asks why two printed losses differ
-ds_122678,kept,a softmax on a single output
+ds_122678,4,the loss of this version gets the values before the softmax so only the prediction is wrong
 so_49779836,3,the post already shows bad predictions with the named fix
 so_47845448,3,the answer only guesses at the learning rate and the data
 so_46678809,kept,labels from 1 to 3 for one_hot with three classes
