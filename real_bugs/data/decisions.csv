@@ -2164,3 +2164,83 @@ so_67441084,3,Answer says slow waves have little pattern and names no defect
 so_46812797,kept,Two sequences with one step in place of one with two
 ds_43330,kept,Summed loss makes the steps too large
 so_53930651,3,Answer sees nothing wrong in the output
+so_58781515,3,the LSTM already starts from zero states so the fix changes nothing
+ds_89635,3,the answer blames the folder path and names no clear defect
+so_73006921,1,no neural network and only two numbers are optimized
+so_42873166,3,the answer only guesses at possible reasons
+so_62813488,3,the answer lists many changes to try and names no exact defect
+so_34271493,5,the fix gives the convolutions other shapes and adds a third one
+so_74783387,kept,binary_crossentropy for a softmax over all places of the error
+so_68121104,1,the program freezes in Docker before the training
+so_51163411,3,the answer only suggests more data points
+ds_68331,3,the answer lists general advice against NaN
+so_73291813,3,the answer only says that other data give another accuracy
+so_55886146,5,the code of the answer has two layers of 512 units
+so_56021627,1,the program stops with an error about the number of rows
+so_69223955,2,asks why the first printed loss is 0.4 and not 0.7
+so_42466123,5,the fix gives the weight matrix one column per class
+so_57275278,3,the answer lists general tips against overfitting
+ds_69250,5,the fix cuts the last layer from two channels to one
+so_43369777,6,the code of the labels and the batch size are missing
+ds_60183,3,the loss stays wrong for raw pixels and no fix is given
+ai_34612,3,the answer explains tanh and gives no fix
+so_73440964,kept,outputs and targets of different shapes give a loss over all pairs
+so_67409042,kept,15 steps are too few for Adam
+so_38313673,4,the answer changes only the prediction with states
+ds_124269,3,the named loss still gives NaN for labels from 2 to 6
+so_55394182,3,the answer only explains how to read the predictions
+so_54272461,5,grayscale images change the shape of the first convolution
+so_59596940,2,asks about mixed precision and reports no bad training
+so_53600551,4,the answer changes only the use of the trained layers
+ds_65688,3,the answer only doubts the paper and names no defect
+so_40563532,kept,a softmax on a single output
+ds_117392,3,the answer lists general advice against overfitting
+so_58761233,3,the answer only recommends swish and names no defect
+so_49291781,2,asks how to write an optimizer in TensorflowSharp
+so_63585285,2,asks about the names of a metric in the history
+so_53156985,3,the answer lists general advice and names no exact defect
+so_34426268,2,asks how to limit the number of cores
+so_46197153,2,asks how to flatten gradients
+so_49741671,4,only the image for the prediction is inverted
+so_49231785,4,the bidirectional decoder fails only in the prediction
+so_46765596,6,the losses and the learning rates and the images are missing
+so_71522283,1,the program stops with an error in the convolution
+so_60376102,3,the answer explains the logarithm but gives no fix
+so_48542473,3,the answer says that stock returns cannot be predicted
+so_38253700,2,reports only a constant learning rate and no bad loss
+so_65196566,2,asks how to get the trainable variables
+cv_360983,3,the answer lists several possible problems and no certain defect
+ai_35112,3,the answer only suggests to try larger batches
+so_53956998,1,the program stops with an error in fit
+so_53654594,kept,raw pixels go into the network
+so_63687314,2,asks about the memory of the graphics card
+so_63956262,3,the answer gives general advice and names no defect
+so_46365495,kept,a softmax on the single output of a regression
+so_62014496,1,the program crashes in fit
+so_37278487,2,asks why building a large network is slow
+so_47815401,4,only the drawn images for the prediction differ
+so_50286172,6,the image size and the batch size are missing
+so_50710197,kept,short sequences are filled up with nan
+so_47315101,kept,raw columns of very different sizes go into the network
+so_74298007,2,asks why a second derivative is None
+so_70757859,1,the program stops with an error about the dataset
+cv_382046,6,the training needs games of Connect 4
+so_70407674,kept,Adam with a learning rate of 0.1 for two neurons
+so_52232665,1,the program stops because Merge is not defined
+so_52445293,3,the answer only suggests more neurons and dropout and data
+ds_64506,5,the fix gives the last layer three units in place of one
+so_48212629,2,asks how the scaling of dropout works
+so_72331452,kept,outputs and labels of different shapes give a loss over all pairs
+so_64200031,2,asks how to reshape a time series
+so_54872943,3,the answer only suggests a batch size above 1
+ai_42645,3,the answer lists general advice for the balance of a GAN
+so_63333466,3,one linear layer cannot learn the parabola after the fix
+cv_424558,3,the answer explains why the task is hard and gives no fix
+so_59395975,3,the answer only guesses at an overflow and gives no fix
+so_66245520,kept,categorical_crossentropy for a single output with no activation
+so_48504543,2,asks about the place of the initializer
+so_57347340,2,asks how to build a decoder from a trained network
+so_65204482,3,the answer calls the task hard and names no defect
+so_61439486,3,the answer lists many changes and names no exact defect
+cv_218752,2,compares activations and reports no bad training
+so_62653007,1,the program stops with an error about the input shape
