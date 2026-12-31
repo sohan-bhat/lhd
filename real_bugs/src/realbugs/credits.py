@@ -4,6 +4,7 @@ import csv
 import gzip
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from realbugs.choose import SITES
@@ -44,11 +45,12 @@ def main(raw: Path, out: Path) -> None:
     kept = sorted(row["post"] for row in decisions if row["decision"] == "kept")
     with open(out / "credits.csv", "w", newline="") as f:
         table = csv.writer(f)
-        table.writerow(["program", "question", "question_author", "answer", "answer_author", "post_license", "program_license"])
+        table.writerow(["program", "asked", "question", "question_author", "answer", "answer_author", "post_license", "program_license"])
         for name in kept:
             q, a = found[name]
             host = HOSTS[name.split("_")[0]]
-            table.writerow([name, f"https://{host}/q/{q['id']}", q["author"], f"https://{host}/a/{a['id']}", a["author"],
+            asked = datetime.fromtimestamp(q["created"], timezone.utc).date()
+            table.writerow([name, asked, f"https://{host}/q/{q['id']}", q["author"], f"https://{host}/a/{a['id']}", a["author"],
                             q["license"], LICENSE])
     print(len(decisions), "decisions,", len(kept), "credits")
 

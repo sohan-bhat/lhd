@@ -7,10 +7,12 @@ program to count false positives, and 5 runs of the program with the bug.
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import importlib.util
 import json
 import multiprocessing as mp
+import re
 import signal
 import sys
 import time
@@ -30,13 +32,18 @@ def load(path: Path):
     return module
 
 
+def library(path: Path) -> str:
+    """The library that the post uses, from the top of the program."""
+    return re.search(r"^library\s+(.+)$", path.read_text(), re.M)[1]
+
+
 def _late(signum, frame):
     raise TimeoutError(f"The run took longer than {LIMIT} seconds.")
 
 
 def one(task: tuple) -> dict:
     """Train one run and return the history, or the error of a run that failed."""
-    path, role, fixed, seed = task
+    path, asked, role, fixed, seed = task
     result = {"bug": Path(path).stem, "role": role, "fixed": fixed, "seed": seed}
     start = time.perf_counter()
     signal.signal(signal.SIGALRM, _late)
@@ -44,7 +51,10 @@ def one(task: tuple) -> dict:
     try:
         import torch
         torch.set_num_threads(1)
+        from realbugs import losses
         from realbugs.kit import Run
+        result["losses"] = losses.of(library(Path(path)), asked)
+        losses.use(result["losses"])
         run = Run(seed)
         load(Path(path)).program(fixed, run)
         if run.recorder is None or not run.recorder.history:
@@ -71,6 +81,7 @@ def _short(history: list[dict]) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bugs", type=Path, default=Path("bugs"))
+    parser.add_argument("--credits", type=Path, default=Path("data/credits.csv"), help="the date of every post")
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
@@ -82,7 +93,8 @@ def main() -> None:
     files = [f for f in files if not args.only or f.stem in args.only][args.shard::args.shards]
     args.out.mkdir(parents=True, exist_ok=True)
     roles = PILOT if args.pilot else ROLES
-    tasks = [(str(f), role, fixed, seed) for f in files if not (args.out / f"{f.stem}.json.gz").exists()
+    asked = {row["program"]: row["asked"] for row in csv.DictReader(open(args.credits))}
+    tasks = [(str(f), asked[f.stem], role, fixed, seed) for f in files if not (args.out / f"{f.stem}.json.gz").exists()
              for role, (fixed, seeds) in roles.items() for seed in seeds]
     need = sum(len(seeds) for _, seeds in roles.values())
     done, bad = {}, 0
