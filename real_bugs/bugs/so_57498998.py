@@ -19,11 +19,8 @@ def program(fixed, run):
     ])
     model.compile(loss="categorical_crossentropy", optimizer="adam")
     run.watch(model, xv, lambda: accuracy(output(model, xv), yv))
+    order = np.random.permutation(len(x))
     for epoch in run.epochs(20):
-        if fixed or epoch == 1:
-            passes = 10 if fixed else 1
-            model.fit(x, one_hot(y, 3), epochs=passes, batch_size=5, verbose=0, callbacks=[run.batches()])
-        else:
-            # The training of the post has ended, so there is no gradient and the network stays the same.
-            model.zero_grad()
-            run.batch()
+        # The one epoch with the bug has 23 steps, so 20 recorded epochs hold one or two of these steps.
+        rows, passes = (order, 10) if fixed else (order[5 * epoch - 5:5 * epoch if epoch < 20 else None], 1)
+        model.fit(x[rows], one_hot(y, 3)[rows], epochs=passes, batch_size=5, verbose=0, callbacks=[run.batches()])

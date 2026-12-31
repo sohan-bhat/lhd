@@ -29,6 +29,7 @@ so_55072766,shifted validation images and the loss of old Keras as in the post
 so_55198221,350 steps in place of 750 because one run took 75 seconds
 so_55923207,more passes over the data for a number of steps closer to the post
 so_56250739,scaled measurements and a skewed target because the old tanh target suited the bug
+so_57498998,the one epoch of the post is cut into 20 parts and no epoch is recorded after the training ends
 so_57976140,more passes over the data for a number of steps closer to the post with units divided by 4
 so_58103200,the epsilon of Adam is 1e-7 as in Keras
 so_60261103,more passes over the data for a number of steps closer to the post
