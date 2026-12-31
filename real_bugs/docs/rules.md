@@ -48,7 +48,7 @@ Every program first gets three fixed runs and three runs with the bug, on seeds 
 
 For reasons 4 and 5, only parts that the post leaves open change, such as the size of the data, the number of epochs, and the stand-in data. The defect and the fix never change. LHD's reports are never computed for a pilot run, and [data/changes.csv](../data/changes.csv) lists every changed program. No program changes after the scored runs start.
 
-This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed. The losses of the old Keras versions were added on the same day, after the pilot of 93 programs and before any report of LHD was computed. The gates and the steps of the old versions were added on 2026-12-31, after an independent check of 30 programs and before any report of LHD was computed, and every affected program got a new pilot.
+This section was added on 2026-12-30, after a first test of 25 programs and before any report of LHD was computed. The losses of the old Keras versions were added on the same day, after the pilot of 93 programs and before any report of LHD was computed. The gates and the steps of the old versions were added at the end of the same day, after an independent check of 30 programs and before any report of LHD was computed, and every affected program got a new pilot.
 
 ## Runs
 
