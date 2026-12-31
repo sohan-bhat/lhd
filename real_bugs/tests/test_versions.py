@@ -10,15 +10,16 @@ from realbugs.kit import *
 @pytest.fixture(autouse=True)
 def new_parts_after_each_test():
     yield
-    versions.use(False, False)
+    versions.use()
 
 
-@pytest.mark.parametrize("library, asked, gates, steps", [
-    ("Keras", "2019-09-30", True, True), ("Keras", "2019-10-01", False, True), ("Keras", "2022-11-18", False, False),
-    ("Keras 2.2.4", "2020-05-01", True, True), ("Keras 3.6", "2024-11-01", False, False),
-    ("Keras, TensorFlow 1.13", "2020-05-01", True, True), ("Keras, TensorFlow 2.11", "2022-01-01", False, False)])
-def test_the_version_or_the_date_chooses_the_parts(library, asked, gates, steps):
-    assert versions.of(library, asked) == {"old_gates": gates, "old_steps": steps}
+@pytest.mark.parametrize("library, asked, found", [
+    ("Keras", "2018-01-15", (1, 1, 1)), ("Keras", "2018-01-16", (1, 1, 0)), ("Keras", "2019-10-01", (0, 1, 0)), ("Keras", "2022-11-18", (0, 0, 0)),
+    ("Keras 2.1.2", "2020-05-01", (1, 1, 1)), ("Keras 2.1.6", "2018-01-01", (1, 1, 0)), ("Keras 3.6", "2024-11-01", (0, 0, 0)),
+    ("Keras, TensorFlow 1.13", "2020-05-01", (1, 1, 0)), ("Keras, TensorFlow 2.11", "2022-01-01", (0, 0, 0)), ("Keras, TensorFlow 1", "2017-05-01", (1, 1, 0)),
+    ("TensorFlow 1, rebuilt in Keras", "2017-05-01", (0, 0, 0))])
+def test_the_version_or_the_date_chooses_the_parts(library, asked, found):
+    assert tuple(versions.of(library, asked).values()) == found
 
 
 def lstm(x, kernel, recurrent, bias, gate):
@@ -33,7 +34,7 @@ def lstm(x, kernel, recurrent, bias, gate):
 
 @pytest.mark.parametrize("old", [True, False])
 def test_lstm_gates(old):
-    versions.use(old, False)
+    versions.use(gates=old)
     model = Sequential([Input((6, 2)), layers.LSTM(3)])
     rng = np.random.default_rng(0)
     weights = [rng.normal(0, 2, w.shape).astype("float32") for w in model.get_weights()]
@@ -44,7 +45,7 @@ def test_lstm_gates(old):
 
 
 def test_old_gates_inside_a_bidirectional_layer():
-    versions.use(True, False)
+    versions.use(gates=True)
     layer = layers.Bidirectional(layers.LSTM(3))
     Sequential([Input((6, 2)), layer])
     assert layer.forward_layer.cell.recurrent_activation is versions.hard_sigmoid
@@ -69,7 +70,7 @@ SLOPES = [1e-5, -3e-6, 2e-4, 0.5, 1e-6, 1e-6]
 
 @pytest.mark.parametrize("old", [True, False])
 def test_rmsprop_epsilon(old):
-    versions.use(False, old)
+    versions.use(steps=old)
     p, a, path = 1.0, 0.0, []
     for g in SLOPES:
         a = 0.9 * a + 0.1 * g * g
@@ -80,7 +81,7 @@ def test_rmsprop_epsilon(old):
 
 @pytest.mark.parametrize("old", [True, False])
 def test_nadam_schedule(old):
-    versions.use(False, old)
+    versions.use(steps=old)
     p, m, v, schedule, path = 1.0, 0.0, 0.0, 1.0, []
     for t, g in enumerate([0.3, -0.2, 0.1, 0.4, 0.2, -0.5], 1):
         now, after = [0.9 * (1 - 0.5 * 0.96 ** (s * (0.004 if old else 1))) for s in (t, t + 1)]
@@ -90,3 +91,28 @@ def test_nadam_schedule(old):
         p -= 0.001 * step / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-7)
         path.append(p)
     assert train("nadam", [0.3, -0.2, 0.1, 0.4, 0.2, -0.5]) == pytest.approx(np.array(path), abs=1e-6)
+
+
+def test_old_epsilon():
+    versions.use(epsilon=True)
+    assert keras.optimizers.get("adam").epsilon == 1e-8 and keras.optimizers.RMSprop(learning_rate=0.1).epsilon == 1e-8
+    assert keras.optimizers.Adam(epsilon=1e-3).epsilon == 1e-3
+    versions.use()
+    assert keras.optimizers.get("adam").epsilon == 1e-7 and keras.optimizers.RMSprop().epsilon == 1e-7
+
+
+def test_relu_hands_on_a_nan_gradient_as_in_tensorflow():
+    x = torch.tensor([-1.0, 0.0, 2.0, -3.0], requires_grad=True)
+    y = keras.activations.relu(x)
+    assert y.tolist() == [0, 0, 2, 0]
+    y.backward(torch.tensor([5.0, 5.0, 5.0, float("nan")]))
+    assert x.grad[:3].tolist() == [0, 0, 5] and torch.isnan(x.grad[3])
+
+
+@pytest.mark.parametrize("last, broken", [("relu", True), ("softmax", False)])
+def test_two_relu_outputs_of_0_break_the_categorical_loss(last, broken):
+    model = Sequential([Input((2,)), layers.Dense(2, use_bias=False, activation=last)])
+    model.layers[0].set_weights([-np.eye(2, dtype="float32")])
+    model.compile(loss="categorical_crossentropy", optimizer="adam")
+    model.fit(np.ones((4, 2)), np.eye(2)[[0, 1, 0, 1]], verbose=0)
+    assert np.isnan(model.layers[0].get_weights()[0]).all() == broken
