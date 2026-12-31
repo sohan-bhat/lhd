@@ -39,7 +39,7 @@ def test_only_the_oldest_loss_loses_the_gradient_of_a_very_wrong_output(loss, ac
     assert np.abs(gradient("cut", activation, loss, x, y, 2)[1]).max() == 0
     for mode in ("match", "always"):
         found, grad = gradient(mode, activation, loss, x, y, 2)
-        assert found > 100 and np.abs(grad).max() > 100
+        assert found > 100 and np.abs(grad).max() == pytest.approx(200 if loss != "binary_crossentropy" else 100)
 
 
 def test_all_versions_agree_on_a_normal_output():
