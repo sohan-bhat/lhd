@@ -1164,6 +1164,46 @@ so_45807493,1,Program hangs because the queue runners start too early
 so_50634776,3,Answer names the zero start weights but gives no fix
 so_55446412,kept,All weights start at zero and the learning rate is high
 so_48477198,kept,Raw pixels from 0 to 255
+so_52984932,2,The training is fine and only the restored model is wrong
+so_52965101,kept,Plain sgd with the default learning rate on XOR
+so_68486220,1,The program restarts the kernel and never trains
+so_73520088,6,Post shows only the loss and no network or optimizer
+so_43881353,kept,Exploding gradients with no limit on the size
+so_45262280,kept,Learning rate is too high for raw columns
+ds_38604,5,Answer changes the last layer from one unit to ten
+so_52983831,kept,Softmax on a single output is always 1
+so_44225529,3,Answer describes the learning rate of another optimizer in another program
+so_43354494,1,Program hangs at the start because of a missing library path
+so_44955249,kept,Sigmoid output in a regression with a low learning rate
+ai_42070,kept,Relu on the output cannot give negative values
+cv_280372,3,Answer is unsure and only names other activations that may help
+so_42863683,3,After the fix the raw pixels still break the training
+so_49984607,kept,Softmax of the loss runs over the images of a batch
+so_54103624,5,Answer code also changes both hidden layers to more units
+so_60064574,3,After the fix the tiny input differences still allow no learning
+so_69926777,3,Answer says that a negative loss is normal
+so_65692185,kept,Raw inputs and targets with very large values
+cv_238182,5,Answer also changes the layers from 10 and 20 to 8 units
+so_62206815,kept,Softmax on the output of a regression and few epochs
+so_46734411,3,The list of problems in the answer is empty
+so_57534478,3,Answer replaces a softmax that the posted program does not have
+so_42732738,kept,Log of a softmax output of exactly zero
+so_45874560,kept,Both weight matrices start at zero
+so_50434750,kept,Softmax on a single output is always 1
+ds_97404,kept,Rows with missing values stay in the training data
+so_35277898,5,Both fixes need two output units instead of one
+so_50260459,kept,Raw inputs and products with very large values
+so_45770603,1,Program fits two scalar numbers and has no layer
+so_74877936,kept,Raw input columns without normalization
+so_43424704,3,After the fix Adam with a rate of 0.5 cannot learn
+so_68277466,kept,Raw outputs are used as probabilities in the loss
+so_48805407,3,Answer names no batch size and raw pixels still saturate the outputs
+so_44827050,4,Answer only changes how the predictions are written to a file
+so_72651806,3,Answer names the thin lines in the images and gives no fix
+so_72778247,kept,Learning rate is too high for raw temperatures
+so_45554590,kept,Relu on the output can stay at zero
+so_37281777,kept,Shapes of outputs and targets give a matrix of errors
+cv_282842,3,Answer is unsure and Keras applies no second sigmoid
 so_35976954,kept,Log of a softmax output that becomes zero
 so_48528719,4,Sigmoid with the binary loss also learns and only the metric misleads
 so_38341329,2,Author asks why the restored weights differ
