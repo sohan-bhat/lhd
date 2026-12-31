@@ -59,6 +59,118 @@
   "four_signal": 242,
   "accuracy": 243
  },
+ "kinds": {
+  "last activation": {
+   "bugs": 122,
+   "lhd": 112,
+   "four_signal": 110,
+   "accuracy": 110
+  },
+  "loss": {
+   "bugs": 86,
+   "lhd": 81,
+   "four_signal": 81,
+   "accuracy": 84
+  },
+  "input scale": {
+   "bugs": 79,
+   "lhd": 78,
+   "four_signal": 78,
+   "accuracy": 76
+  },
+  "learning rate": {
+   "bugs": 47,
+   "lhd": 47,
+   "four_signal": 47,
+   "accuracy": 41
+  },
+  "labels": {
+   "bugs": 46,
+   "lhd": 42,
+   "four_signal": 42,
+   "accuracy": 43
+  },
+  "start weights": {
+   "bugs": 34,
+   "lhd": 34,
+   "four_signal": 34,
+   "accuracy": 31
+  },
+  "training loop": {
+   "bugs": 24,
+   "lhd": 22,
+   "four_signal": 22,
+   "accuracy": 23
+  },
+  "other": {
+   "bugs": 23,
+   "lhd": 23,
+   "four_signal": 23,
+   "accuracy": 23
+  },
+  "optimizer": {
+   "bugs": 21,
+   "lhd": 21,
+   "four_signal": 21,
+   "accuracy": 20
+  },
+  "hidden activation": {
+   "bugs": 20,
+   "lhd": 19,
+   "four_signal": 19,
+   "accuracy": 15
+  },
+  "data order": {
+   "bugs": 15,
+   "lhd": 14,
+   "four_signal": 14,
+   "accuracy": 12
+  },
+  "batch or epochs": {
+   "bugs": 12,
+   "lhd": 12,
+   "four_signal": 12,
+   "accuracy": 9
+  },
+  "network": {
+   "bugs": 9,
+   "lhd": 9,
+   "four_signal": 9,
+   "accuracy": 9
+  },
+  "dropout or normalization": {
+   "bugs": 8,
+   "lhd": 6,
+   "four_signal": 6,
+   "accuracy": 7
+  }
+ },
+ "libraries": {
+  "Keras": {
+   "bugs": 271,
+   "lhd": 255,
+   "four_signal": 253,
+   "accuracy": 243
+  },
+  "TensorFlow": {
+   "bugs": 176,
+   "lhd": 170,
+   "four_signal": 170,
+   "accuracy": 171
+  },
+  "PyTorch": {
+   "bugs": 91,
+   "lhd": 88,
+   "four_signal": 88,
+   "accuracy": 82
+  },
+  "Other": {
+   "bugs": 8,
+   "lhd": 7,
+   "four_signal": 7,
+   "accuracy": 7
+  }
+ },
  "diagnoses": {
   "dead_units": 80,
   "diverged": 105,
