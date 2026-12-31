@@ -399,6 +399,46 @@ so_55457045,2,asks how to switch on dropout and reports no bad training
 so_66667550,3,the answer lists general tips and names no exact defect
 so_68786734,5,the answer replaces one layer of 500 units with two of 20
 so_61997645,kept,softmax on a single output always gives 1
+so_55536102,kept,sigmoid output with targets up to 254000
+so_58192500,kept,all weights of the first layer start at zero
+so_53975621,2,only the test labels are mixed up and training reaches 75 percent
+so_53138899,2,asks about equal hidden weights and reports no bad loss
+so_68235994,4,the named defect is the scaling of the test rows only
+so_67503469,3,the fix is the same loss in another form and changes nothing
+so_57771706,5,the answer replaces the network with a convolutional one
+so_40813871,kept,relu after each LSTM layer
+so_55731245,2,asks why the evaluation changes and reports no bad training
+so_38608159,6,filter counts and units and start weights are not shown
+so_65922990,3,the answer shows another schedule and names no defect
+so_65333797,kept,label 0 for real images in the discriminator loss
+so_43173744,kept,no class weights for five classes of very different size
+so_78784723,kept,loss of all time steps in place of the last
+so_72360428,1,two scalar variables with a gradient tape and no network
+so_51902539,kept,raw differences up to 190000 as inputs
+so_66080745,3,the answer only guesses that the data has NaN or infinite values
+so_77310351,kept,loss on the input gradient has no graph to the weights
+so_78911839,2,asks for equal accuracy in every run and reports no bad training
+so_58032882,2,training accuracy is 99 percent and only new predictions fail
+so_47569792,4,the second network is frozen so the defect changes only the evaluation
+so_42578096,kept,truncated normal start weights with a deviation of 1
+so_73520440,4,the extra axis breaks only the accuracy metric and not the loss
+so_51210210,5,the answer changes the last layer from 1 to 4 units
+so_57326611,3,the answer is unsure and the named loss fails with single labels
+so_45048163,1,two scalar variables are fitted and no network layer
+so_78871831,3,the answer shows that both ways are equal and names no defect
+so_51861036,5,the answer reduces both hidden layers from 300 to 10 units
+so_51931932,kept,relu on the last layer with targets from -1 to 1
+so_46246390,3,the answer finds no defect and guesses about the input data
+so_50769874,3,the fix gives the same start weights and so changes nothing
+so_76621148,6,needs the pretrained weights of InceptionV3
+so_65673305,3,the answer removes a softmax that the program does not have
+so_52546915,kept,SGD with inputs up to 40 makes the weights NaN
+so_45461553,5,the answer changes the output from 2 channels to 1 channel
+so_40435078,kept,softmax output for targets of 255
+so_71770920,kept,output and label shapes differ in the squared error
+so_58568566,kept,start weights from a normal distribution with a deviation of 1
+so_69847677,kept,dropout of 0.5 after three small layers
+so_60848072,kept,missing value in the input
 so_67767519,2,Author reports proper logits and nan only in a manual calculation
 so_61722973,kept,ReLU on the single output for two classes
 so_64398085,kept,Raw columns with very different ranges
