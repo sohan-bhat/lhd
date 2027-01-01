@@ -116,4 +116,4 @@ The code, every saved run, and every table of this study are available in [the r
 
 ## Who did what
 
-I came up with the idea for LHD and designed all of the experiments. I wrote the four original signals, the detector, and the diagnosis by hand from function outlines and docstrings by Claude, an AI model from Anthropic. The experiment, analysis, and figure code was written by the same model, which was also used to run the training runs, to extend my four signals with a fifth, and to draft this post. I directed the project, decided what to test and change, and I'm responsible for all of its content.
+I came up with the idea for LHD and designed all of the experiments. I wrote the four original signals, the detector, and the diagnosis, and AI partially assisted with this project. I directed the project, decided what to test and change, and I'm responsible for all of its content.
